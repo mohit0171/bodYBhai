@@ -32,6 +32,7 @@
     closeModal
     closeModalOnBackdrop
     closeMoreOnBackdrop
+    closeThemeMenus
     compileMonthlyTransformationVideo
     confirmAddExerciseToPlanDay
     confirmDestructiveAction
@@ -97,6 +98,7 @@
     setRestFromInput
     setSessionNotes
     setSessionTitle
+    setTheme
     setTrendRange
     setUnits
     setVideoConsent
@@ -117,6 +119,7 @@
     toggleSetCompleted
     toggleSkipSessionExercise
     toggleTheme
+    toggleThemeMenu
     toggleVideoPhotoSelection
     triggerInstallPWA
     updateBeforeAfterViewer

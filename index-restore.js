@@ -66,7 +66,16 @@
       if (!file.size || file.size > MAX_BACKUP_BYTES) throw new Error('Choose a non-empty backup smaller than 80 MB.');
       const doc = JSON.parse(await file.text());
       if (!isPlainObject(doc) || hasUnsafeKeys(doc)) throw new Error('Backup contains unsafe or invalid data.');
-      if (doc.format !== 'wegogym-data-backup' || doc.version !== 1 || !isPlainObject(doc.data) || !Array.isArray(doc.data.localStorage)) {
+      if (doc.format !== 'wegogym-data-backup') {
+        throw new Error('This is not a supported bodYBhai backup.');
+      }
+      const version = doc.formatVersion;
+      const minimumReader = doc.minReaderVersion;
+      if (!Number.isInteger(version) || version < 1 || version > 1 ||
+          !Number.isInteger(minimumReader) || minimumReader < 1 || minimumReader > 1) {
+        throw new Error('This is not a supported bodYBhai backup.');
+      }
+      if (!isPlainObject(doc.data) || !Array.isArray(doc.data.localStorage)) {
         throw new Error('This is not a supported bodYBhai backup.');
       }
 

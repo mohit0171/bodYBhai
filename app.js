@@ -755,7 +755,7 @@ const CATEGORY_EMOJIS = {
       if (sourceProfile.scheduleTime !== undefined && !/^\d{2}:\d{2}$/.test(sourceProfile.scheduleTime || '')) {
         issues.push('profile schedule time');
       }
-      if (sourceSettings.theme !== undefined && !['light', 'dark'].includes(sourceSettings.theme)) issues.push('theme');
+      if (sourceSettings.theme !== undefined && !['light', 'dark', 'auto'].includes(sourceSettings.theme)) issues.push('theme');
       if (sourceSettings.units !== undefined && !['metric', 'imperial', 'stone'].includes(sourceSettings.units)) issues.push('units');
       if (sourceSettings.reminders !== undefined && typeof sourceSettings.reminders !== 'boolean') issues.push('reminders');
       if (sourceSettings.copyTone !== undefined &&
@@ -947,7 +947,7 @@ const CATEGORY_EMOJIS = {
       const ui = isPlainObject(value.ui) ? value.ui : {};
       if (value.ui !== undefined && !isPlainObject(value.ui)) issues.push('ui');
       const settings = {
-        theme: ['light', 'dark'].includes(sourceSettings.theme) ? sourceSettings.theme : DEFAULT_DB.settings.theme,
+        theme: ['light', 'dark', 'auto'].includes(sourceSettings.theme) ? sourceSettings.theme : DEFAULT_DB.settings.theme,
         units: ['metric', 'imperial', 'stone'].includes(sourceSettings.units) ? sourceSettings.units : DEFAULT_DB.settings.units,
         reminders: sourceSettings.reminders !== false,
         copyTone: ['friendly', 'motivational', 'playful'].includes(sourceSettings.copyTone)
@@ -1962,8 +1962,23 @@ const CATEGORY_EMOJIS = {
       }
     }
 
+    const THEME_MODES = ['light', 'dark', 'auto'];
+    let autoThemeTimer = null;
+    let autoThemeVisibilityBound = false;
+
+    function isDarkBySchedule(now = new Date()) {
+      const hour = now.getHours();
+      return hour >= 19 || hour < 7;
+    }
+
+    function resolvedTheme(now = new Date()) {
+      const mode = THEME_MODES.includes(db.settings.theme) ? db.settings.theme : 'light';
+      if (mode === 'auto') return isDarkBySchedule(now) ? 'dark' : 'light';
+      return mode;
+    }
+
     function isDarkMode() {
-      return document.documentElement.classList.contains('dark') || db.settings.theme === 'dark';
+      return resolvedTheme() === 'dark';
     }
 
     function themeColor(token, fallback) {
@@ -2016,11 +2031,68 @@ const CATEGORY_EMOJIS = {
       });
     }
 
+    function scheduleAutoThemeCheck() {
+      if (autoThemeTimer) {
+        clearTimeout(autoThemeTimer);
+        autoThemeTimer = null;
+      }
+      if (!autoThemeVisibilityBound) {
+        autoThemeVisibilityBound = true;
+        document.addEventListener('visibilitychange', () => {
+          if (!document.hidden && db.settings.theme === 'auto') {
+            applyThemeAndUnits();
+          }
+        });
+      }
+      if (db.settings.theme !== 'auto') return;
+
+      const now = new Date();
+      const next = new Date(now);
+      next.setMinutes(0, 0, 0);
+      if (now.getHours() < 7) next.setHours(7);
+      else if (now.getHours() < 19) next.setHours(19);
+      else {
+        next.setDate(next.getDate() + 1);
+        next.setHours(7);
+      }
+      const delay = Math.max(1000, next.getTime() - now.getTime() + 1000);
+      autoThemeTimer = setTimeout(() => {
+        if (db.settings.theme === 'auto') applyThemeAndUnits();
+      }, delay);
+    }
+
     function applyThemeAndUnits() {
-      const isDark = db.settings.theme === 'dark';
+      const mode = THEME_MODES.includes(db.settings.theme) ? db.settings.theme : 'light';
+      const isDark = resolvedTheme() === 'dark';
       document.documentElement.classList.toggle('dark', isDark);
+
       const label = document.getElementById('sidebar-theme-label');
-      if (label) label.textContent = isDark ? 'Dark Mode' : 'Light Mode';
+      if (label) {
+        label.textContent = mode === 'auto'
+          ? `Auto (${isDark ? 'Dark' : 'Light'})`
+          : (isDark ? 'Dark Mode' : 'Light Mode');
+      }
+
+      THEME_MODES.forEach(option => {
+        const btn = document.getElementById(`theme-btn-${option}`);
+        if (!btn) return;
+        const active = mode === option;
+        btn.className = unitToggleClass(active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+
+      document.querySelectorAll('[data-theme-option]').forEach(item => {
+        const active = item.getAttribute('data-theme-option') === mode;
+        item.classList.toggle('is-active', active);
+        item.setAttribute('aria-checked', active ? 'true' : 'false');
+      });
+
+      const mobileBtn = document.getElementById('mobile-theme-btn');
+      if (mobileBtn) {
+        const iconName = mode === 'auto' ? 'sun-moon' : (isDark ? 'moon' : 'sun');
+        mobileBtn.innerHTML = `<i data-lucide="${iconName}" id="mobile-theme-icon" class="w-4 h-4"></i>`;
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+      }
 
       const wUnit = weightUnitLabel();
       const lUnit = lengthUnitLabel();
@@ -2032,14 +2104,59 @@ const CATEGORY_EMOJIS = {
       const badge = document.getElementById('sidebar-unit-badge');
       if (badge) badge.textContent = `${wUnit.toUpperCase()} / ${lUnit.toUpperCase()}`;
       refreshChartThemes();
+      scheduleAutoThemeCheck();
     }
 
-    function toggleTheme() {
-      db.settings.theme = db.settings.theme === 'dark' ? 'light' : 'dark';
+    function setTheme(mode) {
+      if (!THEME_MODES.includes(mode)) return;
+      db.settings.theme = mode;
       saveDB();
       applyThemeAndUnits();
       if (activeTab === 'dashboard') renderDashboard();
       if (activeTab === 'progress') renderProgressChart();
+      const msg = mode === 'auto'
+        ? `Auto theme on — ${isDarkBySchedule() ? 'Dark' : 'Light'} now (Dark 7 PM–7 AM).`
+        : `${mode === 'dark' ? 'Dark' : 'Light'} mode enabled.`;
+      showToast(msg, 'info');
+    }
+
+    let themeMenuDismissBound = false;
+
+    function closeThemeMenus() {
+      ['sidebar', 'mobile'].forEach(scope => {
+        const menu = document.getElementById(`theme-menu-${scope}`);
+        const btn = document.getElementById(`${scope}-theme-btn`);
+        if (menu) menu.classList.add('hidden');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+      });
+    }
+
+    function toggleThemeMenu(scope) {
+      if (!themeMenuDismissBound) {
+        themeMenuDismissBound = true;
+        document.addEventListener('click', event => {
+          if (!event.target?.closest?.('.theme-menu-anchor')) closeThemeMenus();
+        });
+        document.addEventListener('keydown', event => {
+          if (event.key === 'Escape') closeThemeMenus();
+        });
+      }
+      const targetMenu = document.getElementById(`theme-menu-${scope}`);
+      const targetBtn = document.getElementById(`${scope}-theme-btn`);
+      if (!targetMenu || !targetBtn) return;
+      const shouldOpen = targetMenu.classList.contains('hidden');
+      closeThemeMenus();
+      if (shouldOpen) {
+        targetMenu.classList.remove('hidden');
+        targetBtn.setAttribute('aria-expanded', 'true');
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+      }
+    }
+
+    function toggleTheme() {
+      const idx = THEME_MODES.indexOf(db.settings.theme);
+      const next = THEME_MODES[(idx + 1) % THEME_MODES.length];
+      setTheme(next);
     }
 
     function setUnits(unitSystem) {
