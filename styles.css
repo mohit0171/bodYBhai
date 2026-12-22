@@ -85,8 +85,8 @@ html.dark {
   --color-bg: #171A19;
   --color-card: #202523;
   --color-cream: #F4F7F2;
-  --color-accent: #C5F02E;
-  --color-highlight: #C5F02E;
+  --color-accent: #C8F542;
+  --color-highlight: #C8F542;
   --color-text: #F4F7F2;
 
   /* Tailwind-compatible palette tokens */
@@ -109,9 +109,9 @@ html.dark {
   --color-coral-100: #F1F9DA;
   --color-coral-200: #E2F6AD;
   --color-coral-300: #D5F482;
-  --color-coral-400: #C5F02E;
-  --color-coral-500: #C5F02E;
-  --color-coral-600: #B0DB28;
+  --color-coral-400: #C8F542;
+  --color-coral-500: #C8F542;
+  --color-coral-600: #B8E62E;
   --color-coral-700: #8FB51C;
 
   /* Dark theme semantics */
@@ -121,39 +121,39 @@ html.dark {
   --text-primary: #F4F7F2;
   --text-secondary: #D3DBD4;
   --text-inverse: #000000;
-  --theme-dot: rgba(197, 240, 46, 0.10);
-  --theme-accent-soft: rgba(197, 240, 46, 0.15);
-  --theme-accent-glow: rgba(197, 240, 46, 0.28);
+  --theme-dot: rgba(200, 245, 66, 0.10);
+  --theme-accent-soft: rgba(200, 245, 66, 0.15);
+  --theme-accent-glow: rgba(200, 245, 66, 0.28);
 
-  --color-primary: #C5F02E;
-  --color-accent-lime: #C5F02E;
-  --color-accent-tangerine: #C5F02E;
-  --color-accent-forest: #C5F02E;
+  --color-primary: #C8F542;
+  --color-accent-lime: #C8F542;
+  --color-accent-tangerine: #C8F542;
+  --color-accent-forest: #C8F542;
 
   --border-subtle: rgba(244, 247, 242, 0.16);
   --border-muted: rgba(244, 247, 242, 0.10);
-  --card-shadow: 0 16px 34px -20px rgba(0, 0, 0, 0.9), 0 0 22px rgba(197, 240, 46, 0.10);
-  --btn-shadow: 0 0 16px rgba(197, 240, 46, 0.34), 2px 2px 0 #101312;
+  --card-shadow: 0 16px 34px -20px rgba(0, 0, 0, 0.9), 0 0 22px rgba(200, 245, 66, 0.10);
+  --btn-shadow: 0 0 16px rgba(200, 245, 66, 0.34), 2px 2px 0 #101312;
 
   /* Anatomy figure & macro bars */
   --mf-body: #2A302D;
   --mf-muscle: #3A443D;
   --mf-stroke: rgba(244, 247, 242, 0.20);
-  --mf-primary: #C5F02E;
-  --mf-secondary: rgba(197, 240, 46, 0.28);
+  --mf-primary: #C8F542;
+  --mf-secondary: rgba(200, 245, 66, 0.28);
   --demo-skin: #A67B5B;
   --demo-skin-far: #825D42;
   --demo-shoe: #F4F7F2;
   --demo-shadow: rgba(0, 0, 0, 0.45);
 
-  --macro-1: #C5F02E;
-  --macro-2: #A8CC38;
+  --macro-1: #C8F542;
+  --macro-2: #B8E62E;
   --macro-3: #E2E8E2;
 
   /* Keep every dark-mode surface in the graphite gray family. */
-  --card-a-bg: #202523; --card-a-ink: #F4F7F2; --card-a-btn: #C5F02E; --card-a-btn-ink: #000000;
-  --card-b-bg: #272D2A; --card-b-ink: #F4F7F2; --card-b-btn: #C5F02E; --card-b-btn-ink: #000000;
-  --card-c-bg: #1C211F; --card-c-ink: #F4F7F2; --card-c-btn: #C5F02E; --card-c-btn-ink: #000000;
+  --card-a-bg: #202523; --card-a-ink: #F4F7F2; --card-a-btn: #C8F542; --card-a-btn-ink: #000000;
+  --card-b-bg: #272D2A; --card-b-ink: #F4F7F2; --card-b-btn: #C8F542; --card-b-btn-ink: #000000;
+  --card-c-bg: #1C211F; --card-c-ink: #F4F7F2; --card-c-btn: #C8F542; --card-c-btn-ink: #000000;
 }
 
 * {
@@ -789,11 +789,11 @@ html:not(.dark) .sticker-badge i {
 }
 
 html.dark .surface-card {
-  border-color: rgba(197, 240, 46, 0.18) !important;
+  border-color: rgba(200, 245, 66, 0.18) !important;
 }
 
 html.dark .surface-card:hover {
-  border-color: rgba(197, 240, 46, 0.52) !important;
+  border-color: rgba(200, 245, 66, 0.52) !important;
   box-shadow: 0 16px 34px -20px rgba(0, 0, 0, 0.9), 0 0 26px var(--theme-accent-glow);
 }
 
@@ -809,7 +809,7 @@ html.dark .library-selection-control.is-selected {
 html.dark [class*="text-volt-"],
 html.dark .btn-primary i,
 html.dark .sticker-badge i {
-  filter: drop-shadow(0 0 6px rgba(197, 240, 46, 0.48));
+  filter: drop-shadow(0 0 6px rgba(200, 245, 66, 0.48));
 }
 
 /* =========================================================
@@ -862,24 +862,16 @@ html.dark .sticker-badge i {
 .tab-section {
   position: relative;
   transform-origin: top center;
-  will-change: opacity, transform, filter;
+  
 }
 
 .tab-section.tab-enter {
-  animation: tabSectionEnter 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: tabFade 120ms ease-out;
 }
 
-.tab-section.tab-exit {
-  animation: tabSectionExit 170ms cubic-bezier(0.4, 0, 1, 1) both;
-  pointer-events: none;
-}
-
-.tab-section.tab-enter .surface-card,
-.tab-section.tab-enter .elevated-box,
-.tab-section.tab-enter .nutrition-calorie-card,
-.tab-section.tab-enter .nutrition-macros {
-  animation: tabBoxEnter 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: var(--tab-box-delay, 35ms);
+@keyframes tabFade {
+  from { opacity: 0.4; }
+  to { opacity: 1; }
 }
 
 .tab-nav-button.tab-nav-active {
@@ -1377,7 +1369,7 @@ html.dark .dark\:bg-charcoal-950 {
   color: var(--text-primary) !important;
 }
 
-.report-section-title > span {
+.report-section-title > span:not([data-copy-key]) {
   display: inline-grid;
   width: 1.7rem;
   height: 1.7rem;
@@ -1457,9 +1449,9 @@ html.dark #printable-report-area {
   --card-bg: #202523;
   --card-ink: #F4F7F2;
   background: linear-gradient(145deg, #202523, #171A19) !important;
-  border-color: rgba(197, 240, 46, 0.22) !important;
+  border-color: rgba(200, 245, 66, 0.22) !important;
   color: #F4F7F2 !important;
-  box-shadow: 0 18px 38px -24px rgba(0, 0, 0, 0.95), 0 0 24px rgba(197, 240, 46, 0.12);
+  box-shadow: 0 18px 38px -24px rgba(0, 0, 0, 0.95), 0 0 24px rgba(200, 245, 66, 0.12);
 }
 
 html.dark #printable-report-area .report-section,
@@ -1482,7 +1474,7 @@ html.dark #printable-report-area .report-table-wrap {
   color: var(--color-primary) !important;
 }
 
-#printable-report-area .report-section-title > span {
+#printable-report-area .report-section-title > span:not([data-copy-key]) {
   background: var(--color-primary) !important;
   color: var(--text-inverse) !important;
 }
@@ -1554,7 +1546,7 @@ html.dark #printable-report-area .report-table-wrap {
 
   html.dark #printable-report-area.surface-card {
     background: #202523 !important;
-    border-color: rgba(197, 240, 46, 0.35) !important;
+    border-color: rgba(200, 245, 66, 0.35) !important;
     color: #F4F7F2 !important;
     box-shadow: none !important;
   }
@@ -1596,7 +1588,7 @@ html.dark #printable-report-area .report-table-wrap {
   cursor: pointer;
 }
 #toast-container > div.text-volt-400 span {
-  color: #C5F02E !important;
+  color: #C8F542 !important;
 }
 #toast-container > div.text-rose-300 span {
   color: #FDA4AF !important;
@@ -1604,82 +1596,44 @@ html.dark #printable-report-area .report-table-wrap {
 
 
 /* =========================================================
-   Welcome hero banner: fixed light text on the dark banner,
-   independent of light/dark theme rules.
+   Welcome hero banner
+   Dark: charcoal card with light text (unchanged from before).
+   Light: sage tint on cream, with ink and accent from the light tokens.
+   Light uses the card variables (--card-bg / --card-ink), so no !important.
    ========================================================= */
-#welcome-hero-banner h2 {
-  color: #FFFFFF !important;
-}
-
-#welcome-hero-banner h2 span {
-  color: #C5F02E !important;
-}
-
-#welcome-hero-banner p {
+html.dark #welcome-hero-banner { background-color: #171A19 !important; }
+html.dark #welcome-hero-banner h2 { color: #FFFFFF !important; text-shadow: none; }
+html.dark #welcome-hero-banner h2 span { color: #C8F542 !important; }
+html.dark #welcome-hero-banner p { color: #D1D5DB !important; }
+html.dark #welcome-hero-banner span.bg-volt-400 { color: #101312 !important; }
+html.dark #welcome-hero-banner span.bg-charcoal-800 {
   color: #D1D5DB !important;
-}
-
-/* Volt badge: dark text on lime */
-#welcome-hero-banner span.bg-volt-400 {
-  color: #101312 !important;
-}
-
-/* Encrypted badge: readable light text */
-#welcome-hero-banner span.bg-charcoal-800 {
-  color: #E5E7EB !important;
   background-color: #202523 !important;
-  border-color: #3A413E !important;
+  border-color: #2A302D !important;
 }
-
-/* Secondary button (Hide banner) */
-#welcome-hero-banner button:not(.bg-volt-400):not([class*="bg-sage"]) {
+html.dark #welcome-hero-banner button:not(.bg-volt-400):not([class*="bg-sage"]) {
   color: #E5E7EB !important;
   background-color: #2A302D !important;
 }
 
-/* =========================================================
-   Welcome hero banner: fixed colours on the dark card.
-   The #welcome-hero-banner ID outranks the global text rules.
-   ========================================================= */
-#welcome-hero-banner {
-  background-color: #171A19 !important;   /* charcoal-900 */
+html:not(.dark) #welcome-hero-banner {
+  --card-bg: var(--color-sage-100);
+  --card-ink: var(--text-secondary);
 }
+html:not(.dark) #welcome-hero-banner h2 { --card-ink: var(--text-primary); }
+html:not(.dark) #welcome-hero-banner h2 span { --card-ink: var(--color-accent); }
+html:not(.dark) #welcome-hero-banner span.bg-charcoal-800,
+html:not(.dark) #welcome-hero-banner button.bg-charcoal-800 {
+  --card-ink: var(--text-primary);
+  background-color: rgba(23, 53, 35, 0.08);
+  border-color: var(--border-subtle);
+}
+html:not(.dark) #welcome-hero-banner button.bg-charcoal-800:hover { background-color: rgba(23, 53, 35, 0.14); }
 
-#welcome-hero-banner h2 {
-  color: #FFFFFF !important;
-  text-shadow: none;
-}
-
-#welcome-hero-banner h2 span {
-  color: #C5F02E !important;              /* volt accent */
-}
-
-#welcome-hero-banner p {
-  color: #D1D5DB !important;              /* gray-300 */
-}
-
-/* "Instant Access" pill: dark text on the lime background */
-#welcome-hero-banner span.bg-volt-400 {
-  color: #101312 !important;              /* charcoal-950 */
-}
-
-/* "Encrypted On-Device Storage" pill */
-#welcome-hero-banner span.bg-charcoal-800 {
-  color: #D1D5DB !important;
-  background-color: #202523 !important;   /* charcoal-800 */
-  border-color: #2A302D !important;       /* charcoal-700 */
-}
-
-/* "Hide Banner" button */
-#welcome-hero-banner button.bg-charcoal-800 {
-  color: #D1D5DB !important;
-  background-color: #202523 !important;
-}
-
-/* "Build Workout Plan" button keeps its white text */
-#welcome-hero-banner button.btn-primary {
-  color: #FFFFFF !important;
-}
+/* Greeting avatar tiles: soft accent tint in light mode instead of a charcoal tile */
+html:not(.dark) #dash-avatar,
+html:not(.dark) #mobile-header-avatar,
+html:not(.dark) #profile-avatar-preview { background-color: var(--theme-accent-soft); }
 
 /* Tappable muscle picker (Add Exercise by muscle) */
 .mf-pick { cursor: pointer; transition: fill 0.2s ease; }

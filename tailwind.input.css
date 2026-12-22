@@ -1,21 +1,25 @@
 /* ==========================================================================
-   weGogym Tailwind Input CSS
+   bodYBhai Tailwind Input CSS
    Source file for `npm run build:css` (tailwindcss -c tailwind-config.js -i ... -o styles.tailwind.css)
    Defines all CSS custom properties referenced by tailwind-config.js
    ========================================================================== */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 :root {
   /* Volt/Accent (Forest Green #1B5E3B) — used by Tailwind config color.volt */
   --volt-400: 27 94 59;
 
-  /* Ice/Yellow (Lime #C5F02E) — used by Tailwind config color.ice */
+  /* Ice/Yellow (Lime #C8F542) — used by Tailwind config color.ice */
   --ice-400: 197 240 46;
 
   /* Semantic tokens (mirror of styles.css variables) */
   --color-bg: #F5EEDC;
   --color-card: #FFF9EA;
   --color-accent: #1B5E3B;
-  --color-highlight: #C5F02E;
+  --color-highlight: #C8F542;
   --color-text: #173523;
   --color-espresso: #12452B;
 
@@ -82,8 +86,8 @@ html.dark {
   --color-bg: #171A19;
   --color-card: #202523;
   --color-cream: #F4F7F2;
-  --color-accent: #C5F02E;
-  --color-highlight: #C5F02E;
+  --color-accent: #C8F542;
+  --color-highlight: #C8F542;
   --color-text: #F4F7F2;
 
   --color-navy-50: #F4F7F2;

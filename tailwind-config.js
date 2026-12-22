@@ -4,7 +4,7 @@
 const alpha = (name) => `rgb(var(${name}) / <alpha-value>)`;
 
 module.exports = {
-  content: ["./index.html", "./app.js", "./nutrition.js"],
+  content: ["./main.html", "./app.js", "./nutrition.js"],
   darkMode: "class",
   theme: {
     extend: {

@@ -1,15 +1,16 @@
 
 {
   "id": "/",
-  "name": "weGogym — Performance OS",
-  "short_name": "weGogym",
+  "name": "bodYBhai — Performance OS",
+  "short_name": "bodYBhai",
   "description": "Workout planning, gym tracking and nutrition tracking.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
+  "related_applications": [{ "platform": "webapp", "url": "/manifest.webmanifest" }],
   "orientation": "portrait-primary",
-  "background_color": "#171A19",
-  "theme_color": "#1B5E3B",
+  "background_color": "#F7F8F7",
+  "theme_color": "#84CC16",
   "icons": [
     {
       "src": "/icons/icon-192.png",

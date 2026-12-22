@@ -1,12 +1,12 @@
 // Nutrition Calculator Engine
-// weGogym Smart Dynamic Nutrition & Macro Calculator
+// bodYBhai Smart Dynamic Nutrition & Macro Calculator
 
 'use strict';
 
 // Default profile values
 const DEFAULT_PROFILE = {
   age: 26,
-  sex: 'male',
+  sex: 'unspecified',
   heightCm: 178,
   currentWeightKg: 75,
   activityLevel: 'moderately_active',
@@ -72,7 +72,7 @@ function normalizeGoal(goal) {
 
 // Calculate BMR using Mifflin-St Jeor equation
 function calculateBMR(weightKg, heightCm, age, sex) {
-  const sexConstant = sex === 'female' ? -161 : 5;
+  const sexConstant = sex === 'female' ? -161 : sex === 'male' ? 5 : -78;
   return (10 * weightKg) + (6.25 * heightCm) - (5 * age) + sexConstant;
 }
 
@@ -120,13 +120,13 @@ function calculateCarbs(dailyCalories, proteinG, fatG) {
 // Plausible human ranges. Values outside these are almost always typos,
 // and they would otherwise produce negative macros.
 const VALID_RANGES = {
-  age: { min: 10, max: 100 },
+  age: { min: 13, max: 100 },
   heightCm: { min: 100, max: 250 },
   currentWeightKg: { min: 25, max: 300 }
 };
 
 // Conservative floors below which a target should be reviewed by a professional.
-const SAFE_CALORIE_FLOOR = { female: 1200, male: 1500 };
+const SAFE_CALORIE_FLOOR = { female: 1200, male: 1500, unspecified: 1500 };
 
 function inRange(value, range) {
   return Number.isFinite(value) && value >= range.min && value <= range.max;
@@ -136,7 +136,7 @@ function inRange(value, range) {
 // The calorie target is never silently replaced. If macro minimums cannot fit
 // inside it, the result says so via isWithinTolerance and a warning.
 function calculateNutrition(profile = {}) {
-  const sex = profile.sex === 'female' ? 'female' : 'male';
+  const sex = ['female', 'male', 'unspecified'].includes(profile.sex) ? profile.sex : 'unspecified';
   const age = Number(profile.age);
   const heightCm = Number(profile.heightCm);
   const weightKg = Number(profile.currentWeightKg);

@@ -1,7 +1,7 @@
 {
-  "name": "wegogym",
+  "name": "bodybhai",
   "private": true,
-  "description": "weGogym performance app",
+  "description": "bodYBhai performance app",
   "scripts": {
     "build:css": "tailwindcss -c tailwind-config.js -i tailwind.input.css -o styles.tailwind.css --minify"
   },

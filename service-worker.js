@@ -1,16 +1,25 @@
-// weGogym service worker: offline-capable app shell.
+// bodYBhai service worker: offline-capable app shell.
 // Strategy:
 //  - Navigations: network first, fall back to the cached shell when offline.
-//  - Other GETs (same-origin files and CDN scripts/styles/fonts): stale-while-revalidate.
-//    Opaque cross-origin responses (no-cors CDN scripts) are cached too, since they cannot be inspected.
-const CACHE_NAME = 'wegogym-shell-v11';
+//  - Other GETs: stale-while-revalidate, strictly same-origin only.
+const CACHE_NAME = 'bodybhai-shell-v55';
 
 // Relative to this file so the app works from any sub-path.
 const SHELL = [
   './',
   './index.html',
+  './gate.js',
+  './main.html',
+  './login.css',
+  './login.js',
+  './index-restore.js',
   './styles.css',
   './styles.tailwind.css',
+  './theme-lime.css',
+  './print.css',
+  './actions.js',
+  './vendor/lucide.min.js',
+  './vendor/chart.umd.js',
   './app.js',
   './nutrition.js',
   './manifest.webmanifest',
@@ -37,6 +46,8 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   const request = event.request;
   if (request.method !== 'GET') return;
+  const requestUrl = new URL(request.url);
+  if (requestUrl.origin !== self.location.origin) return;
 
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
@@ -44,8 +55,7 @@ self.addEventListener('fetch', event => {
 
     const network = fetch(request)
       .then(response => {
-        // Only cache successful or opaque responses; never cache errors.
-        if (response && (response.ok || response.type === 'opaque')) {
+        if (response && response.ok && response.type === 'basic') {
           cache.put(request, response.clone()).catch(() => {});
         }
         return response;
@@ -56,7 +66,7 @@ self.addEventListener('fetch', event => {
       const fresh = await network;
       if (fresh) return fresh;
       // Offline: serve the cached shell, never a generic browser error page.
-      return (await cache.match(request)) || (await cache.match('./index.html')) || Response.error();
+      return (await cache.match(request, { ignoreSearch: true })) || (await cache.match('./index.html')) || Response.error();
     }
 
     if (cached) {

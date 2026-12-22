@@ -1,6 +1,8 @@
-# weGogym
+# bodYBhai
 
 A personal performance tracker for strength training. It tracks workouts, personal records, body measurements, and progress photos, and includes a nutrition calculator that sets daily calorie and macro targets. It runs as an installable, offline-capable Progressive Web App (PWA) with light and dark themes.
+
+The interface branding is bodYBhai. Existing local storage keys and photo database names are intentionally unchanged so data saved by earlier weGogym versions remains available.
 
 ## Features
 
@@ -8,10 +10,11 @@ A personal performance tracker for strength training. It tracks workouts, person
 - **Quick Session**: log a workout quickly.
 - **Personal records (PRs)**: track best lifts and show them as PR cards.
 - **Body progress**: record measurements and view the change since the first entry (delta and percentage), charted over time.
-- **Progress photos**: store photos alongside your progress.
+- **Progress photos**: add photos to your progress record. They are encrypted in the browser.
 - **Nutrition targets**: calculates BMR (Mifflin-St Jeor), TDEE, a goal-based calorie target, and protein, fat, and carb targets from your profile.
 - **Printable reports**: a report area with KPIs, PR cards, and photos that can be printed.
-- **Profile and settings**: age, sex, height, weight, activity level, and fitness goal, plus theme and unit preferences.
+- **Athlete and settings**: profile details, fitness goals, theme, unit, and reminder preferences.
+- **Data Backup & Restore**: download all local storage and progress photos to a versioned JSON backup, then validate, preview, and confirm a restore with automatic rollback protection. Backups include Athlete ID metadata and can also be selected from the landing page before a profile exists.
 - **Offline support**: the app shell is cached by a service worker, so the app opens without a network connection.
 - **Installable**: a web app manifest lets you add the app to your home screen. Browsers that support direct install show an "Install App" button; others use the browser menu.
 
@@ -19,8 +22,14 @@ A personal performance tracker for strength training. It tracks workouts, person
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | Main page and layout. Loads the stylesheets and scripts. |
+| `main.html` | Main page and layout. Loads the stylesheets and scripts. |
 | `app.js` | Application logic: tabs, dashboard, workouts, PRs, measurements, photos, reports, theme, and charts (Chart.js). |
+| `index.html`, `login.js`, `login.css` | Entry page: onboarding and Athlete Card (`index.html?card`). |
+| `gate.js` | Sends visitors without a profile from `main.html` to `index.html`. |
+| `actions.js` | Handles clicks and form events declared in the markup, limited to an approved list of functions. |
+| `vercel.json` | Security headers, including the Content Security Policy. Keep it in step with the policy in `main.html`. |
+| `.vercelignore` | Files that are not published. |
+| `print.css` | Layout of the exported recap PDF. |
 | `nutrition.js` | Nutrition calculation engine. Exports `calculateNutrition` and related helpers, or sets `window.wegogymNutrition` in the browser. |
 | `styles.css` | Custom styles, including theme overrides and toast notifications. |
 | `styles.tailwind.css` | Compiled Tailwind CSS, generated from the Tailwind config. |
@@ -33,7 +42,7 @@ A personal performance tracker for strength training. It tracks workouts, person
 
 ### Run locally
 
-The service worker only works over `https://` or `localhost`, so serve the folder with a static server instead of opening `index.html` directly:
+The service worker only works over `https://` or `localhost`, so serve the folder with a static server instead of opening `main.html` directly:
 
 ```bash
 npx serve .
@@ -50,7 +59,7 @@ npm install
 npm run build:css
 ```
 
-The build script reads `tailwind.input.css` and writes `styles.tailwind.css`. Make sure `tailwind.input.css` is in the project root. It was not included in the uploaded files, so the build will fail until it is added.
+The build script reads `tailwind.input.css` (theme tokens and Tailwind directives) and writes the generated utility stylesheet to `styles.tailwind.css`.
 
 ### Deploy
 
@@ -59,7 +68,7 @@ Serve all files from the same folder over HTTPS. The service worker and the inst
 ## Updating the app
 
 1. Make your changes.
-2. Bump `CACHE_NAME` in `service-worker.js` (for example, `wegogym-shell-v9` to `wegogym-shell-v10`). This makes browsers fetch the updated files instead of serving the cached copies.
+2. Bump `CACHE_NAME` in `service-worker.js` (for example, `bodybhai-shell-v30` to `bodybhai-shell-v31`). This makes browsers fetch the updated files instead of serving the cached copies.
 3. Upload the changed files and do a hard reload.
 
 If a shell file is added or renamed, update the `SHELL` list in `service-worker.js` as well.
@@ -85,10 +94,15 @@ Modern Chrome, Edge, Firefox, Safari, and their mobile versions. Direct install 
 
 ## Known issues
 
-- `package.json` expects `tailwind.input.css`, which is not in the repository yet.
-- `index.html` loads `styles.css` and the compiled Tailwind file. Any custom style changes need to go into `styles.css` to take effect.
 - The service worker caches the shell files with a stale-while-revalidate strategy, so users may see the previous version on their first reload after an update.
 
-## License
+## Security
 
-Private project. All rights reserved.
+bodYBhai has no backend and no sign-in. Data stays in this browser. Progress photos are encrypted in IndexedDB with AES-GCM. Workouts, measurements and profile details remain readable in localStorage, and exported JSON backups are readable. There is no sign-in or passphrase lock, so anyone with access to this browser profile can view the app data. Athlete ID metadata is included in newly created backups; older backups without it receive a newly generated ID during restore.
+
+- Scripts load only from the app itself. Chart.js 4.4.1 and Lucide 1.66.0 are bundled in `vendor/`. Inline scripts and inline event handlers are blocked.
+- Stored data and imported backups are validated, and text is escaped before it is rendered.
+
+**When adding UI:** do not write `onclick="..."`; the browser will block it. Use `data-click='[["functionName","arg"]]'` (also `data-change`, `data-input`, `data-submit`), add the name to the list in `actions.js`, and wrap dynamic arguments in `inlineJsArg()`. Wrap any other user text in `esc()`.
+
+Details and remaining limits: `security-audit-report.md`.
