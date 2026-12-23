@@ -89,11 +89,16 @@
 
   <!-- Mobile Top Header -->
   <header id="mobile-header" class="lg:hidden sticky top-0 z-30 bg-white/90 dark:bg-charcoal-950/90 backdrop-blur-xl border-b border-gray-300 dark:border-charcoal-700 px-4 py-3 flex items-center justify-between">
-    <div class="flex items-center gap-2.5" data-click="[[&quot;switchTab&quot;,&quot;dashboard&quot;]]">
-      <div class="brand-tile">
-        <img src="icons/icon-192.png" alt="bodYBhai logo" class="brand-logo-img" />
+    <div class="flex items-center gap-2.5">
+      <button type="button" id="mobile-menu-btn" data-click="[[&quot;toggleMobileMore&quot;,true]]" class="p-2 rounded-full bg-gray-100 dark:bg-charcoal-800 text-gray-800 dark:text-gray-200 border border-gray-300 dark:border-charcoal-700" title="Open navigation menu" aria-label="Open navigation menu" aria-controls="mobile-more-drawer" aria-expanded="false">
+        <i data-lucide="menu" class="w-4 h-4"></i>
+      </button>
+      <div class="flex items-center gap-2.5 cursor-pointer" data-click="[[&quot;switchTab&quot;,&quot;dashboard&quot;]]">
+        <div class="brand-tile">
+          <img src="icons/icon-192.png" alt="bodYBhai logo" class="brand-logo-img" />
+        </div>
+        <span class="font-display font-extrabold text-lg text-gray-900 dark:text-gray-100">bodYBhai</span>
       </div>
-      <span class="font-display font-extrabold text-lg text-gray-900 dark:text-gray-100">bodYBhai</span>
     </div>
 
     <div class="flex items-center gap-2">

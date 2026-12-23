@@ -1925,7 +1925,11 @@ const CATEGORY_EMOJIS = {
     }
 
     function toggleMobileMore(show) {
-      document.getElementById('mobile-more-drawer').classList.toggle('hidden', !show);
+      const drawer = document.getElementById('mobile-more-drawer');
+      drawer.classList.toggle('hidden', !show);
+      document.body.style.overflow = show ? 'hidden' : '';
+      const btn = document.getElementById('mobile-menu-btn');
+      if (btn) btn.setAttribute('aria-expanded', show ? 'true' : 'false');
     }
 
 
