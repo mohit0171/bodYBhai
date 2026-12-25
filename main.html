@@ -372,11 +372,22 @@
             <div>
               <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-300 mb-2.5"><span class="step-emoji" aria-hidden="true">💪</span><span data-copy-key="plan.level">2. What’s your level?</span></label>
               <div id="plan-level-chips" class="grid grid-cols-3 gap-2"></div>
+              <p id="plan-level-desc" class="text-[11px] text-gray-500 dark:text-gray-400 mt-2"></p>
             </div>
             <div>
               <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-300 mb-2.5"><span class="step-emoji" aria-hidden="true">⏱️</span><span data-copy-key="plan.duration">3. Session length?</span></label>
               <div id="plan-duration-chips" class="grid grid-cols-4 gap-2"></div>
             </div>
+          </div>
+
+          <!-- Conditional Workout Split Selection (Intermediate & Advanced only) -->
+          <div id="plan-split-section" class="hidden">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-300"><span class="step-emoji" aria-hidden="true">🧩</span>Choose Your Workout Split</label>
+              <span class="text-[11px] text-gray-500 dark:text-gray-400">Select matching training days below</span>
+            </div>
+            <div id="plan-split-cards" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+            <p id="plan-split-error" role="alert" class="hidden text-xs font-semibold text-rose-500 mt-2"></p>
           </div>
 
           <!-- Step 3: Days Per Week & Individual Day Selection -->

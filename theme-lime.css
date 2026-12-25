@@ -2228,10 +2228,18 @@ body #modal-content p.font-bold.text-ice-400{
 }
 
 #tab-plan button[data-click*="discardDraftPlan"]{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:0.375rem;
   background:#FEF2F2!important;
   border:1.5px solid var(--plan-danger)!important;
   color:#B91C1C!important;
   transition:background-color .18s ease,transform .18s ease,box-shadow .18s ease;
+}
+
+#tab-plan button[data-click*="discardDraftPlan"] *{
+  color:#B91C1C!important;
 }
 
 #tab-plan button[data-click*="discardDraftPlan"]:hover:not(:disabled){
@@ -2343,11 +2351,21 @@ html.dark #tab-plan #plan-goal-chips .plan-selection-goal:first-child:not(.is-se
 }
 
 #tab-plan .box-plan-training-day button[title="Remove"]{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:1.75rem;
+  height:1.75rem;
+  padding:0!important;
   background:#FEF2F2!important;
   border:1.5px solid #DC2626!important;
-  border-radius:999px!important;
+  border-radius:9999px!important;
   color:#B91C1C!important;
   transition:background-color .18s ease,color .18s ease,transform .18s ease;
+}
+
+#tab-plan .box-plan-training-day button[title="Remove"] *{
+  color:#B91C1C!important;
 }
 
 #tab-plan .box-plan-training-day button[title="Remove"]:hover:not(:disabled){
@@ -2392,11 +2410,54 @@ html.dark #tab-plan .plan-action-regenerate *{
 }
 
 html:not(.dark) #tab-plan .plan-selection-control.is-selected,
-html.dark #tab-plan .plan-selection-control.is-selected,
-html:not(.dark) #tab-plan .plan-selection-control.is-selected *,
-html.dark #tab-plan .plan-selection-control.is-selected *{
+html.dark #tab-plan .plan-selection-control.is-selected{
   background-color:var(--plan-lime)!important;
   border-color:#111827!important;
+  color:#111827!important;
+}
+
+html:not(.dark) #tab-plan .plan-selection-control.is-selected *:not(.plan-split-badge),
+html.dark #tab-plan .plan-selection-control.is-selected *:not(.plan-split-badge){
+  color:#111827!important;
+}
+
+#tab-plan .plan-selection-control.plan-selection-day-count{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:2rem;
+  height:2rem;
+  padding:0!important;
+  border-radius:9999px!important;
+}
+
+#tab-plan .plan-split-badge{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  white-space:nowrap;
+  font-size:0.65rem;
+  font-weight:800;
+  letter-spacing:0.04em;
+  line-height:1;
+  text-transform:uppercase;
+  padding:0.3rem 0.55rem;
+  border-radius:9999px;
+}
+
+html:not(.dark) #tab-plan .plan-selection-control:not(.is-selected) .plan-split-badge{
+  background-color:#E5E7EB!important;
+  color:#1F2937!important;
+}
+
+html.dark #tab-plan .plan-selection-control:not(.is-selected) .plan-split-badge{
+  background-color:#323935!important;
+  color:#F7F8F7!important;
+}
+
+#tab-plan .plan-selection-control.is-selected .plan-split-badge{
+  background-color:rgba(17,24,39,0.14)!important;
   color:#111827!important;
 }
 
@@ -3856,4 +3917,25 @@ html.dark .theme-popover {
   to {
     opacity: 1;
   }
+}
+
+/* Workout Plan Exercise Drag-and-Drop */
+.plan-drag-handle {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.plan-exercise-item.is-dragging {
+  opacity: 0.72;
+  border-color: var(--color-primary) !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+  transform: scale(1.01);
+  position: relative;
+  z-index: 10;
+}
+
+.is-drag-sorting .plan-exercise-item {
+  user-select: none;
+  -webkit-user-select: none;
 }

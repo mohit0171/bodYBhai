@@ -382,6 +382,7 @@ const CATEGORY_EMOJIS = {
       planBuilder: {
         goal: 'Muscle Growth',
         level: 'Intermediate',
+        split: null,
         duration: 60,
         daysPerWeek: 4,
         selectedDays: ['Mon', 'Tue', 'Thu', 'Fri'],
@@ -665,6 +666,7 @@ const CATEGORY_EMOJIS = {
         name: boundedStoredText(value.name, 120, 'Workout Plan'),
         goal: boundedStoredText(value.goal, 40, 'Muscle Growth'),
         level: boundedStoredText(value.level, 30, 'Intermediate'),
+        split: ['ppl', 'upper_lower', 'arnold', 'adv_ppl'].includes(value.split) ? value.split : null,
         duration: storedNumber(value.duration, 1, 360, 60),
         createdAt: validStoredDate(value.createdAt) ? value.createdAt : todayISO(),
         days
@@ -972,6 +974,8 @@ const CATEGORY_EMOJIS = {
               ? sourceBuilder.goal : DEFAULT_DB.planBuilder.goal,
             level: ['Beginner', 'Intermediate', 'Advanced'].includes(sourceBuilder.level)
               ? sourceBuilder.level : DEFAULT_DB.planBuilder.level,
+            split: ['ppl', 'upper_lower', 'arnold', 'adv_ppl'].includes(sourceBuilder.split)
+              ? sourceBuilder.split : null,
             duration: storedNumber(sourceBuilder.duration, 15, 180, DEFAULT_DB.planBuilder.duration),
             daysPerWeek: storedNumber(sourceBuilder.daysPerWeek, 1, 7, DEFAULT_DB.planBuilder.daysPerWeek),
             selectedDays: selectedDays.length ? selectedDays : DEFAULT_DB.planBuilder.selectedDays,
@@ -3545,7 +3549,104 @@ const CATEGORY_EMOJIS = {
      *************************************************************************/
     const GOALS_LIST = ['Strength', 'Muscle Growth', 'Fat Loss', 'Endurance', 'Calisthenics'];
     const LEVELS_LIST = ['Beginner', 'Intermediate', 'Advanced'];
+    const LEVEL_DEFINITIONS = {
+      Beginner: 'Less than 1 year of consistent workout experience.',
+      Intermediate: 'More than 1 year and up to 3 years of workout experience.',
+      Advanced: 'More than 3 years of consistent workout experience.'
+    };
+    const WORKOUT_SPLITS = [
+      {
+        id: 'ppl',
+        name: 'Push Pull Legs (PPL)',
+        days: 6,
+        levels: ['Intermediate', 'Advanced'],
+        description: 'Push, Pull, and Legs trained twice weekly for balanced muscle growth.',
+        schedule: [
+          { title: 'Push — Chest, Shoulders & Triceps', cats: ['Chest', 'Shoulders', 'Triceps'] },
+          { title: 'Pull — Back, Rear Delts & Biceps', cats: ['Back', 'Biceps', 'Forearms'] },
+          { title: 'Legs — Quads, Hamstrings & Core', cats: ['Legs', 'Abs'] },
+          { title: 'Push — Chest, Delts & Triceps', cats: ['Chest', 'Shoulders', 'Triceps'] },
+          { title: 'Pull — Back, Biceps & Forearms', cats: ['Back', 'Biceps', 'Forearms'] },
+          { title: 'Legs — Posterior & Core', cats: ['Legs', 'Abs'] }
+        ]
+      },
+      {
+        id: 'arnold',
+        name: 'Arnold Split',
+        days: 6,
+        levels: ['Advanced'],
+        description: 'Chest & Back, Shoulders & Arms, and Legs repeated twice per week.',
+        schedule: [
+          { title: 'Chest & Back', cats: ['Chest', 'Back'] },
+          { title: 'Shoulders & Arms', cats: ['Shoulders', 'Biceps', 'Triceps', 'Forearms'] },
+          { title: 'Legs & Abs', cats: ['Legs', 'Abs'] },
+          { title: 'Chest & Back (Volume)', cats: ['Chest', 'Back'] },
+          { title: 'Shoulders & Arms (Volume)', cats: ['Shoulders', 'Biceps', 'Triceps', 'Forearms'] },
+          { title: 'Legs & Core', cats: ['Legs', 'Abs'] }
+        ]
+      },
+      {
+        id: 'adv_ppl',
+        name: 'Advanced PPL (Strength + Hypertrophy)',
+        days: 6,
+        levels: ['Advanced'],
+        description: 'Heavy strength-focused PPL early in the week, hypertrophy volume later.',
+        schedule: [
+          { title: 'Push Strength — Chest, Shoulders & Triceps', cats: ['Chest', 'Shoulders', 'Triceps'], reps: '5–8', rest: '120–150s' },
+          { title: 'Pull Strength — Back & Biceps', cats: ['Back', 'Biceps', 'Forearms'], reps: '5–8', rest: '120–150s' },
+          { title: 'Legs Strength — Quads, Posterior & Core', cats: ['Legs', 'Abs'], reps: '5–8', rest: '120–150s' },
+          { title: 'Push Hypertrophy — Chest, Delts & Triceps', cats: ['Chest', 'Shoulders', 'Triceps'], reps: '10–12', rest: '75–90s' },
+          { title: 'Pull Hypertrophy — Back, Rear Delts & Biceps', cats: ['Back', 'Biceps', 'Forearms'], reps: '10–12', rest: '75–90s' },
+          { title: 'Legs Hypertrophy — Legs & Abs', cats: ['Legs', 'Abs'], reps: '10–15', rest: '75–90s' }
+        ]
+      },
+      {
+        id: 'upper_lower',
+        name: 'Upper / Lower',
+        days: 4,
+        levels: ['Intermediate', 'Advanced'],
+        description: 'Four focused upper and lower sessions with built-in recovery days.',
+        schedule: [
+          { title: 'Upper Body A (Push Focus)', cats: ['Chest', 'Back', 'Shoulders', 'Triceps'] },
+          { title: 'Lower Body A (Quads & Core)', cats: ['Legs', 'Abs'] },
+          { title: 'Upper Body B (Pull & Arm Focus)', cats: ['Back', 'Chest', 'Shoulders', 'Biceps'] },
+          { title: 'Lower Body B (Posterior & Core)', cats: ['Legs', 'Abs'] }
+        ]
+      }
+    ];
     const DURATIONS_LIST = [30, 45, 60, 75];
+
+    let planSplitError = '';
+
+    function getSplitsForLevel(level) {
+      if (level === 'Beginner') return [];
+      return WORKOUT_SPLITS.filter(s => s.levels.includes(level));
+    }
+
+    function validatePlanSplitSelection(notifyOnClear = false) {
+      const pb = db.planBuilder;
+      if (pb.level === 'Beginner') {
+        pb.split = null;
+        planSplitError = '';
+        return null;
+      }
+      const levelSplits = getSplitsForLevel(pb.level);
+      if (!pb.split) return null;
+      const chosen = levelSplits.find(s => s.id === pb.split);
+      if (!chosen) {
+        pb.split = null;
+        planSplitError = '';
+        return null;
+      }
+      if (pb.selectedDays.length !== chosen.days) {
+        pb.split = null;
+        planSplitError = `Please select ${chosen.days} workout days to use this split.`;
+        if (notifyOnClear) showToast(planSplitError, 'error');
+        return null;
+      }
+      planSplitError = '';
+      return chosen;
+    }
 
     function renderWorkoutPlanBuilder() {
       const pb = db.planBuilder;
@@ -3568,12 +3669,55 @@ const CATEGORY_EMOJIS = {
 
       // Experience Level
       document.getElementById('plan-level-chips').innerHTML = LEVELS_LIST.map(l => `
-        <button type="button" data-click="[[&quot;setPlanBuilderField&quot;,&quot;level&quot;,${inlineJsArg(l)}]]" class="plan-selection-control plan-selection-level py-2 px-3 rounded-xl text-xs font-bold transition ${
+        <button type="button" data-click="[[&quot;setPlanBuilderField&quot;,&quot;level&quot;,${inlineJsArg(l)}]]" title="${esc(LEVEL_DEFINITIONS[l] || '')}" class="plan-selection-control plan-selection-level py-2 px-3 rounded-xl text-xs font-bold transition ${
           pb.level === l
             ? 'is-selected font-extrabold'
             : 'bg-gray-100 dark:bg-charcoal-800 text-gray-600 dark:text-gray-300'
         }">${esc(l)}</button>
       `).join('');
+      const levelDescEl = document.getElementById('plan-level-desc');
+      if (levelDescEl) {
+        levelDescEl.textContent = `${pb.level}: ${LEVEL_DEFINITIONS[pb.level] || ''}`;
+      }
+
+      // Conditional Workout Split Selection (Intermediate & Advanced only)
+      const splitSection = document.getElementById('plan-split-section');
+      const splitCards = document.getElementById('plan-split-cards');
+      const splitErrorEl = document.getElementById('plan-split-error');
+      if (splitSection && splitCards) {
+        validatePlanSplitSelection(false);
+        const levelSplits = getSplitsForLevel(pb.level);
+        if (pb.level === 'Beginner') {
+          splitSection.classList.add('hidden');
+          splitCards.innerHTML = '';
+          if (splitErrorEl) {
+            splitErrorEl.textContent = '';
+            splitErrorEl.classList.add('hidden');
+          }
+        } else {
+          splitSection.classList.remove('hidden');
+          splitCards.innerHTML = levelSplits.map(s => {
+            const selected = pb.split === s.id;
+            return `
+              <button type="button" data-click="[[&quot;setPlanBuilderField&quot;,&quot;split&quot;,${inlineJsArg(s.id)}]]" aria-pressed="${selected ? 'true' : 'false'}" class="plan-selection-control text-left p-3.5 rounded-2xl border transition flex flex-col gap-1.5 ${
+                selected
+                  ? 'is-selected'
+                  : 'bg-gray-100 dark:bg-charcoal-800 border-transparent text-gray-700 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-charcoal-700'
+              }">
+                <div class="flex items-center justify-between gap-2 w-full">
+                  <span class="text-xs font-extrabold">${esc(s.name)}</span>
+                  <span class="plan-split-badge">${esc(s.days)} Days</span>
+                </div>
+                <p class="text-[11px] leading-snug ${selected ? 'opacity-90' : 'text-gray-500 dark:text-gray-400'}">${esc(s.description)}</p>
+              </button>
+            `;
+          }).join('');
+          if (splitErrorEl) {
+            splitErrorEl.textContent = planSplitError;
+            splitErrorEl.classList.toggle('hidden', !planSplitError);
+          }
+        }
+      }
 
       // Duration
       document.getElementById('plan-duration-chips').innerHTML = DURATIONS_LIST.map(d => `
@@ -3666,18 +3810,26 @@ const CATEGORY_EMOJIS = {
                       ${esc(copyText('plan.start'))}
                     </button>
                   </div>
-                  <div class="space-y-2 pt-2 border-t border-gray-200 dark:border-charcoal-700">
+                  <div class="pt-2 border-t border-gray-200 dark:border-charcoal-700 space-y-2">
+                    ${d.exercises.length > 1 ? '<p class="text-[11px] text-gray-400">Drag ⋮⋮ to reorder exercises up or down</p>' : ''}
+                    <div class="space-y-2" data-plan-day-list="${esc(day)}">
                     ${d.exercises.map((ex, idx) => `
-                      <div class="elevated-box p-2.5 flex items-center justify-between gap-2 text-xs">
-                        <div>
-                          <p class="font-bold">${idx + 1}. ${esc(ex.name)}</p>
-                          <p class="text-[11px] text-gray-400">${esc(ex.equipment)} • ${esc(ex.sets)} sets × ${esc(ex.reps)}</p>
+                      <div class="elevated-box p-2.5 flex items-center justify-between gap-2 text-xs plan-exercise-item" data-plan-day="${esc(day)}" data-ex-index="${idx}">
+                        <div class="flex items-center gap-2 min-w-0">
+                          <span class="plan-drag-handle text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 cursor-grab active:cursor-grabbing flex-shrink-0 p-1" role="button" tabindex="0" aria-label="Drag to reorder ${esc(ex.name)}" title="Drag to reorder">
+                            <i data-lucide="grip-vertical" class="w-4 h-4"></i>
+                          </span>
+                          <div class="min-w-0">
+                            <p class="font-bold plan-exercise-title">${idx + 1}. ${esc(ex.name)}</p>
+                            <p class="text-[11px] text-gray-400">${esc(ex.equipment)} • ${esc(ex.sets)} sets × ${esc(ex.reps)}</p>
+                          </div>
                         </div>
-                        <button data-click="[[&quot;removeExerciseFromPlanDay&quot;,${inlineJsArg(day)},${inlineJsArg(Number(idx))}]]" class="text-gray-400 hover:text-rose-400 p-1" title="Remove">
+                        <button data-click="[[&quot;removeExerciseFromPlanDay&quot;,${inlineJsArg(day)},${inlineJsArg(Number(idx))}]]" class="text-gray-400 hover:text-rose-400 p-1 flex-shrink-0" title="Remove">
                           <i data-lucide="x" class="w-3.5 h-3.5"></i>
                         </button>
                       </div>
                     `).join('')}
+                    </div>
                   </div>
                   <button data-click="[[&quot;openMuscleAddModal&quot;,&quot;day&quot;,${inlineJsArg(day)}]]" class="add-exercise-btn add-exercise-btn--block">
                     <i data-lucide="plus" class="w-3.5 h-3.5"></i> ${esc(copyText('plan.addExercise'))}
@@ -3693,7 +3845,28 @@ const CATEGORY_EMOJIS = {
     }
 
     function setPlanBuilderField(key, val) {
+      if (key === 'split') {
+        const levelSplits = getSplitsForLevel(db.planBuilder.level);
+        const chosen = levelSplits.find(s => s.id === val);
+        if (!chosen) return;
+        if (db.planBuilder.selectedDays.length !== chosen.days) {
+          planSplitError = `Please select ${chosen.days} workout days to use this split.`;
+          showToast(planSplitError, 'error');
+          renderWorkoutPlanBuilder();
+          return;
+        }
+        planSplitError = '';
+        db.planBuilder.split = val;
+        saveDB();
+        renderWorkoutPlanBuilder();
+        return;
+      }
+
       db.planBuilder[key] = val;
+      if (key === 'level') {
+        planSplitError = '';
+        validatePlanSplitSelection(true);
+      }
       saveDB();
       renderWorkoutPlanBuilder();
     }
@@ -3708,6 +3881,7 @@ const CATEGORY_EMOJIS = {
         7: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
       };
       db.planBuilder.selectedDays = presets[count] || ['Mon', 'Wed', 'Fri'];
+      validatePlanSplitSelection(true);
       saveDB();
       renderWorkoutPlanBuilder();
     }
@@ -3724,6 +3898,7 @@ const CATEGORY_EMOJIS = {
         db.planBuilder.selectedDays.push(day);
         db.planBuilder.selectedDays.sort((a, b) => WEEKDAYS.indexOf(a) - WEEKDAYS.indexOf(b));
       }
+      validatePlanSplitSelection(true);
       saveDB();
       renderWorkoutPlanBuilder();
     }
@@ -3769,8 +3944,30 @@ const CATEGORY_EMOJIS = {
     }
 
     function generateWorkoutPlan(shuffle = false) {
-      const { goal, level, duration, selectedDays, equipment } = db.planBuilder;
+      const { goal, level, split, duration, selectedDays, equipment } = db.planBuilder;
       const n = selectedDays.length;
+      let selectedSplit = null;
+
+      if (level !== 'Beginner') {
+        const levelSplits = getSplitsForLevel(level);
+        const chosen = levelSplits.find(s => s.id === split);
+        if (!chosen) {
+          planSplitError = 'Please select a workout split that matches your selected training days.';
+          showToast(planSplitError, 'error');
+          renderWorkoutPlanBuilder();
+          return;
+        }
+        if (n !== chosen.days) {
+          db.planBuilder.split = null;
+          planSplitError = `Please select ${chosen.days} workout days to use this split.`;
+          saveDB();
+          showToast(planSplitError, 'error');
+          renderWorkoutPlanBuilder();
+          return;
+        }
+        planSplitError = '';
+        selectedSplit = chosen;
+      }
 
       // Smart Split Templates based on number of training days & goal
       const splitTemplates = {
@@ -3816,7 +4013,7 @@ const CATEGORY_EMOJIS = {
         ]
       };
 
-      const templates = splitTemplates[n] || splitTemplates[4];
+      const templates = selectedSplit ? selectedSplit.schedule : (splitTemplates[n] || splitTemplates[4]);
       const setsCount = level === 'Beginner' ? 3 : level === 'Intermediate' ? 4 : 4;
       const repScheme = goal === 'Strength' ? '5–6' : goal === 'Muscle Growth' ? '8–12' : goal === 'Calisthenics' ? '8–12' : goal === 'Fat Loss' ? '12–15' : '15–20';
       const restInterval = goal === 'Strength' ? '120–180s' : goal === 'Muscle Growth' ? '75–90s' : goal === 'Calisthenics' ? '60–90s' : '45–60s';
@@ -3830,9 +4027,16 @@ const CATEGORY_EMOJIS = {
           daysObj[day] = { isRest: true };
           return;
         }
+        if (selectedSplit && trainIdx >= selectedSplit.days) {
+          daysObj[day] = { isRest: true };
+          trainIdx++;
+          return;
+        }
         const tpl = templates[trainIdx % templates.length];
         trainIdx++;
         const cats = splitCategoriesForGoal(tpl.cats, goal);
+        const dayReps = tpl.reps || repScheme;
+        const dayRest = tpl.rest || restInterval;
 
         const usedIds = new Set();
         const chosenExercises = [];
@@ -3864,7 +4068,7 @@ const CATEGORY_EMOJIS = {
               equipment: candidate.equipment,
               category: candidate.category,
               sets: setsCount,
-              reps: repScheme
+              reps: dayReps
             });
           }
           safety++;
@@ -3875,16 +4079,17 @@ const CATEGORY_EMOJIS = {
           title: tpl.title,
           muscles: tpl.cats.join(', '),
           duration,
-          restInterval,
+          restInterval: dayRest,
           exercises: chosenExercises
         };
       });
 
       db.planBuilder.draftPlan = {
         id: 'plan_' + Date.now(),
-        name: `${n}-Day ${goal} Split`,
+        name: selectedSplit ? `${selectedSplit.name} (${goal})` : `${n}-Day ${goal} Split`,
         goal,
         level,
+        split: selectedSplit ? selectedSplit.id : null,
         duration,
         createdAt: todayISO(),
         days: daysObj
@@ -3922,6 +4127,99 @@ const CATEGORY_EMOJIS = {
       saveDB();
       renderWorkoutPlanBuilder();
     }
+
+    function reorderPlanDayExercises(day, orderIndices) {
+      const target = db.planBuilder.draftPlan || db.activePlan;
+      if (!target || !target.days[day]) return;
+      const list = target.days[day].exercises;
+      if (!Array.isArray(list) || orderIndices.length !== list.length) return;
+      const reordered = orderIndices.map(i => list[i]).filter(Boolean);
+      if (reordered.length !== list.length) return;
+      const changed = orderIndices.some((origIdx, pos) => origIdx !== pos);
+      if (!changed) return;
+      target.days[day].exercises = reordered;
+      saveDB();
+      renderWorkoutPlanBuilder();
+    }
+
+    (function bindPlanExerciseDragAndDrop() {
+      let dragState = null;
+
+      function updateLiveNumbers(listEl) {
+        const items = listEl.querySelectorAll('.plan-exercise-item');
+        items.forEach((el, idx) => {
+          const titleEl = el.querySelector('.plan-exercise-title');
+          if (!titleEl) return;
+          titleEl.textContent = titleEl.textContent.replace(/^\d+\.\s*/, `${idx + 1}. `);
+        });
+      }
+
+      function onPointerMove(e) {
+        if (!dragState) return;
+        const { listEl, itemEl } = dragState;
+        const items = [...listEl.querySelectorAll('.plan-exercise-item')];
+        for (const sib of items) {
+          if (sib === itemEl) continue;
+          const rect = sib.getBoundingClientRect();
+          const midY = rect.top + rect.height / 2;
+          const itemIdx = items.indexOf(itemEl);
+          const sibIdx = items.indexOf(sib);
+          if (itemIdx < sibIdx && e.clientY > midY) {
+            listEl.insertBefore(itemEl, sib.nextSibling);
+            updateLiveNumbers(listEl);
+            break;
+          }
+          if (itemIdx > sibIdx && e.clientY < midY) {
+            listEl.insertBefore(itemEl, sib);
+            updateLiveNumbers(listEl);
+            break;
+          }
+        }
+      }
+
+      function endDrag(commit) {
+        if (!dragState) return;
+        const { day, listEl, itemEl } = dragState;
+        dragState = null;
+        window.removeEventListener('pointermove', onPointerMove);
+        window.removeEventListener('pointerup', onPointerUp);
+        window.removeEventListener('pointercancel', onPointerCancel);
+        itemEl.classList.remove('is-dragging');
+        listEl.classList.remove('is-drag-sorting');
+        if (commit) {
+          const orderIndices = [...listEl.querySelectorAll('.plan-exercise-item')]
+            .map(el => Number(el.dataset.exIndex));
+          reorderPlanDayExercises(day, orderIndices);
+        } else {
+          renderWorkoutPlanBuilder();
+        }
+      }
+
+      function onPointerUp() { endDrag(true); }
+      function onPointerCancel() { endDrag(false); }
+
+      document.addEventListener('pointerdown', e => {
+        const handle = e.target.closest?.('.plan-drag-handle');
+        if (!handle) return;
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        const itemEl = handle.closest('.plan-exercise-item');
+        const listEl = handle.closest('[data-plan-day-list]');
+        if (!itemEl || !listEl) return;
+        if (listEl.querySelectorAll('.plan-exercise-item').length < 2) return;
+
+        e.preventDefault();
+        dragState = {
+          day: listEl.dataset.planDayList,
+          listEl,
+          itemEl
+        };
+        itemEl.classList.add('is-dragging');
+        listEl.classList.add('is-drag-sorting');
+        window.addEventListener('pointermove', onPointerMove);
+        window.addEventListener('pointerup', onPointerUp);
+        window.addEventListener('pointercancel', onPointerCancel);
+      });
+    })();
 
     /*************************************************************************
      * 9. TAB 3: WORKOUT LOG, ACTIVE SESSION, REST TIMER & PROGRESS PHOTO PROMPT
@@ -4875,6 +5173,7 @@ const CATEGORY_EMOJIS = {
      * 10b. ADD EXERCISE BY MUSCLE (tap a muscle on the figure to browse exercises)
      *************************************************************************/
     let muscleAddContext = { mode: 'library', day: null };
+    let muscleAddSelectedKey = null;
 
     function openMuscleAddModal(mode, day = null) {
       if (mode === 'day') {
@@ -4885,6 +5184,7 @@ const CATEGORY_EMOJIS = {
         }
       }
       muscleAddContext = { mode, day };
+      muscleAddSelectedKey = null;
 
       const subtitle = mode === 'day'
         ? `Adding to <strong>${esc(day)}</strong>`
@@ -4906,6 +5206,11 @@ const CATEGORY_EMOJIS = {
             <figure class="mf-figure">${mfPickerViewSVG('back')}<figcaption>Back</figcaption></figure>
           </div>
 
+          <div class="relative">
+            <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input id="muscle-add-search" type="search" placeholder="Search exercises..." aria-label="Search exercises" class="w-full pl-11 pr-4 py-2.5 rounded-full bg-gray-100 dark:bg-charcoal-800 border border-gray-200 dark:border-charcoal-700 text-xs font-semibold focus:outline-none focus:border-volt-400" />
+          </div>
+
           <p id="muscle-add-label" class="mf-muscle-list">Tap a muscle to see exercises</p>
           <div id="muscle-add-list" class="space-y-2 max-h-72 overflow-y-auto">
             <p class="text-xs text-slate-400 text-center py-3">Tap a highlighted muscle above.</p>
@@ -4913,6 +5218,11 @@ const CATEGORY_EMOJIS = {
           <button data-click="[[&quot;createExerciseFromContext&quot;]]" class="add-exercise-btn add-exercise-btn--block"><i data-lucide="plus" class="w-3.5 h-3.5"></i> Create new exercise</button>
         </div>
       `);
+
+      const searchInput = document.getElementById('muscle-add-search');
+      if (searchInput) {
+        searchInput.addEventListener('input', () => renderMuscleAddList());
+      }
     }
 
     function mfPickerViewSVG(view) {
@@ -4940,21 +5250,22 @@ const CATEGORY_EMOJIS = {
     }
 
     function selectMuscleForAdd(key) {
+      muscleAddSelectedKey = key;
       document.querySelectorAll('.mf-pick').forEach(el => {
         el.classList.toggle('is-chosen', el.dataset.muscle === key);
       });
-      document.getElementById('muscle-add-label').textContent = MUSCLE_LABELS[key] || key;
+      renderMuscleAddList();
+    }
 
+    function renderMuscleAddList() {
+      const labelEl = document.getElementById('muscle-add-label');
       const list = document.getElementById('muscle-add-list');
-      const exs = exercisesForMuscle(key);
-      if (exs.length === 0) {
-        list.innerHTML = `<p class="text-xs text-slate-400 text-center py-3">No exercises tagged for ${esc(MUSCLE_LABELS[key] || key)} yet.</p>`;
-        return;
-      }
+      if (!labelEl || !list) return;
 
+      const query = (document.getElementById('muscle-add-search')?.value || '').trim().toLowerCase();
       const isDay = muscleAddContext.mode === 'day';
-      list.innerHTML = exs.map(ex => {
-        const isPrimary = getExerciseMuscles(ex).primary.has(key);
+
+      const renderItem = (ex, metaText) => {
         const action = isDay
           ? `[[&quot;confirmAddExerciseToPlanDay&quot;,${inlineJsArg(ex.id)},${inlineJsArg(muscleAddContext.day)},true]]`
           : `[[&quot;openAddExerciseToPlanModal&quot;,${inlineJsArg(ex.id)}]]`;
@@ -4962,13 +5273,45 @@ const CATEGORY_EMOJIS = {
           <div class="elevated-box p-3 flex items-center justify-between gap-2">
             <div class="min-w-0">
               <p class="text-xs font-extrabold truncate">${esc(ex.name)}</p>
-              <p class="text-[11px] text-slate-400">${esc(ex.equipment)} • ${isPrimary ? 'Primary' : 'Secondary'} • ${esc(ex.difficulty)}</p>
+              <p class="text-[11px] text-slate-400">${metaText}</p>
             </div>
             <div class="flex items-center gap-1.5 flex-shrink-0">
               <button data-click="[[&quot;openExerciseDetailModal&quot;,${inlineJsArg(ex.id)}]]" class="px-3 py-1.5 rounded-full bg-gray-100 dark:bg-charcoal-800 text-xs font-bold">Form</button>
               <button data-click="${action}" class="px-3 py-1.5 rounded-full bg-volt-400 text-charcoal-950 text-xs font-extrabold">${isDay ? '+ Add' : '+ Plan'}</button>
             </div>
           </div>`;
+      };
+
+      if (query) {
+        const matches = EXERCISE_DB.filter(ex => (ex.name || '').toLowerCase().includes(query));
+        labelEl.textContent = `Search Results (${matches.length})`;
+        if (matches.length === 0) {
+          list.innerHTML = '<p class="text-xs text-slate-400 text-center py-3">No exercises found</p>';
+          return;
+        }
+        list.innerHTML = matches.map(ex =>
+          renderItem(ex, `${esc(ex.category)} • ${esc(ex.equipment)} • ${esc(ex.difficulty)}`)
+        ).join('');
+        return;
+      }
+
+      if (!muscleAddSelectedKey) {
+        labelEl.textContent = 'Tap a muscle to see exercises';
+        list.innerHTML = '<p class="text-xs text-slate-400 text-center py-3">Tap a highlighted muscle above.</p>';
+        return;
+      }
+
+      const key = muscleAddSelectedKey;
+      labelEl.textContent = MUSCLE_LABELS[key] || key;
+      const exs = exercisesForMuscle(key);
+      if (exs.length === 0) {
+        list.innerHTML = `<p class="text-xs text-slate-400 text-center py-3">No exercises tagged for ${esc(MUSCLE_LABELS[key] || key)} yet.</p>`;
+        return;
+      }
+
+      list.innerHTML = exs.map(ex => {
+        const isPrimary = getExerciseMuscles(ex).primary.has(key);
+        return renderItem(ex, `${esc(ex.equipment)} • ${isPrimary ? 'Primary' : 'Secondary'} • ${esc(ex.difficulty)}`);
       }).join('');
     }
 

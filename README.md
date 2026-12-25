@@ -7,6 +7,7 @@ The interface branding is bodYBhai. Existing local storage keys and photo databa
 ## Features
 
 - **Dashboard**: a summary of recent activity, including a Weekly Training Volume chart (total tonnage lifted per day over the last 7 days) with a switchable volume unit.
+- **Workout Plan Builder**: build a weekly plan by goal, experience level (Beginner, Intermediate, Advanced), compatible workout split (PPL, Arnold Split, Advanced PPL, Upper / Lower), training days, and equipment, with drag-and-drop exercise reordering and cross-muscle exercise search.
 - **Quick Session**: log a workout quickly.
 - **Personal records (PRs)**: track best lifts and show them as PR cards.
 - **Body progress**: record measurements and view the change since the first entry (delta and percentage), charted over time.
@@ -32,6 +33,7 @@ The interface branding is bodYBhai. Existing local storage keys and photo databa
 | `print.css` | Layout of the exported recap PDF. |
 | `nutrition.js` | Nutrition calculation engine. Exports `calculateNutrition` and related helpers, or sets `window.wegogymNutrition` in the browser. |
 | `styles.css` | Custom styles, including theme overrides and toast notifications. |
+| `theme-lime.css` | BodyBhai light/dark theme tokens, component styling, mobile navigation drawer, and bottom toast positioning. |
 | `styles.tailwind.css` | Compiled Tailwind CSS, generated from the Tailwind config. |
 | `tailwind-config.js` | Tailwind configuration: fonts, the static color palette, and theme-aware colors driven by CSS variables. |
 | `service-worker.js` | Offline caching. The cache name (`CACHE_NAME`) must be bumped whenever shell files change. |

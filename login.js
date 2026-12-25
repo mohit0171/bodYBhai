@@ -1,7 +1,11 @@
 'use strict';
 const KEY = 'weGogym_db', META = 'weGogym_athlete', root = document.getElementById('root');
 const DAYS = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
-const EXP = [['Beginner','New to structured training, building consistency'],['Intermediate','Some gym experience, working on strength and muscle'],['Advanced','Experienced, focused on progressive improvement']];
+const EXP = [
+  ['Beginner', 'Less than 1 year of consistent workout experience.'],
+  ['Intermediate', 'More than 1 year and up to 3 years of workout experience.'],
+  ['Advanced', 'More than 3 years of consistent workout experience.']
+];
 const GOALS = [['Strength','Lift heavier and perform better'],['Muscle Growth','Build muscle and improve physique'],['Fat Loss','Lose fat while keeping muscle'],['Endurance','Improve stamina and cardio'],['Calisthenics','Master bodyweight movements']];
 const svg = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 const ICON = { Strength:'M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12', 'Muscle Growth':'M3 17l6-6 4 4 8-8M15 7h6v6', 'Fat Loss':'M12 3c1 5 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 3-6 0 3 3 3 3-5z', Endurance:'M3 12h4l3-7 4 14 3-7h4', Calisthenics:'M4 4h16M8 4v4M16 4v4M12 9v6M8 8l4 3 4-3M9 21l3-6 3 6' };
