@@ -28,10 +28,12 @@
     cancelActiveWorkout
     changeCalendarMonth
     clearLibraryMuscleFilter
+    clearAllNotifications
     clearPhotoFilter
     closeModal
     closeModalOnBackdrop
     closeMoreOnBackdrop
+    closeNotificationCenterOnBackdrop
     closeThemeMenus
     compileMonthlyTransformationVideo
     confirmAddExerciseToPlanDay
@@ -40,9 +42,11 @@
     createExerciseFromContext
     deleteCustomExercise
     deleteMeasurementEntry
+    deleteNotificationItem
     deleteProgressPhoto
     discardDraftPlan
     discardSession
+    dismissNotificationIntro
     dismissProgressionCelebration
     dismissWelcomeBanner
     downloadDataBackup
@@ -56,6 +60,7 @@
     handleBackupFileSelected
     handleDirectPhotoUpload
     loadDemoData
+    markAllNotificationsRead
     openAddExerciseToPlanModal
     openAddExerciseToSessionModal
     openBadgeDetail
@@ -65,6 +70,7 @@
     openFullPhotoModal
     openGitHubRepo
     openMuscleAddModal
+    openNotificationItem
     pauseRestTimer
     pickBackupFile
     printReport
@@ -76,7 +82,9 @@
     renderProgressChart
     renderProgressPhotos
     resetMeasurementForm
+    resetReminderPreferences
     resetRestTimer
+    requestNotificationPermission
     saveCustomExercise
     saveDraftPlan
     saveMeasurementEntry
@@ -88,6 +96,7 @@
     selectCalendarDate
     selectInteractiveMuscle
     selectMuscleForAdd
+    sendTestNotification
     setBodyMapView
     setCopyTone
     setInteractiveMapView
@@ -113,6 +122,7 @@
     toggleFavoriteExercise
     toggleLibraryFavoritesFilter
     toggleMobileMore
+    toggleNotificationCenter
     togglePlanEquipment
     togglePlanWeekday
     toggleReminderSetting
@@ -123,6 +133,8 @@
     toggleVideoPhotoSelection
     triggerInstallPWA
     updateBeforeAfterViewer
+    updateReminderSetting
+    updateReminderTime12hPart
     updateSessionSet
   `.trim().split(/\s+/));
 

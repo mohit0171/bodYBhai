@@ -32,11 +32,32 @@
   <!-- Toast Notification Container -->
   <div id="toast-container" class="fixed top-4 right-4 z-[90] flex flex-col gap-2 max-w-sm w-[calc(100%-2rem)] pointer-events-none"></div>
 
+  <!-- Notification Center Panel & Backdrop -->
+  <div id="notification-center-backdrop" class="hidden fixed inset-0 z-50" data-click="[[&quot;closeNotificationCenterOnBackdrop&quot;,{&quot;$&quot;:&quot;event&quot;},{&quot;$&quot;:&quot;el&quot;}]]">
+    <section id="notification-center-panel" class="hidden notif-panel" role="dialog" aria-modal="true" aria-labelledby="notification-center-title">
+      <div class="notif-panel-header">
+        <div>
+          <h2 id="notification-center-title" class="text-base font-extrabold">Notifications</h2>
+          <p id="notification-unread-label" class="text-[11px] text-gray-500 dark:text-gray-400">All caught up</p>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button type="button" data-click="[[&quot;markAllNotificationsRead&quot;]]" class="notif-header-action">Mark all read</button>
+          <button type="button" id="notif-clear-all-btn" data-click="[[&quot;clearAllNotifications&quot;]]" class="notif-header-action notif-header-danger">Clear all</button>
+          <button type="button" data-click="[[&quot;toggleNotificationCenter&quot;,false]]" aria-label="Close notifications" class="p-1.5 rounded-full bg-gray-100 dark:bg-charcoal-800 text-gray-700 dark:text-gray-200 hover:text-volt-500">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+      <div id="notification-permission-intro" class="hidden"></div>
+      <div id="notification-center-list" class="notif-panel-list"></div>
+    </section>
+  </div>
+
   <!-- Desktop Left Sidebar -->
   <aside class="hidden lg:flex lg:flex-col lg:w-72 lg:fixed lg:inset-y-0 border-r-2 border-charcoal-950 dark:border-charcoal-700 bg-white dark:bg-charcoal-900 z-40 px-5 py-6 justify-between">
     <div>
-      <!-- Brand Logo -->
-      <div class="flex items-center justify-between mb-7 px-2">
+      <!-- Brand Logo + Notification Bell -->
+      <div class="flex items-center justify-between mb-7 px-2 gap-2">
         <div class="flex items-center gap-3 cursor-pointer group" data-click="[[&quot;switchTab&quot;,&quot;dashboard&quot;]]">
           <div class="brand-tile">
             <img src="icons/icon-192.png" alt="bodYBhai logo" class="brand-logo-img" />
@@ -46,6 +67,10 @@
             <p class="font-mono-stat text-[10px] font-bold text-gray-500 dark:text-gray-400 tracking-widest uppercase">Workout tracker</p>
           </div>
         </div>
+        <button type="button" id="desktop-notif-btn" data-click="[[&quot;toggleNotificationCenter&quot;]]" aria-label="Open notifications" aria-haspopup="dialog" aria-expanded="false" aria-controls="notification-center-panel" class="notif-bell-btn">
+          <i data-lucide="bell" class="w-4 h-4"></i>
+          <span id="desktop-notif-badge" class="notif-bell-badge hidden">0</span>
+        </button>
       </div>
 
       <!-- 7 Navigation Items -->
@@ -1064,14 +1089,6 @@
                 </div>
               </div>
 
-              <div class="flex items-center justify-between py-1">
-                <div>
-                  <p class="text-sm font-semibold">Workout Reminders</p>
-                  <p class="text-xs text-gray-400">Saves your preference. Notifications are not sent yet.</p>
-                </div>
-                <input type="checkbox" id="pref-reminders" data-change="[[&quot;toggleReminderSetting&quot;,{&quot;$&quot;:&quot;checked&quot;}]]" class="w-5 h-5 accent-yellow-400 rounded" />
-              </div>
-
               <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 py-1">
                 <div>
                   <p class="text-sm font-semibold" data-copy-key="profile.tone">Communication Tone</p>
@@ -1094,6 +1111,8 @@
                 </button>
               </div>
             </div>
+
+            <div id="athlete-notifications-card" class="surface-card box-profile-notifications p-5 sm:p-6 space-y-4"></div>
           </div>
         </div>
 
@@ -1148,6 +1167,12 @@
     </div>
   </main>
 
+  <!-- Mobile Sticky Floating Notification Bell (Dashboard Only) -->
+  <button type="button" id="mobile-notif-btn" data-click="[[&quot;toggleNotificationCenter&quot;]]" aria-label="Open notifications" aria-haspopup="dialog" aria-expanded="false" aria-controls="notification-center-panel" class="notif-bell-btn notif-floating-bell hidden lg:hidden">
+    <i data-lucide="bell" class="w-5 h-5"></i>
+    <span id="mobile-notif-badge" class="notif-bell-badge hidden">0</span>
+  </button>
+
   <!-- Mobile Floating Bottom Pill Navigation -->
   <nav id="mobile-bottom-nav" class="lg:hidden fixed bottom-3 inset-x-3 z-40 bg-charcoal-950/90 backdrop-blur-xl border-2 border-volt-400/40 rounded-full px-2 py-1.5 shadow-[0_14px_34px_rgba(0,0,0,0.85)] flex items-center justify-around">
     <!-- Rendered dynamically with 4 primary tabs + More menu -->
@@ -1177,6 +1202,7 @@
   <!-- JAVASCRIPT APPLICATION ENGINE                                         -->
   <!-- ===================================================================== -->
   <script src="actions.js"></script>
+  <script src="notifications.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

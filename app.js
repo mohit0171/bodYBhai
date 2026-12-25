@@ -397,6 +397,9 @@ const CATEGORY_EMOJIS = {
       photos: [],       // { id, date, dataUrl, note, workoutId }
       favorites: ['ex_bench_press', 'ex_pullups', 'ex_back_squat'],
       customExercises: [],
+      notifications: typeof normalizeNotificationState === 'function'
+        ? normalizeNotificationState(null)
+        : { settings: {}, history: [], deliveredTags: {}, push: {} },
       progression: {
         schemaVersion: 1,
         xpTransactions: [],
@@ -992,6 +995,9 @@ const CATEGORY_EMOJIS = {
             ? [...new Set(value.favorites.filter(id => typeof id === 'string' && /^[A-Za-z0-9_-]{1,120}$/.test(id)))]
             : [...DEFAULT_DB.favorites],
           customExercises: arrays.customExercises,
+          notifications: typeof normalizeNotificationState === 'function'
+            ? normalizeNotificationState(value.notifications)
+            : value.notifications,
           progression: normalizeProgression(value.progression)
         },
         issues
@@ -1956,6 +1962,7 @@ const CATEGORY_EMOJIS = {
 
       const isChangingTab = activeTab !== tabId;
       activeTab = tabId;
+      if (typeof updateMobileNotifBellVisibility === 'function') updateMobileNotifBellVisibility(tabId);
       renderNavigation();
       window.scrollTo(0, 0);
 
@@ -4110,6 +4117,7 @@ const CATEGORY_EMOJIS = {
       db.planBuilder.draftPlan = null;
       saveDB();
       renderWorkoutPlanBuilder();
+      if (typeof onPlanUpdatedNotification === 'function') onPlanUpdatedNotification();
       showToast('Game plan saved! Your schedule and today’s session are updated.', 'success');
     }
 
@@ -4755,6 +4763,7 @@ const CATEGORY_EMOJIS = {
       pauseRestTimer();
       const progressionChanges = saveDB();
       showProgressionFeedback(progressionChanges);
+      if (typeof onWorkoutCompletedNotification === 'function') onWorkoutCompletedNotification(completedRecord);
       renderNavigation();
       renderWorkoutLogTab();
 
@@ -6945,12 +6954,30 @@ ${front ? `<g stroke-linecap="round" fill="none">
       showToast('Use the Download Video button to save and share your video.', 'info');
     }
 
+    function stripEmojisForPDF(root) {
+      if (!root) return;
+      const emojiRe = /[\p{Extended_Pictographic}\uFE0F\u200D]/gu;
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      const nodes = [];
+      let n;
+      while ((n = walker.nextNode())) nodes.push(n);
+      nodes.forEach(node => {
+        if (emojiRe.test(node.nodeValue)) {
+          node.nodeValue = node.nodeValue.replace(emojiRe, '').replace(/\s{2,}/g, ' ').trim();
+        }
+      });
+    }
+
     function downloadReportPDF() {
       renderMonthlyReport();
+      stripEmojisForPDF(document.getElementById('printable-report-area'));
       // The page title becomes the suggested PDF file name.
       const title = document.title;
       document.title = `bodYBhai-Recap-${document.getElementById('report-month-picker').value}`;
-      window.addEventListener('afterprint', () => { document.title = title; }, { once: true });
+      window.addEventListener('afterprint', () => {
+        document.title = title;
+        renderMonthlyReport();
+      }, { once: true });
       window.print();
     }
 
@@ -6969,7 +6996,9 @@ ${front ? `<g stroke-linecap="round" fill="none">
       document.getElementById('prof-goal').value = p.goal || 'Muscle Growth';
       document.getElementById('prof-level').value = p.level || 'Intermediate';
       document.getElementById('prof-schedule-time').value = p.scheduleTime || '07:30';
-      document.getElementById('pref-reminders').checked = !!db.settings.reminders;
+      const remEl = document.getElementById('pref-reminders');
+      if (remEl) remEl.checked = !!db.settings.reminders;
+      if (typeof renderReminderSettings === 'function') renderReminderSettings();
       document.getElementById('pref-copy-tone').value = Object.prototype.hasOwnProperty.call(COPY_TONES, db.settings.copyTone)
         ? db.settings.copyTone
         : 'friendly';
@@ -7464,5 +7493,6 @@ ${front ? `<g stroke-linecap="round" fill="none">
       refreshChartThemes();
       scheduleChallengeBoundaryRefresh();
       scheduleProgressionCelebration();
+      if (typeof initNotificationSystem === 'function') initNotificationSystem();
       if (storageRecoveryNotice) showToast(storageRecoveryNotice, 'error');
     });

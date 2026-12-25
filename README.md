@@ -13,7 +13,8 @@ The interface branding is bodYBhai. Existing local storage keys and photo databa
 - **Body progress**: record measurements and view the change since the first entry (delta and percentage), charted over time.
 - **Progress photos**: add photos to your progress record. They are encrypted in the browser.
 - **Nutrition targets**: calculates BMR (Mifflin-St Jeor), TDEE, a goal-based calorie target, and protein, fat, and carb targets from your profile.
-- **Printable reports**: a report area with KPIs, PR cards, and photos that can be printed.
+- **Printable reports**: a report area with KPIs, PR cards, and photos that can be printed or exported to PDF (without emojis in the exported PDF).
+- **Notifications & Reminders**: a Notification Center panel (desktop sidebar bell and mobile Dashboard floating bell), 12-hour AM/PM reminder settings under Athlete → Settings for workouts, hydration, meals, and goals, plus Web Notifications API and Service Worker `push` / `notificationclick` support.
 - **Athlete and settings**: profile details, fitness goals, theme, unit, and reminder preferences.
 - **Data Backup & Restore**: download all local storage and progress photos to a versioned JSON backup, then validate, preview, and confirm a restore with automatic rollback protection. Backups include Athlete ID metadata and can also be selected from the landing page before a profile exists.
 - **Offline support**: the app shell is cached by a service worker, so the app opens without a network connection.
@@ -28,6 +29,7 @@ The interface branding is bodYBhai. Existing local storage keys and photo databa
 | `index.html`, `login.js`, `login.css` | Entry page: onboarding and Athlete Card (`index.html?card`). |
 | `gate.js` | Sends visitors without a profile from `main.html` to `index.html`. |
 | `actions.js` | Handles clicks and form events declared in the markup, limited to an approved list of functions. |
+| `notifications.js` | Notification Center UI, 12-hour reminder settings, smart schedule evaluation, and Web Notifications / Push helpers. |
 | `vercel.json` | Security headers, including the Content Security Policy. Keep it in step with the policy in `main.html`. |
 | `.vercelignore` | Files that are not published. |
 | `print.css` | Layout of the exported recap PDF. |

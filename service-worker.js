@@ -2,7 +2,7 @@
 // Strategy:
 //  - Navigations: network first, fall back to the cached shell when offline.
 //  - Other GETs: stale-while-revalidate, strictly same-origin only.
-const CACHE_NAME = 'bodybhai-shell-v58';
+const CACHE_NAME = 'bodybhai-shell-v60';
 
 // Relative to this file so the app works from any sub-path.
 const SHELL = [
@@ -18,6 +18,7 @@ const SHELL = [
   './theme-lime.css',
   './print.css',
   './actions.js',
+  './notifications.js',
   './vendor/lucide.min.js',
   './vendor/chart.umd.js',
   './app.js',
@@ -75,5 +76,69 @@ self.addEventListener('fetch', event => {
     }
     const fresh = await network;
     return fresh || Response.error();
+  })());
+});
+
+self.addEventListener('push', event => {
+  let payload = {};
+  try {
+    payload = event.data ? event.data.json() : {};
+  } catch (_) {
+    payload = { body: event.data ? event.data.text() : '' };
+  }
+
+  const title = typeof payload.title === 'string' && payload.title.trim()
+    ? payload.title.trim().slice(0, 120)
+    : 'BodyBhai — Time to Train!';
+  const body = typeof payload.body === 'string' && payload.body.trim()
+    ? payload.body.trim().slice(0, 240)
+    : 'Your scheduled workout is waiting. Let’s get moving.';
+  const tag = typeof payload.tag === 'string' ? payload.tag.slice(0, 120) : 'bodybhai-push';
+  const tab = typeof payload.tab === 'string' ? payload.tab.slice(0, 30) : 'dashboard';
+
+  event.waitUntil(
+    self.registration.showNotification(title, {
+      body,
+      icon: './icons/icon-192.png',
+      badge: './icons/icon-192.png',
+      tag,
+      renotify: false,
+      data: { url: './main.html', tab },
+      actions: Array.isArray(payload.actions) ? payload.actions.slice(0, 2) : [
+        { action: 'open_app', title: 'Open bodYBhai' }
+      ]
+    })
+  );
+});
+
+self.addEventListener('notificationclick', event => {
+  event.notification.close();
+  if (event.action === 'dismiss') return;
+
+  const targetTab = event.notification?.data?.tab || 'dashboard';
+  const targetUrl = new URL('./main.html', self.location.origin).href;
+
+  event.waitUntil((async () => {
+    const windowClients = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    for (const client of windowClients) {
+      if (client.url.startsWith(self.location.origin) && 'focus' in client) {
+        await client.focus();
+        client.postMessage({ type: 'NOTIFICATION_NAVIGATE', tab: targetTab });
+        return;
+      }
+    }
+    if (self.clients.openWindow) {
+      const opened = await self.clients.openWindow(targetUrl);
+      if (opened) {
+        setTimeout(() => opened.postMessage({ type: 'NOTIFICATION_NAVIGATE', tab: targetTab }), 600);
+      }
+    }
+  })());
+});
+
+self.addEventListener('pushsubscriptionchange', event => {
+  event.waitUntil((async () => {
+    const windowClients = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    windowClients.forEach(client => client.postMessage({ type: 'PUSH_SUBSCRIPTION_CHANGED' }));
   })());
 });
