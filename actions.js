@@ -136,6 +136,7 @@
     updateReminderSetting
     updateReminderTime12hPart
     updateSessionSet
+    setSessionLoadMode
   `.trim().split(/\s+/));
 
   function resolve(arg, event, el) {

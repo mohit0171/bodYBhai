@@ -692,6 +692,7 @@ const CATEGORY_EMOJIS = {
         name: boundedStoredText(value.name.trim(), 100),
         notes: boundedStoredText(value.notes, 2000),
         skipped: value.skipped === true,
+        loadMode: ['bodyweight', 'extra'].includes(value.loadMode) ? value.loadMode : '',
         targetSets: storedNumber(value.targetSets, 1, 50, sets.length || 3),
         targetReps: boundedStoredText(value.targetReps, 40),
         sets
@@ -4475,11 +4476,19 @@ const CATEGORY_EMOJIS = {
               <!-- Exercise Notes -->
               <input type="text" value="${esc(ex.notes || '')}" placeholder="Add form note, tempo, or machine pin setting..." data-change="[[&quot;setSessionNotes&quot;,${inlineJsArg(exIdx)},{&quot;$&quot;:&quot;value&quot;}]]" class="w-full px-3 py-1.5 rounded-xl bg-gray-100 dark:bg-charcoal-800/80 text-xs focus:outline-none focus:border-volt-400" />
 
+              ${isBodyweightExercise(ex) ? `
+                <div class="load-mode" role="group" aria-label="Load type">
+                  ${[['bodyweight', 'Bodyweight'], ['extra', 'Extra weight']].map(([mode, label]) => `
+                    <button type="button" class="load-mode-btn" aria-pressed="${sessionLoadMode(ex) === mode}" data-click="[[&quot;setSessionLoadMode&quot;,${inlineJsArg(Number(exIdx))},&quot;${mode}&quot;]]">${label}</button>
+                  `).join('')}
+                </div>
+              ` : ''}
+
               <!-- Sets Table -->
               <div class="space-y-2">
                 <div class="grid grid-cols-12 gap-2 text-[11px] font-bold text-gray-400 px-2">
                   <div class="col-span-2">SET</div>
-                  <div class="col-span-4">WEIGHT (${esc(wUnit)})</div>
+                  <div class="col-span-4">${isBodyweightExercise(ex) ? (sessionLoadMode(ex) === 'extra' ? `EXTRA (${esc(wUnit)})` : 'LOAD') : `WEIGHT (${esc(wUnit)})`}</div>
                   <div class="col-span-4">REPS</div>
                   <div class="col-span-2 text-right">DONE</div>
                 </div>
@@ -4489,15 +4498,13 @@ const CATEGORY_EMOJIS = {
                     <div class="grid grid-cols-12 gap-2 items-center p-2 rounded-xl ${set.completed ? 'bg-volt-400/15 border border-volt-400/40' : 'elevated-box'}">
                       <div class="col-span-2 font-display font-extrabold text-xs pl-1">#${setIdx + 1}</div>
                       <div class="col-span-4">
-                        <input type="number" step="0.5" value="${esc(displayW)}" placeholder="0" data-change="[[&quot;updateSessionSet&quot;,${inlineJsArg(Number(exIdx))},${inlineJsArg(Number(setIdx))},&quot;weight&quot;,{&quot;$&quot;:&quot;value&quot;}]]" class="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-charcoal-900 border border-gray-200 dark:border-charcoal-700 text-xs font-bold" />
+                        ${isBodyweightExercise(ex) && sessionLoadMode(ex) === 'bodyweight' ? '<span class="load-bw">Bodyweight</span>' : `<input type="number" step="0.5" value="${esc(displayW)}" placeholder="0" data-change="[[&quot;updateSessionSet&quot;,${inlineJsArg(Number(exIdx))},${inlineJsArg(Number(setIdx))},&quot;weight&quot;,{&quot;$&quot;:&quot;value&quot;}]]" class="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-charcoal-900 border border-gray-200 dark:border-charcoal-700 text-xs font-bold" />`}
                       </div>
                       <div class="col-span-4">
                         <input type="number" value="${esc(set.reps)}" placeholder="10" data-change="[[&quot;updateSessionSet&quot;,${inlineJsArg(Number(exIdx))},${inlineJsArg(Number(setIdx))},&quot;reps&quot;,{&quot;$&quot;:&quot;value&quot;}]]" class="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-charcoal-900 border border-gray-200 dark:border-charcoal-700 text-xs font-bold" />
                       </div>
                       <div class="col-span-2 flex justify-end">
-                        <button data-click="[[&quot;toggleSetCompleted&quot;,${inlineJsArg(Number(exIdx))},${inlineJsArg(Number(setIdx))}]]" class="w-8 h-8 rounded-xl flex items-center justify-center transition ${
-                          set.completed ? 'tab-nav-active bg-volt-400 text-charcoal-950 font-extrabold' : 'bg-gray-200 dark:bg-charcoal-900 text-gray-400'
-                        }">
+                        <button data-click="[[&quot;toggleSetCompleted&quot;,${inlineJsArg(Number(exIdx))},${inlineJsArg(Number(setIdx))}]]" type="button" class="set-done-btn" aria-label="Mark set ${setIdx + 1} done" aria-pressed="${!!set.completed}">
                           <i data-lucide="check" class="w-4 h-4"></i>
                         </button>
                       </div>
@@ -4576,6 +4583,33 @@ const CATEGORY_EMOJIS = {
       disp.textContent = `${m}:${s}`;
       const ratio = restTimerState.totalSec > 0 ? restTimerState.remainingSec / restTimerState.totalSec : 0;
       ring.style.strokeDashoffset = (169.6 * (1 - ratio)).toFixed(1);
+    }
+
+    function isBodyweightExercise(ex) {
+      const match = EXERCISE_DB.find(e => e.id === ex.exerciseId || e.name === ex.name);
+      return match?.equipment === 'Bodyweight';
+    }
+
+    function sessionLoadMode(ex) {
+      if (ex.loadMode) return ex.loadMode;
+      return ex.sets.some(set => Number(set.weightKg) > 0) ? 'extra' : 'bodyweight';
+    }
+
+    function setSessionLoadMode(exIdx, mode) {
+      const ex = db.activeSession.exercises[exIdx];
+      if (sessionLoadMode(ex) === mode) return;
+      ex.loadMode = mode;
+      ex.sets.forEach(set => {
+        if (mode === 'bodyweight') {
+          // Remember the added weight so switching back restores it.
+          set.extraKg = set.weightKg;
+          set.weightKg = '';
+        } else {
+          set.weightKg = set.extraKg ?? '';
+        }
+      });
+      saveDB();
+      renderActiveWorkoutScreen();
     }
 
     function updateSessionSet(exIdx, setIdx, field, rawVal) {

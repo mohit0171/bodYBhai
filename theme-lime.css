@@ -4351,3 +4351,15 @@ html.dark .theme-popover {
   gap: 0.25rem;
   flex-wrap: wrap;
 }
+
+/* Workout log: set "Done" button */
+body button.set-done-btn{width:2.25rem;height:2.25rem;display:grid;place-items:center;border-radius:10px;border:2px solid #9CA3AF;background:transparent;color:#9CA3AF;box-shadow:none;transform:none;transition:background-color .15s,border-color .15s,color .15s}
+body button.set-done-btn:hover{border-color:#84CC16;color:#84CC16}
+body button.set-done-btn[aria-pressed="true"]{background:#84CC16;border-color:#84CC16;color:#111827}
+body button.set-done-btn:focus-visible{outline:2px solid #84CC16;outline-offset:2px}
+
+/* Workout log: bodyweight / extra weight choice */
+.load-mode{display:inline-flex;gap:4px;padding:4px;border-radius:999px;border:1px solid rgba(132,204,22,.4)}
+body button.load-mode-btn{padding:.35rem .9rem;border-radius:999px;font-size:.75rem;font-weight:700;background:transparent;color:inherit;box-shadow:none}
+body button.load-mode-btn[aria-pressed="true"]{background:#84CC16;color:#111827}
+.load-bw{display:block;padding:.375rem .625rem;font-size:.75rem;font-weight:700;opacity:.7}
