@@ -1,0 +1,278 @@
+/* Refinement layer: loaded last. Tokens first, then shared components, then screens. */
+:root{--ui-gap:1rem;--ui-tap:44px;--ui-ink-accent:#3F6212;--ui-ink-muted:#545C52;
+  --ui-success:#3F6212;--ui-danger:#B4233C;--ui-info:#1F2A22;--ui-toast-bg:#FFFFFF}
+html.dark{--ui-ink-accent:#C8F542;--ui-ink-muted:#93A69B;
+  --ui-success:#C8F542;--ui-danger:#FF9DAE;--ui-info:#F4F8F2;--ui-toast-bg:#16231F}
+html:not(.dark) body .tab-section :is(.text-volt-500,.text-volt-600){color:var(--ui-ink-accent)!important}
+html:not(.dark) body .tab-section :is(p,.text-gray-400,.text-gray-500){color:var(--ui-ink-muted)}
+
+/* Headings and icons: the Lucide set only; emoji were a second icon system */
+body .heading-emoji,.progression-page-header h1 span[aria-hidden]{display:none!important}
+.tab-section .page-header{text-align:left;gap:.75rem}
+.tab-section{overflow-wrap:break-word}
+.tab-section>*+*{margin-top:var(--ui-gap)!important}
+
+/* Toasts: readable, at most two, clear of the bottom navigation */
+body #toast-container>div{background:var(--ui-toast-bg)!important;border:1px solid currentColor!important;font-size:.875rem}
+body #toast-container>div[data-type] :is(span,button){color:var(--ui-info)!important}
+body #toast-container>div[data-type=success]{color:var(--ui-success)!important}
+body #toast-container>div[data-type=error]{color:var(--ui-danger)!important}
+body #toast-container button{min-width:var(--ui-tap);min-height:var(--ui-tap)}
+
+/* Small screens and large text */
+.tab-section :is(.grid>*,.flex>*){min-width:0}
+.week-strip{grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
+.week-strip .week-day{min-width:0;min-height:var(--ui-tap)}
+.wd-ring{width:min(2.25rem,100%)!important;height:auto!important;aspect-ratio:1}
+.wd-name{font-size:min(.7rem,3vw)!important}
+div:has(>.unit-system-option),#tab-plan .flex,#tab-progress .flex,#tab-report .flex{flex-wrap:wrap;max-width:100%}
+
+/* Touch targets */
+@media (pointer:coarse){
+  .btn-primary,.unit-system-option,.plan-selection-control,.page-header button{min-height:var(--ui-tap);min-width:var(--ui-tap)}
+}
+
+/* Forms and keyboard: 16px stops iOS focus zoom */
+@media (max-width:1023px){
+  body :is(input:not([type=checkbox],[type=radio],[type=range]),select,textarea){font-size:max(16px,1rem)!important;scroll-margin:96px 0 120px}
+  body.kb-open #mobile-bottom-nav,body.kb-open #toast-container{display:none!important}
+  #modal-content{max-height:calc(100dvh - 2rem);overflow-y:auto}
+}
+
+/* Feedback, focus, motion */
+body button:active:not(:disabled){filter:brightness(.92)}
+body button:disabled{opacity:.5;cursor:not-allowed}
+body :is(button,a,input,select,textarea):focus-visible{outline:2px solid var(--ui-ink-accent)!important;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+#mobile-header,#mobile-header>*{flex-wrap:wrap;min-width:0;max-width:100%}
+#tab-progress :is(.grid,.flex)>*,#tab-athlete select{min-width:0;max-width:100%}
+.tab-section h1::before,.tab-section h1::after{content:none!important}
+
+/* Dashboard: weekly activity + Nutrition. Stacked by default, side by side from 1280px. */
+.dash-week-row{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--ui-gap)}
+.dash-week-row>*{min-width:0;margin:0!important}
+@media (min-width:1280px){
+  .dash-week-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dash-week-row>.nutrition-preview{display:flex;flex-direction:column}
+  .dash-week-row .nutrition-preview>.grid{flex:1;grid-template-columns:minmax(180px,2fr) minmax(0,3fr)}
+  .dash-week-row .calorie-ring{margin-inline:auto}
+  .dash-week-row .nutrition-macros{grid-column:auto;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+}
+
+/* Single-line layout & compact sizing fixes */
+.streak-pill{
+  display:inline-flex;
+  align-items:center;
+  flex-wrap:nowrap;
+  flex-shrink:0;
+  gap:0.3rem;
+  padding:0.28rem 0.65rem;
+  font-size:0.72rem;
+  line-height:1.1;
+  white-space:nowrap;
+  max-width:100%;
+}
+.streak-pill svg{flex-shrink:0;width:0.85rem;height:0.85rem}
+
+.know-your-move-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:0 0 auto;
+  gap:0.3rem;
+  padding:0.42rem 0.72rem;
+  font-size:0.72rem;
+  line-height:1.15;
+  white-space:nowrap;
+}
+
+#tab-plan #active-plan-status-pill .pill-chip,
+#tab-plan .active-plan-banner{
+  display:inline-flex;
+  align-items:center;
+  flex-wrap:nowrap;
+  gap:0.4rem;
+  padding:0.35rem 0.75rem;
+  font-size:0.72rem;
+  line-height:1.25;
+  max-width:100%;
+  text-align:left;
+}
+#tab-plan #active-plan-status-pill .pill-chip svg,
+#tab-plan .active-plan-banner svg{flex-shrink:0;width:0.875rem;height:0.875rem}
+
+body.bodybhai-ui #plan-weekdays-selector{
+  display:grid;
+  grid-template-columns:repeat(7,minmax(0,1fr));
+  gap:0.3rem;
+  width:100%;
+}
+body.bodybhai-ui #plan-weekdays-selector .plan-selection-weekday{
+  min-width:0;
+  min-height:2.75rem;
+  padding:0.3rem 0.12rem!important;
+  border-radius:0.75rem!important;
+  gap:0.1rem;
+  font-size:0.7rem;
+  line-height:1.1;
+}
+body.bodybhai-ui #plan-weekdays-selector .plan-weekday-label{
+  font-size:0.7rem;
+  line-height:1.1;
+  white-space:nowrap;
+}
+body.bodybhai-ui #plan-weekdays-selector .plan-weekday-status{
+  font-size:0.55rem;
+  line-height:1.05;
+  letter-spacing:0.02em;
+  white-space:nowrap;
+}
+@media (pointer:coarse){
+  body.bodybhai-ui #plan-weekdays-selector .plan-selection-weekday{
+    min-width:0;
+    min-height:2.75rem;
+  }
+}
+
+#lib-category-pills{
+  display:flex;
+  flex-wrap:nowrap;
+  align-items:center;
+  gap:0.4rem;
+  overflow-x:auto;
+  overflow-y:hidden;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:thin;
+  padding:0.15rem 0.15rem 0.35rem;
+}
+#tab-library #lib-category-pills .library-selection-muscle{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:0 0 auto;
+  min-width:max-content;
+  gap:0.3rem;
+  padding:0.32rem 0.68rem;
+  font-size:0.72rem;
+  line-height:1.2;
+  white-space:nowrap;
+}
+
+#tab-plan .plan-exercise-item{
+  display:flex;
+  flex-wrap:nowrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:0.5rem;
+}
+#tab-plan .plan-exercise-item .plan-exercise-main,
+#tab-plan .plan-exercise-item > div{
+  display:flex;
+  flex-wrap:nowrap;
+  align-items:center;
+  gap:0.45rem;
+  flex:1 1 auto;
+  min-width:0;
+}
+#tab-plan .plan-exercise-item .plan-exercise-info{
+  min-width:0;
+  flex:1 1 auto;
+}
+#tab-plan .plan-exercise-item .plan-exercise-title{
+  overflow-wrap:break-word;
+  line-height:1.25;
+}
+#tab-plan .plan-exercise-item .plan-exercise-remove,
+#tab-plan .plan-exercise-item button[title="Remove"]{
+  flex:0 0 auto;
+  margin-left:auto;
+}
+
+/* Add Exercise buttons: consistent dark ink + visible icon on lime/pink backgrounds */
+body .add-exercise-btn,
+body.bodybhai-ui .add-exercise-btn,
+html.dark body .add-exercise-btn,
+#tab-plan .add-exercise-btn,
+#tab-library .add-exercise-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:0.35rem;
+  color:#111827!important;
+  white-space:nowrap;
+}
+body .add-exercise-btn *,
+body.bodybhai-ui .add-exercise-btn *,
+html.dark body .add-exercise-btn *,
+#tab-plan .add-exercise-btn *,
+#tab-library .add-exercise-btn *{
+  color:#111827!important;
+}
+body .add-exercise-btn i,
+body .add-exercise-btn svg,
+body.bodybhai-ui .add-exercise-btn i,
+body.bodybhai-ui .add-exercise-btn svg,
+html.dark body .add-exercise-btn i,
+html.dark body .add-exercise-btn svg,
+#tab-plan .add-exercise-btn i,
+#tab-plan .add-exercise-btn svg,
+#tab-library .add-exercise-btn i,
+#tab-library .add-exercise-btn svg{
+  color:#111827!important;
+  stroke:#111827!important;
+  fill:none;
+  flex-shrink:0;
+  width:0.875rem;
+  height:0.875rem;
+}
+
+/* Bodyweight / Extra weight segmented toggle buttons */
+.load-mode{
+  display:inline-flex;
+  align-items:center;
+  gap:0.25rem;
+  padding:0.22rem;
+  border-radius:9999px;
+  border:1.5px solid var(--border-subtle,#d8deda);
+  background:var(--bg-elevated,#f3f4f6);
+  max-width:100%;
+}
+html.dark .load-mode{
+  border-color:rgba(255,255,255,0.14);
+  background:#16231F;
+}
+.load-mode-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:0.32rem 0.75rem;
+  border-radius:9999px;
+  border:1px solid transparent;
+  background:transparent;
+  color:var(--ui-ink-muted);
+  font-size:0.72rem;
+  font-weight:700;
+  line-height:1.15;
+  white-space:nowrap;
+  cursor:pointer;
+  transition:background-color 0.15s ease,color 0.15s ease,border-color 0.15s ease,transform 0.12s ease;
+}
+.load-mode-btn:hover:not([aria-pressed="true"]){
+  background:rgba(0,0,0,0.06);
+  color:#111827;
+}
+html.dark .load-mode-btn:hover:not([aria-pressed="true"]){
+  background:rgba(255,255,255,0.08);
+  color:#F4F8F2;
+}
+.load-mode-btn[aria-pressed="true"]{
+  background:#84CC16;
+  border-color:#111827;
+  color:#111827;
+  font-weight:800;
+}
+html.dark .load-mode-btn[aria-pressed="true"]{
+  background:#C8F542;
+  border-color:#1A2A05;
+  color:#111827;
+}

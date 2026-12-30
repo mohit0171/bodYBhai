@@ -1666,8 +1666,9 @@ html:not(.dark) #profile-avatar-preview { background-color: var(--theme-accent-s
 }
 .add-exercise-btn i,
 .add-exercise-btn svg {
-  color: var(--color-accent);
-  stroke: var(--color-accent);
+  color: currentColor;
+  stroke: currentColor;
+  flex-shrink: 0;
 }
 .add-exercise-btn:hover {
   background-color: var(--theme-accent-glow);

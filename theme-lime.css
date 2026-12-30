@@ -140,7 +140,7 @@ html.dark #dash-mini-calendar .bg-emerald-400 { background: #C8F542 !important; 
 .trend-pair .trend-arrow { --card-ink: #fff; display: grid; place-items: center; width: 2rem; height: 1.45rem; border-radius: 9999px; background: linear-gradient(90deg, #7C3AED, #C026D3); }
 .trend-badge { --card-ink: var(--color-primary); padding: 0.25rem 0.7rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 800; background: var(--accent-soft); border: 1px solid var(--accent-line); }
 .trend-badge.is-down { --card-ink: var(--pink-ink); background: color-mix(in srgb, var(--ring-1) 12%, transparent); border-color: color-mix(in srgb, var(--ring-1) 40%, transparent); }
-.take-measure { position: sticky; bottom: 6rem; z-index: 20; display: flex; align-items: center; justify-content: center; gap: 0.5rem; width: 100%; padding: 0.95rem; border-radius: 9999px; font-weight: 800; background: var(--color-primary); color: var(--text-inverse); border: 0; box-shadow: var(--btn-shadow); cursor: pointer; }
+.take-measure { position: sticky; bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px)); z-index: 30; display: flex; align-items: center; justify-content: center; gap: 0.5rem; width: 100%; padding: 0.95rem; border-radius: 9999px; font-weight: 800; background: var(--color-primary); color: var(--text-inverse); border: 0; box-shadow: var(--btn-shadow); cursor: pointer; }
 .take-measure:active { transform: scale(0.98); }
 @media (min-width: 1024px) { .take-measure { display: none; } }
 
@@ -2784,13 +2784,16 @@ body.bodybhai-ui #plan-equipment-chips .plan-selection-equipment {
 body.bodybhai-ui #plan-weekdays-selector {
   grid-template-columns: repeat(7, minmax(0, 1fr));
   justify-content: start;
-  gap: 0.5rem;
+  gap: 0.35rem;
 }
 
 body.bodybhai-ui #plan-weekdays-selector .plan-selection-weekday {
   min-width: 0;
-  min-height: 3.5rem;
-  padding: 0.5rem 0.2rem !important;
+  min-height: 2.75rem;
+  padding: 0.32rem 0.15rem !important;
+  border-radius: 0.75rem !important;
+  font-size: 0.72rem;
+  line-height: 1.1;
 }
 
 body.bodybhai-ui #tab-plan .plan-action-button,
@@ -2802,7 +2805,7 @@ body.bodybhai-ui #tab-plan button[data-click*="discardDraftPlan"] {
 
 @media (min-width: 1024px) {
   body.bodybhai-ui #plan-weekdays-selector {
-    grid-template-columns: repeat(7, minmax(0, 6.25rem));
+    grid-template-columns: repeat(7, minmax(0, 4.75rem));
   }
 }
 
@@ -4351,15 +4354,3 @@ html.dark .theme-popover {
   gap: 0.25rem;
   flex-wrap: wrap;
 }
-
-/* Workout log: set "Done" button */
-body button.set-done-btn{width:2.25rem;height:2.25rem;display:grid;place-items:center;border-radius:10px;border:2px solid #9CA3AF;background:transparent;color:#9CA3AF;box-shadow:none;transform:none;transition:background-color .15s,border-color .15s,color .15s}
-body button.set-done-btn:hover{border-color:#84CC16;color:#84CC16}
-body button.set-done-btn[aria-pressed="true"]{background:#84CC16;border-color:#84CC16;color:#111827}
-body button.set-done-btn:focus-visible{outline:2px solid #84CC16;outline-offset:2px}
-
-/* Workout log: bodyweight / extra weight choice */
-.load-mode{display:inline-flex;gap:4px;padding:4px;border-radius:999px;border:1px solid rgba(132,204,22,.4)}
-body button.load-mode-btn{padding:.35rem .9rem;border-radius:999px;font-size:.75rem;font-weight:700;background:transparent;color:inherit;box-shadow:none}
-body button.load-mode-btn[aria-pressed="true"]{background:#84CC16;color:#111827}
-.load-bw{display:block;padding:.375rem .625rem;font-size:.75rem;font-weight:700;opacity:.7}

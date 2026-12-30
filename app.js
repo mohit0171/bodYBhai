@@ -1719,7 +1719,12 @@ const CATEGORY_EMOJIS = {
         success: 'border-volt-400/60 bg-charcoal-900 text-volt-400',
         error: 'border-rose-400/50 bg-charcoal-900 text-rose-300'
       };
+      // Drop repeats and keep at most two on screen.
+      [...container.children].filter(c => c.firstChild?.textContent === String(message)).forEach(c => c.remove());
+      while (container.children.length > 1) container.firstChild.remove();
       const el = document.createElement('div');
+      el.dataset.type = type;
+      el.setAttribute('role', type === 'error' ? 'alert' : 'status');
       el.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-xl text-xs font-semibold flex items-center justify-between gap-3 transition-all ${colors[type] || colors.info}`;
       // Built with DOM APIs instead of innerHTML so message text can never inject markup.
       const span = document.createElement('span');
@@ -1731,7 +1736,7 @@ const CATEGORY_EMOJIS = {
       btn.addEventListener('click', () => el.remove());
       el.append(span, btn);
       container.appendChild(el);
-      setTimeout(() => el.remove(), 3800);
+      setTimeout(() => el.remove(), type === 'error' ? 8000 : 3800);
     }
 
     function playChime() {
@@ -3661,8 +3666,8 @@ const CATEGORY_EMOJIS = {
 
       // Active Plan Status Pill
       document.getElementById('active-plan-status-pill').innerHTML = db.activePlan
-        ? `<span class="pill-chip px-3.5 py-1.5 text-xs bg-volt-400 text-charcoal-950 font-extrabold flex items-center gap-1.5"><i data-lucide="check-circle" class="w-3.5 h-3.5"></i> Your active game plan: ${esc(db.activePlan.name)}</span>`
-        : `<span class="pill-chip px-3.5 py-1.5 text-xs bg-gray-200 dark:bg-charcoal-800 text-gray-400">No Active Plan Saved</span>`;
+        ? `<span class="pill-chip active-plan-banner px-3 py-1.5 text-xs bg-volt-400 text-charcoal-950 font-extrabold inline-flex items-center gap-1.5"><i data-lucide="check-circle" class="w-3.5 h-3.5 flex-shrink-0"></i> <span>Your active game plan: ${esc(db.activePlan.name)}</span></span>`
+        : `<span class="pill-chip active-plan-banner px-3 py-1.5 text-xs bg-gray-200 dark:bg-charcoal-800 text-gray-400">No Active Plan Saved</span>`;
 
       // Every selection control carries a shared hook plus a group-specific hook so its
       // selected colour can be restyled consistently in light and dark themes.
@@ -3749,13 +3754,13 @@ const CATEGORY_EMOJIS = {
       document.getElementById('plan-weekdays-selector').innerHTML = WEEKDAYS.map(day => {
         const active = pb.selectedDays.includes(day);
         return `
-          <button type="button" data-click="[[&quot;togglePlanWeekday&quot;,${inlineJsArg(day)}]]" class="plan-selection-control plan-selection-weekday py-2.5 rounded-xl text-xs font-extrabold border transition flex flex-col items-center gap-0.5 ${
+          <button type="button" data-click="[[&quot;togglePlanWeekday&quot;,${inlineJsArg(day)}]]" class="plan-selection-control plan-selection-weekday py-2 rounded-xl text-xs font-extrabold border transition flex flex-col items-center gap-0.5 ${
             active
               ? 'is-selected'
               : 'bg-gray-100 dark:bg-charcoal-800 border-transparent text-gray-400'
           }">
-            <span>${esc(day)}</span>
-            <span class="text-[9px] uppercase">${active ? 'Train' : 'Rest'}</span>
+            <span class="plan-weekday-label">${esc(day)}</span>
+            <span class="plan-weekday-status text-[9px] uppercase">${active ? 'Train' : 'Rest'}</span>
           </button>
         `;
       }).join('');
@@ -3823,16 +3828,16 @@ const CATEGORY_EMOJIS = {
                     <div class="space-y-2" data-plan-day-list="${esc(day)}">
                     ${d.exercises.map((ex, idx) => `
                       <div class="elevated-box p-2.5 flex items-center justify-between gap-2 text-xs plan-exercise-item" data-plan-day="${esc(day)}" data-ex-index="${idx}">
-                        <div class="flex items-center gap-2 min-w-0">
+                        <div class="plan-exercise-main flex items-center gap-2 min-w-0">
                           <span class="plan-drag-handle text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 cursor-grab active:cursor-grabbing flex-shrink-0 p-1" role="button" tabindex="0" aria-label="Drag to reorder ${esc(ex.name)}" title="Drag to reorder">
                             <i data-lucide="grip-vertical" class="w-4 h-4"></i>
                           </span>
-                          <div class="min-w-0">
+                          <div class="plan-exercise-info min-w-0">
                             <p class="font-bold plan-exercise-title">${idx + 1}. ${esc(ex.name)}</p>
                             <p class="text-[11px] text-gray-400">${esc(ex.equipment)} • ${esc(ex.sets)} sets × ${esc(ex.reps)}</p>
                           </div>
                         </div>
-                        <button data-click="[[&quot;removeExerciseFromPlanDay&quot;,${inlineJsArg(day)},${inlineJsArg(Number(idx))}]]" class="text-gray-400 hover:text-rose-400 p-1 flex-shrink-0" title="Remove">
+                        <button data-click="[[&quot;removeExerciseFromPlanDay&quot;,${inlineJsArg(day)},${inlineJsArg(Number(idx))}]]" class="plan-exercise-remove text-gray-400 hover:text-rose-400 p-1 flex-shrink-0" title="Remove">
                           <i data-lucide="x" class="w-3.5 h-3.5"></i>
                         </button>
                       </div>
@@ -4845,7 +4850,7 @@ const CATEGORY_EMOJIS = {
               <h4 class="text-sm font-extrabold flex items-center gap-1.5">
                 <i data-lucide="camera" class="w-4 h-4 text-volt-500 dark:text-volt-400"></i> 📸 Capture Post-Workout Progress Photo
               </h4>
-              <span class="text-[10px] px-2 py-0.5 rounded-full bg-charcoal-900 text-volt-400 font-bold">Private</span>
+              <span class="private-badge">Private</span>
             </div>
             <p class="text-xs text-gray-400">Add progress photos for your monthly video. They are stored on this device only.</p>
 
@@ -5074,7 +5079,7 @@ const CATEGORY_EMOJIS = {
             </div>
 
             <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-gray-200 dark:border-charcoal-700">
-              <button data-click="[[&quot;openExerciseDetailModal&quot;,${inlineJsArg(ex.id)}]]" class="flex-1 py-2 rounded-full bg-gray-100 dark:bg-charcoal-800 hover:bg-gray-200 dark:hover:bg-charcoal-700 text-xs font-bold transition">
+              <button data-click="[[&quot;openExerciseDetailModal&quot;,${inlineJsArg(ex.id)}]]" class="know-your-move-btn px-3 py-1.5 rounded-full bg-gray-100 dark:bg-charcoal-800 hover:bg-gray-200 dark:hover:bg-charcoal-700 text-xs font-bold whitespace-nowrap transition">
                 👁️ ${esc(copyText('library.details'))}
               </button>
               <button data-click="[[&quot;openCreateExerciseModal&quot;,&quot;library&quot;]]" class="add-exercise-btn">
@@ -7246,8 +7251,16 @@ ${front ? `<g stroke-linecap="round" fill="none">
      * 15. OPTIONAL DEMO DATA LOADER (For Quick Evaluation)
      *************************************************************************/
     function loadDemoData() {
+      // Sample data replaces logs and measurements, so never do that to real entries silently.
+      const hasReal = [...(db.workouts || []), ...(db.measurements || [])].some(x => !/^(demo_|dm_)/.test(String(x.id)));
+      if (hasReal && !confirm('Sample data will replace your logged workouts and measurements. Download a backup first if you want to keep them. Replace now?')) return;
+
+      // Build the sample plan without needing a split to be chosen first.
+      const chosenLevel = db.planBuilder.level;
+      db.planBuilder.level = 'Beginner';
       generateWorkoutPlan(false);
       saveDraftPlan();
+      db.planBuilder.level = chosenLevel;
 
       const dMinus = (days) => {
         const d = new Date();

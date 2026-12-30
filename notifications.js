@@ -139,7 +139,8 @@
   }
 
   function ensureStore() {
-    if (!window.db) return null;
+    // app.js declares db with `let`, so it is never a property of window.
+    if (typeof db === 'undefined' || !db) return null;
     if (!db.notifications) {
       db.notifications = normalizeNotificationState(null);
     }

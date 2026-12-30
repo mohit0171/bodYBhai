@@ -32,6 +32,7 @@ The interface branding is bodYBhai. Existing local storage keys and photo databa
 | `notifications.js` | Notification Center UI, 12-hour reminder settings, smart schedule evaluation, and Web Notifications / Push helpers. |
 | `vercel.json` | Security headers, including the Content Security Policy. Keep it in step with the policy in `main.html`. |
 | `.vercelignore` | Files that are not published. |
+| `refine.css`, `refine.js` | Final screen-only layer (semantic tokens, toasts, small-screen and large-text fixes) and keyboard-aware fields. |
 | `print.css` | Layout of the exported recap PDF. |
 | `nutrition.js` | Nutrition calculation engine. Exports `calculateNutrition` and related helpers, or sets `window.wegogymNutrition` in the browser. |
 | `styles.css` | Custom styles, including theme overrides and toast notifications. |
