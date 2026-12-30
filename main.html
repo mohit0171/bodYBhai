@@ -938,9 +938,9 @@
           </button>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
           <!-- Personal Info & Goals Form -->
-          <form data-submit="[[&quot;saveUserProfile&quot;,{&quot;$&quot;:&quot;event&quot;}]]" class="lg:col-span-7 surface-card box-profile-form p-5 sm:p-6 space-y-5">
+          <form data-submit="[[&quot;saveUserProfile&quot;,{&quot;$&quot;:&quot;event&quot;}]]" class="lg:col-span-7 surface-card box-profile-form p-5 sm:p-6 space-y-5 self-start">
             <h2 class="text-lg font-bold" data-copy-key="profile.personal">About You</h2>
             <div class="flex items-center gap-4">
               <div id="profile-avatar-preview" class="w-16 h-16 rounded-2xl bg-charcoal-800 border-2 border-volt-400 flex items-center justify-center overflow-hidden font-display font-extrabold text-xl text-volt-400">BB</div>
@@ -1065,9 +1065,42 @@
               <div id="profile-progress-summary" class="space-y-2.5 text-sm"></div>
             </div>
 
-            <div class="surface-card box-profile-preferences p-5 sm:p-6 space-y-4">
-              <h2 class="text-lg font-bold"><span class="heading-emoji" aria-hidden="true">⚙️</span>Preferences & PWA App</h2>
+            <!-- Settings Entry Button (immediately after Overall Progress Summary) -->
+            <button type="button" id="profile-settings-toggle" data-click="[[&quot;toggleSettingsPanel&quot;]]" aria-expanded="false" aria-controls="profile-settings-panel" class="surface-card profile-settings-trigger w-full p-4 sm:p-5 flex items-center justify-between gap-3 text-left transition">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="profile-settings-icon" aria-hidden="true">
+                  <i data-lucide="settings" class="w-5 h-5"></i>
+                </span>
+                <div class="min-w-0">
+                  <p class="text-base font-extrabold">Settings</p>
+                  <p class="text-xs text-gray-500 dark:text-gray-400">Theme, notifications, security, storage, backups &amp; app preferences</p>
+                </div>
+              </div>
+              <i id="profile-settings-chevron" data-lucide="chevron-down" class="w-5 h-5 text-gray-400 shrink-0 transition-transform"></i>
+            </button>
+          </div>
+        </div>
 
+        <!-- Dedicated Settings Panel -->
+        <section id="profile-settings-panel" class="hidden space-y-5" aria-labelledby="settings-panel-heading">
+          <div class="flex items-center justify-between gap-3 flex-wrap pt-1">
+            <div class="flex items-center gap-2.5">
+              <i data-lucide="settings" class="w-5 h-5 text-volt-600 dark:text-volt-400"></i>
+              <div>
+                <h2 id="settings-panel-heading" class="text-xl font-extrabold">Settings</h2>
+                <p class="text-xs text-gray-500 dark:text-gray-400">Changes save automatically on this device.</p>
+              </div>
+            </div>
+            <button type="button" class="sm-btn-ghost inline-flex items-center gap-1.5" data-click="[[&quot;toggleSettingsPanel&quot;,false]]">
+              <i data-lucide="x" class="w-3.5 h-3.5"></i> Close Settings
+            </button>
+          </div>
+
+          <!-- Appearance & Theme + Workout Preferences + App Preferences -->
+          <div class="surface-card box-profile-preferences p-5 sm:p-6 space-y-5">
+            <!-- Appearance & Theme -->
+            <div class="settings-group space-y-3">
+              <h3 class="settings-group-title"><i data-lucide="palette" class="w-4 h-4"></i> Appearance &amp; Theme</h3>
               <div class="flex flex-wrap items-center justify-between gap-2 py-1">
                 <div class="min-w-0 flex-1">
                   <p class="text-sm font-semibold">Appearance Theme</p>
@@ -1079,11 +1112,15 @@
                   <button type="button" data-click="[[&quot;setTheme&quot;,&quot;auto&quot;]]" id="theme-btn-auto" class="unit-system-option px-3 py-1 rounded-full text-xs font-bold transition" aria-pressed="false">Auto</button>
                 </div>
               </div>
+            </div>
 
-              <div class="flex items-center justify-between py-1">
-                <div>
+            <!-- Workout Preferences -->
+            <div class="settings-group space-y-3 pt-4 border-t border-gray-200 dark:border-charcoal-700">
+              <h3 class="settings-group-title"><i data-lucide="dumbbell" class="w-4 h-4"></i> Workout Preferences</h3>
+              <div class="flex flex-wrap items-center justify-between gap-2 py-1">
+                <div class="min-w-0 flex-1">
                   <p class="text-sm font-semibold">Measurement Units</p>
-                  <p class="text-xs text-gray-400">Auto-converts all weights & sizes</p>
+                  <p class="text-xs text-gray-400">Auto-converts all weights &amp; sizes</p>
                 </div>
                 <div id="unit-system-selector" role="group" aria-label="Measurement units" class="flex rounded-full bg-gray-100 dark:bg-charcoal-800 p-1 border border-gray-200 dark:border-charcoal-700">
                   <button type="button" data-click="[[&quot;setUnits&quot;,&quot;metric&quot;]]" id="unit-btn-metric" class="unit-system-option px-3 py-1 rounded-full text-xs font-bold transition" aria-pressed="false">kg / cm</button>
@@ -1091,7 +1128,11 @@
                   <button type="button" data-click="[[&quot;setUnits&quot;,&quot;stone&quot;]]" id="unit-btn-stone" class="unit-system-option px-3 py-1 rounded-full text-xs font-bold transition" aria-pressed="false">st / cm</button>
                 </div>
               </div>
+            </div>
 
+            <!-- App Preferences -->
+            <div class="settings-group space-y-3 pt-4 border-t border-gray-200 dark:border-charcoal-700">
+              <h3 class="settings-group-title"><i data-lucide="sliders-horizontal" class="w-4 h-4"></i> App Preferences</h3>
               <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 py-1">
                 <div>
                   <p class="text-sm font-semibold" data-copy-key="profile.tone">Communication Tone</p>
@@ -1103,8 +1144,7 @@
                   <option value="playful" data-copy-key="profile.tonePlayful">Playful</option>
                 </select>
               </div>
-
-              <div class="pt-2 border-t border-gray-200 dark:border-charcoal-700 space-y-2">
+              <div class="pt-2 space-y-2">
                 <!-- GitHub URL is configured once in app.js (GITHUB_REPOSITORY_URL). -->
                 <button data-click="[[&quot;openGitHubRepo&quot;]]" data-github-repo class="github-repo-button w-full py-2.5 text-xs flex items-center justify-center gap-2">
                   <i data-lucide="code" class="w-4 h-4"></i> View GitHub Repository
@@ -1114,57 +1154,80 @@
                 </button>
               </div>
             </div>
-
-            <div id="athlete-notifications-card" class="surface-card box-profile-notifications p-5 sm:p-6 space-y-4"></div>
           </div>
-        </div>
 
-        <section class="surface-card p-5 sm:p-6 space-y-4" aria-labelledby="data-backup-heading">
-          <div class="flex items-start gap-3">
-            <div class="w-10 h-10 rounded-xl bg-volt-400/15 text-volt-600 dark:text-volt-400 flex items-center justify-center shrink-0">
-              <i data-lucide="archive" class="w-5 h-5"></i>
+          <!-- Notifications & Reminders -->
+          <div id="athlete-notifications-card" class="surface-card box-profile-notifications p-5 sm:p-6 space-y-4"></div>
+
+          <!-- Privacy & Security -->
+          <section id="athlete-vault-security-card" class="surface-card p-5 sm:p-6 space-y-4" aria-labelledby="vault-security-heading">
+            <div class="flex items-start justify-between gap-3 flex-wrap">
+              <div>
+                <h2 id="vault-security-heading" class="text-lg font-extrabold inline-flex items-center gap-2"><i data-lucide="shield-check" class="w-5 h-5 text-volt-600 dark:text-volt-400"></i> Privacy &amp; Security</h2>
+                <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Loading local AES-256-GCM encryption status…</p>
+              </div>
             </div>
-            <div>
-              <h2 id="data-backup-heading" class="text-lg font-extrabold"><span class="heading-emoji" aria-hidden="true">💾</span>Data Backup &amp; Restore</h2>
-              <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Download your local bodYBhai data as a JSON file, including workout history, measurements, preferences, and private progress photos. Backups stay on your device unless you choose to move the file.</p>
+          </section>
+
+          <!-- Data & Storage Management -->
+          <section id="athlete-storage-manager-card" class="surface-card p-5 sm:p-6 space-y-4" aria-labelledby="storage-manager-heading">
+            <div class="flex items-start justify-between gap-3 flex-wrap">
+              <div>
+                <h2 id="storage-manager-heading" class="text-lg font-extrabold inline-flex items-center gap-2"><i data-lucide="hard-drive" class="w-5 h-5 text-volt-600 dark:text-volt-400"></i> Data &amp; Storage Management</h2>
+                <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Loading local IndexedDB storage usage…</p>
+              </div>
+              <button type="button" class="sm-btn-ghost" data-click="[[&quot;smRefreshStorage&quot;]]">Refresh</button>
+            </div>
+          </section>
+
+          <!-- Backup & Restore -->
+          <section class="surface-card p-5 sm:p-6 space-y-4" aria-labelledby="data-backup-heading">
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 rounded-xl bg-volt-400/15 text-volt-600 dark:text-volt-400 flex items-center justify-center shrink-0">
+                <i data-lucide="archive" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h2 id="data-backup-heading" class="text-lg font-extrabold">Backup &amp; Restore</h2>
+                <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Download your local bodYBhai data as a JSON file, including workout history, measurements, preferences, and private progress photos. Backups stay on your device unless you choose to move the file.</p>
+              </div>
+            </div>
+
+            <p id="backup-last-info" class="text-xs text-gray-500 dark:text-gray-400">No backup has been downloaded on this device yet.</p>
+            <div class="flex flex-wrap gap-2.5">
+              <button id="backup-download-button" type="button" data-click="[[&quot;downloadDataBackup&quot;]]" class="btn-primary inline-flex items-center gap-2 px-4 py-2.5 text-xs disabled:opacity-50">
+                <i data-lucide="download" class="w-4 h-4"></i> Download Backup
+              </button>
+              <button type="button" data-click="[[&quot;pickBackupFile&quot;]]" class="px-4 py-2.5 rounded-full text-xs font-bold border border-gray-300 dark:border-charcoal-600 bg-gray-50 dark:bg-charcoal-800 hover:bg-gray-100 dark:hover:bg-charcoal-700 transition inline-flex items-center gap-2">
+                <i data-lucide="upload" class="w-4 h-4"></i> Restore Backup
+              </button>
+              <input id="backup-file-input" type="file" accept=".json,application/json" class="hidden" data-change="[[&quot;handleBackupFileSelected&quot;,{&quot;$&quot;:&quot;event&quot;}]]" />
+            </div>
+
+            <div id="backup-preview" class="hidden rounded-2xl border border-gray-200 dark:border-charcoal-700 bg-gray-50 dark:bg-charcoal-800/70 p-4 space-y-2">
+              <p class="text-xs font-bold text-gray-800 dark:text-gray-100">Selected backup</p>
+              <p id="backup-file-info" class="text-xs text-volt-600 dark:text-volt-400 break-all"></p>
+              <p id="backup-preview-summary" class="whitespace-pre-line text-xs leading-relaxed text-gray-600 dark:text-gray-300"></p>
+              <button id="backup-confirm-restore" type="button" data-click="[[&quot;confirmRestoreBackup&quot;]]" class="hidden px-4 py-2 rounded-full bg-rose-600 text-white text-xs font-bold hover:bg-rose-700 disabled:opacity-50">Replace Current Data</button>
+            </div>
+            <button id="backup-recovery-download" type="button" data-click="[[&quot;downloadRecoveryBackup&quot;]]" class="hidden px-4 py-2 rounded-full border border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-300 text-xs font-bold">Download Temporary Recovery Backup</button>
+            <div id="backup-status" class="hidden" role="status" aria-live="polite"></div>
+          </section>
+
+          <!-- Reset Zone (No Account Deletion since No Login Exists) -->
+          <div class="surface-card box-profile-reset p-5 sm:p-6 border-rose-500/30 bg-rose-500/[0.03]">
+            <div class="flex items-center gap-2 text-rose-500 mb-2">
+              <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+              <h2 class="text-lg font-extrabold">Reset Zone</h2>
+            </div>
+            <p class="text-xs text-gray-500 dark:text-gray-400 mb-4">Destructive actions permanently erase selected records from local storage. Confirmation is required.</p>
+            <div class="flex flex-wrap gap-2.5">
+              <button data-click="[[&quot;confirmDestructiveAction&quot;,&quot;workouts&quot;]]" class="px-4 py-2 rounded-full text-xs font-semibold border border-rose-500/30 text-rose-500 hover:bg-rose-500/10 transition">Reset Workout History</button>
+              <button data-click="[[&quot;confirmDestructiveAction&quot;,&quot;measurements&quot;]]" class="px-4 py-2 rounded-full text-xs font-semibold border border-rose-500/30 text-rose-500 hover:bg-rose-500/10 transition">Reset Body Measurements</button>
+              <button data-click="[[&quot;confirmDestructiveAction&quot;,&quot;photos&quot;]]" class="px-4 py-2 rounded-full text-xs font-semibold border border-rose-500/30 text-rose-500 hover:bg-rose-500/10 transition">Delete Progress Photos</button>
+              <button data-click="[[&quot;confirmDestructiveAction&quot;,&quot;all&quot;]]" class="px-4 py-2 rounded-full text-xs font-bold bg-rose-600 text-white hover:bg-rose-700 transition">Reset All App Data</button>
             </div>
           </div>
-
-          <p id="backup-last-info" class="text-xs text-gray-500 dark:text-gray-400">No backup has been downloaded on this device yet.</p>
-          <div class="flex flex-wrap gap-2.5">
-            <button id="backup-download-button" type="button" data-click="[[&quot;downloadDataBackup&quot;]]" class="btn-primary inline-flex items-center gap-2 px-4 py-2.5 text-xs disabled:opacity-50">
-              <i data-lucide="download" class="w-4 h-4"></i> Download Backup
-            </button>
-            <button type="button" data-click="[[&quot;pickBackupFile&quot;]]" class="px-4 py-2.5 rounded-full text-xs font-bold border border-gray-300 dark:border-charcoal-600 bg-gray-50 dark:bg-charcoal-800 hover:bg-gray-100 dark:hover:bg-charcoal-700 transition inline-flex items-center gap-2">
-              <i data-lucide="upload" class="w-4 h-4"></i> Restore Backup
-            </button>
-            <input id="backup-file-input" type="file" accept=".json,application/json" class="hidden" data-change="[[&quot;handleBackupFileSelected&quot;,{&quot;$&quot;:&quot;event&quot;}]]" />
-          </div>
-
-          <div id="backup-preview" class="hidden rounded-2xl border border-gray-200 dark:border-charcoal-700 bg-gray-50 dark:bg-charcoal-800/70 p-4 space-y-2">
-            <p class="text-xs font-bold text-gray-800 dark:text-gray-100">Selected backup</p>
-            <p id="backup-file-info" class="text-xs text-volt-600 dark:text-volt-400 break-all"></p>
-            <p id="backup-preview-summary" class="whitespace-pre-line text-xs leading-relaxed text-gray-600 dark:text-gray-300"></p>
-            <button id="backup-confirm-restore" type="button" data-click="[[&quot;confirmRestoreBackup&quot;]]" class="hidden px-4 py-2 rounded-full bg-rose-600 text-white text-xs font-bold hover:bg-rose-700 disabled:opacity-50">Replace Current Data</button>
-          </div>
-          <button id="backup-recovery-download" type="button" data-click="[[&quot;downloadRecoveryBackup&quot;]]" class="hidden px-4 py-2 rounded-full border border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-300 text-xs font-bold">Download Temporary Recovery Backup</button>
-          <div id="backup-status" class="hidden" role="status" aria-live="polite"></div>
         </section>
-
-        <!-- Reset Zone (No Account Deletion since No Login Exists) -->
-        <div class="surface-card box-profile-reset p-5 sm:p-6 border-rose-500/30 bg-rose-500/[0.03]">
-          <div class="flex items-center gap-2 text-rose-500 mb-2">
-            <i data-lucide="alert-triangle" class="w-5 h-5"></i>
-            <h2 class="text-lg font-extrabold"><span class="heading-emoji" aria-hidden="true">🔄</span>Reset Zone</h2>
-          </div>
-          <p class="text-xs text-gray-500 dark:text-gray-400 mb-4">Destructive actions permanently erase selected records from local storage. Confirmation is required.</p>
-          <div class="flex flex-wrap gap-2.5">
-            <button data-click="[[&quot;confirmDestructiveAction&quot;,&quot;workouts&quot;]]" class="px-4 py-2 rounded-full text-xs font-semibold border border-rose-500/30 text-rose-500 hover:bg-rose-500/10 transition">Reset Workout History</button>
-            <button data-click="[[&quot;confirmDestructiveAction&quot;,&quot;measurements&quot;]]" class="px-4 py-2 rounded-full text-xs font-semibold border border-rose-500/30 text-rose-500 hover:bg-rose-500/10 transition">Reset Body Measurements</button>
-            <button data-click="[[&quot;confirmDestructiveAction&quot;,&quot;photos&quot;]]" class="px-4 py-2 rounded-full text-xs font-semibold border border-rose-500/30 text-rose-500 hover:bg-rose-500/10 transition">Delete Progress Photos</button>
-            <button data-click="[[&quot;confirmDestructiveAction&quot;,&quot;all&quot;]]" class="px-4 py-2 rounded-full text-xs font-bold bg-rose-600 text-white hover:bg-rose-700 transition">Reset All App Data</button>
-          </div>
-        </div>
       </section>
 
     </div>
@@ -1206,6 +1269,8 @@
   <!-- ===================================================================== -->
   <script src="actions.js"></script>
   <script src="notifications.js"></script>
+  <script src="vault-crypto.js"></script>
+  <script src="storage-manager.js"></script>
   <script src="app.js"></script>
   <script src="refine.js"></script>
 </body>

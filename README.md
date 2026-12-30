@@ -30,6 +30,8 @@ The interface branding is bodYBhai. Existing local storage keys and photo databa
 | `gate.js` | Sends visitors without a profile from `main.html` to `index.html`. |
 | `actions.js` | Handles clicks and form events declared in the markup, limited to an approved list of functions. |
 | `notifications.js` | Notification Center UI, 12-hour reminder settings, smart schedule evaluation, and Web Notifications / Push helpers. |
+| `storage-manager.js` | Device-based IndexedDB storage manager (`bodybhai-device-db`), safe migration from `localStorage`, `navigator.storage.estimate()` / `persist()` monitor, 70%/85%/95% warning notifications, 7-day backup reminders, and photo/backup management. |
+| `vault-crypto.js` | Optional passphrase-derived `AES-256-GCM` local vault (`bodybhai-vault-db`, `PBKDF2-SHA256`, 310,000 iterations), in-memory non-extractable key management, unlock overlay, and encrypted JSON backup export/import. |
 | `vercel.json` | Security headers, including the Content Security Policy. Keep it in step with the policy in `main.html`. |
 | `.vercelignore` | Files that are not published. |
 | `refine.css`, `refine.js` | Final screen-only layer (semantic tokens, toasts, small-screen and large-text fixes) and keyboard-aware fields. |
@@ -103,9 +105,13 @@ Modern Chrome, Edge, Firefox, Safari, and their mobile versions. Direct install 
 
 ## Security
 
-bodYBhai has no backend and no sign-in. Data stays in this browser. Progress photos are encrypted in IndexedDB with AES-GCM. Workouts, measurements and profile details remain readable in localStorage, and exported JSON backups are readable. There is no sign-in or passphrase lock, so anyone with access to this browser profile can view the app data. Athlete ID metadata is included in newly created backups; older backups without it receive a newly generated ID during restore.
+bodYBhai has no backend and no cloud database. All user data stays strictly on the user's device:
 
-- Scripts load only from the app itself. Chart.js 4.4.1 and Lucide 1.66.0 are bundled in `vendor/`. Inline scripts and inline event handlers are blocked.
+- **IndexedDB (`bodybhai-device-db`):** Stores `userProfile`, `workoutHistory`, `workoutPlans`, `nutritionRecords`, `bodyProgress`, `progressPhotos` (metadata only—no unencrypted photo copies), `exerciseData`, and `appBackups`. Legacy `localStorage` keys remain intact for backward compatibility.
+- **Progress Photos (`wegogym-photos` / `PhotoVault`):** Encrypted in IndexedDB with **AES-GCM**. The Storage Manager decrypts thumbnails in memory only and revokes temporary object URLs.
+- **Optional Local Vault Encryption (`bodybhai-vault-db` / `vault-crypto.js`):** Users can enable a passphrase lock under **Athlete → Local Vault Encryption**. Keys are derived with **PBKDF2-SHA256 (310,000 iterations, random 16-byte salt)** into a **non-extractable AES-256-GCM `CryptoKey`** held in memory only—no plaintext key is stored. Supports locking, passphrase changes, and optional **encrypted JSON backups** (`bodybhai-encrypted-backup`).
+- **Standard mode caveat:** Before enabling Vault Encryption (or on unencrypted JSON exports), workouts, measurements, and profile details remain readable by anyone with access to the browser profile. Because there is no backend, forgetting a vault/backup passphrase with no backup means encrypted data cannot be recovered.
+- **Scripts & CSP:** Scripts load only from the app itself (Chart.js 4.4.1 and Lucide 1.66.0 are bundled in `vendor/`). Inline scripts and inline event handlers are blocked. `index.html` enforces `style-src 'self'` (no `'unsafe-inline'`).
 - Stored data and imported backups are validated, and text is escaped before it is rendered.
 
 **When adding UI:** do not write `onclick="..."`; the browser will block it. Use `data-click='[["functionName","arg"]]'` (also `data-change`, `data-input`, `data-submit`), add the name to the list in `actions.js`, and wrap dynamic arguments in `inlineJsArg()`. Wrap any other user text in `esc()`.

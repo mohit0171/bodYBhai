@@ -71,6 +71,7 @@
     openGitHubRepo
     openMuscleAddModal
     openNotificationItem
+    openStorageManager
     pauseRestTimer
     pickBackupFile
     printReport
@@ -114,6 +115,15 @@
     setVideoMusic
     shareTransformationVideo
     slideBeforeAfter
+    smDeleteBackup
+    smDeletePhoto
+    smDeleteSelectedPhotos
+    smExportPhotosBackup
+    smRefreshStorage
+    smRequestPersist
+    smRetrySave
+    smSaveSnapshot
+    smTogglePhotoSelect
     startEmptyWorkout
     startPlannedWorkout
     startRestTimer
@@ -127,6 +137,7 @@
     togglePlanWeekday
     toggleReminderSetting
     toggleSetCompleted
+    toggleSettingsPanel
     toggleSkipSessionExercise
     toggleTheme
     toggleThemeMenu
@@ -137,6 +148,13 @@
     updateReminderTime12hPart
     updateSessionSet
     setSessionLoadMode
+    vaultChangePassphrase
+    vaultDisable
+    vaultEnable
+    vaultExportEncryptedBackup
+    vaultHandleEncryptedBackupFile
+    vaultLockNow
+    vaultPickEncryptedBackup
   `.trim().split(/\s+/));
 
   function resolve(arg, event, el) {

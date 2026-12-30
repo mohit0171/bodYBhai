@@ -496,9 +496,15 @@ const CATEGORY_EMOJIS = {
             iv,
             ct
           }));
+          if (window.DeviceStorage?.savePhotoMeta) {
+            try { await window.DeviceStorage.savePhotoMeta(photo, photo.dataUrl.length); } catch (_) {}
+          }
         },
         async remove(id) {
           await run('photos', 'readwrite', (s) => s.delete(id));
+          if (window.DeviceStorage?.removePhotoBlob) {
+            try { await window.DeviceStorage.removePhotoBlob(id); } catch (_) {}
+          }
         },
         async clear() {
           await run('photos', 'readwrite', (s) => s.clear());
@@ -561,6 +567,7 @@ const CATEGORY_EMOJIS = {
       };
     })();
 
+    window.PhotoVault = PhotoVault;
     let storageRecoveryNotice = '';
     let storageWritesBlocked = false;
     let recoverySnapshotAvailable = false;
@@ -1179,9 +1186,20 @@ const CATEGORY_EMOJIS = {
           ? { ...db, schemaVersion: DB_SCHEMA_VERSION, photos: db.photos.map(({ dataUrl, ...meta }) => meta) }
           : { ...db, schemaVersion: DB_SCHEMA_VERSION };
         localStorage.setItem(DB_KEY, JSON.stringify(persisted));
+        if (window.DeviceStorage?.syncSnapshot) {
+          window.DeviceStorage.syncSnapshot(persisted, db.photos).catch(() => {});
+        }
+        if (window.VaultCrypto?.isEnabled() && window.VaultCrypto?.isUnlocked()) {
+          window.VaultCrypto.saveEncryptedSnapshot(persisted).catch(err => {
+            showToast(`Encrypted vault save failed: ${err?.message || 'Retry or lock/unlock vault.'}`, 'error');
+          });
+        }
       } catch (e) {
         console.error('Could not save bodYBhai data.', e);
         showToast('Storage quota reached. Consider removing older high-res photos.', 'error');
+        if (window.DeviceStorage?.syncSnapshot) {
+          window.DeviceStorage.syncSnapshot(db, db.photos).catch(() => {});
+        }
       }
       return progressionChanges;
     }
@@ -7023,6 +7041,25 @@ ${front ? `<g stroke-linecap="round" fill="none">
     /*************************************************************************
      * 14. ATHLETE DETAILS, DEMO DATA & RESET ZONE
      *************************************************************************/
+    function toggleSettingsPanel(forceOpen) {
+      const panel = document.getElementById('profile-settings-panel');
+      const trigger = document.getElementById('profile-settings-toggle');
+      const chevron = document.getElementById('profile-settings-chevron');
+      if (!panel || !trigger) return;
+      const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : panel.classList.contains('hidden');
+      panel.classList.toggle('hidden', !shouldOpen);
+      trigger.setAttribute('aria-expanded', String(shouldOpen));
+      if (chevron) chevron.style.transform = shouldOpen ? 'rotate(180deg)' : '';
+      if (shouldOpen) {
+        if (window.DeviceStorage?.renderStorageManager) window.DeviceStorage.renderStorageManager();
+        if (window.VaultCrypto?.renderVaultSecurityCard) window.VaultCrypto.renderVaultSecurityCard();
+        if (typeof renderReminderSettings === 'function') renderReminderSettings();
+        if (window.lucide?.createIcons) window.lucide.createIcons();
+        setTimeout(() => panel.scrollIntoView({ behavior: 'smooth', block: 'start' }), 40);
+      }
+    }
+    window.toggleSettingsPanel = toggleSettingsPanel;
+
     function renderProfileTab() {
       updateLastBackupInfo();
       const p = db.profile;
@@ -7086,6 +7123,12 @@ ${front ? `<g stroke-linecap="round" fill="none">
       `;
 
       lucide.createIcons();
+      if (window.DeviceStorage?.renderStorageManager) {
+        window.DeviceStorage.renderStorageManager();
+      }
+      if (window.VaultCrypto?.renderVaultSecurityCard) {
+        window.VaultCrypto.renderVaultSecurityCard();
+      }
     }
 
     function saveUserProfile(e) {
@@ -7526,6 +7569,9 @@ ${front ? `<g stroke-linecap="round" fill="none">
     window.addEventListener('DOMContentLoaded', async () => {
       saveDB();
       await hydratePhotos();
+      if (window.DeviceStorage?.migrateFromLocalStorage) {
+        await window.DeviceStorage.migrateFromLocalStorage(db, db.photos);
+      }
       applyConfiguredCopy();
       applyThemeAndUnits();
       renderBackupPreview();
@@ -7541,5 +7587,12 @@ ${front ? `<g stroke-linecap="round" fill="none">
       scheduleChallengeBoundaryRefresh();
       scheduleProgressionCelebration();
       if (typeof initNotificationSystem === 'function') initNotificationSystem();
+      if (window.DeviceStorage?.renderStorageManager) window.DeviceStorage.renderStorageManager();
+      if (window.VaultCrypto?.renderVaultSecurityCard) window.VaultCrypto.renderVaultSecurityCard();
+      if (window.DeviceStorage?.checkStorageWarnings) window.DeviceStorage.checkStorageWarnings().catch(() => {});
+      if (window.DeviceStorage?.checkBackupReminder) setTimeout(() => window.DeviceStorage.checkBackupReminder(), 1800);
+      if (window.VaultCrypto?.isEnabled()) {
+        window.VaultCrypto.showUnlockOverlay();
+      }
       if (storageRecoveryNotice) showToast(storageRecoveryNotice, 'error');
     });
