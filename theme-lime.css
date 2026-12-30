@@ -140,7 +140,7 @@ html.dark #dash-mini-calendar .bg-emerald-400 { background: #C8F542 !important; 
 .trend-pair .trend-arrow { --card-ink: #fff; display: grid; place-items: center; width: 2rem; height: 1.45rem; border-radius: 9999px; background: linear-gradient(90deg, #7C3AED, #C026D3); }
 .trend-badge { --card-ink: var(--color-primary); padding: 0.25rem 0.7rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 800; background: var(--accent-soft); border: 1px solid var(--accent-line); }
 .trend-badge.is-down { --card-ink: var(--pink-ink); background: color-mix(in srgb, var(--ring-1) 12%, transparent); border-color: color-mix(in srgb, var(--ring-1) 40%, transparent); }
-.take-measure { position: sticky; bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px)); z-index: 30; display: flex; align-items: center; justify-content: center; gap: 0.5rem; width: 100%; padding: 0.95rem; border-radius: 9999px; font-weight: 800; background: var(--color-primary); color: var(--text-inverse); border: 0; box-shadow: var(--btn-shadow); cursor: pointer; }
+.take-measure { position: sticky; bottom: calc(4.25rem + env(safe-area-inset-bottom, 0px)); z-index: 30; display: flex; align-items: center; justify-content: center; gap: 0.5rem; width: 100%; padding: 0.95rem; border-radius: 9999px; font-weight: 800; background: var(--color-primary); color: var(--text-inverse); border: 0; box-shadow: var(--btn-shadow); cursor: pointer; }
 .take-measure:active { transform: scale(0.98); }
 @media (min-width: 1024px) { .take-measure { display: none; } }
 
