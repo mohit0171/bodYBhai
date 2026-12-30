@@ -15,10 +15,13 @@ The interface branding is bodYBhai. Existing local storage keys and photo databa
 - **Nutrition targets**: calculates BMR (Mifflin-St Jeor), TDEE, a goal-based calorie target, and protein, fat, and carb targets from your profile.
 - **Printable reports**: a report area with KPIs, PR cards, and photos that can be printed or exported to PDF (without emojis in the exported PDF).
 - **Notifications & Reminders**: a Notification Center panel (desktop sidebar bell and mobile Dashboard floating bell), 12-hour AM/PM reminder settings under Athlete → Settings for workouts, hydration, meals, and goals, plus Web Notifications API and Service Worker `push` / `notificationclick` support.
-- **Athlete and settings**: profile details, fitness goals, theme, unit, and reminder preferences.
-- **Data Backup & Restore**: download all local storage and progress photos to a versioned JSON backup, then validate, preview, and confirm a restore with automatic rollback protection. Backups include Athlete ID metadata and can also be selected from the landing page before a profile exists.
-- **Offline support**: the app shell is cached by a service worker, so the app opens without a network connection.
-- **Installable**: a web app manifest lets you add the app to your home screen. Browsers that support direct install show an "Install App" button; others use the browser menu.
+- **Athlete & Settings**: profile details and goals alongside a dedicated **Settings** panel (right below **Overall Progress Summary**) grouped into Appearance & Theme, Workout Preferences, App Preferences, Notifications & Reminders, Privacy & Security, Data & Storage Management, Backup & Restore, and Reset Zone.
+- **What's New & Release Notifications**: quick-access **What's New** button in the desktop header (right of `Quick Session`) and a compact circular sparkle button at the bottom of the mobile/tablet navigation drawer. Tracks `CURRENT_WHATS_NEW_VERSION` in `localStorage` (`bodybhai_last_seen_whats_new`) with synced unread dots and a one-time bottom toast notification (`View` / dismiss `×`) that clears automatically when opened.
+- **Device Storage Manager**: IndexedDB-backed local storage monitor (`navigator.storage.estimate()` / `persist()`), 70% / 85% / 95% warning notifications, 7-day backup reminders, encrypted photo thumbnails (AES-GCM via `PhotoVault` with zero duplicate plaintext blobs), and local snapshot management.
+- **Local Vault Encryption (AES-256-GCM)**: optional passphrase lock (`PBKDF2-SHA256`, 310,000 iterations, non-extractable in-memory key) protecting profile, workouts, plans, nutrition, and measurements, plus optional encrypted JSON backup export/import.
+- **Data Backup & Restore**: download all local storage and progress photos to a versioned JSON backup (or encrypted backup), then validate, preview, and confirm a restore with automatic rollback protection. Backups include Athlete ID metadata and can also be selected from the landing page before a profile exists.
+- **Offline support**: the app shell is cached by a service worker (`bodybhai-shell-v85`), so the app opens without a network connection.
+- **Installable**: a web app manifest (`manifest.webmanifest`, linked on both `index.html` and `main.html`) lets you add the app to your home screen. Browsers that support direct install show an "Install App" button; others use the browser menu.
 
 ## Project structure
 

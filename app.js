@@ -1842,6 +1842,89 @@ const CATEGORY_EMOJIS = {
       { id: 'levelup', label: copyText('nav.levelup'), icon: 'trophy', mobilePrimary: false }
     ];
 
+    const CURRENT_WHATS_NEW_VERSION = 'v79';
+    const WHATS_NEW_SUMMARY = "Device Storage Manager, AES-256-GCM Local Vault & Settings";
+    const WHATS_NEW_SEEN_KEY = 'bodybhai_last_seen_whats_new';
+    const WHATS_NEW_DISMISSED_KEY = 'bodybhai_dismissed_whats_new_toast';
+
+    function isWhatsNewUnread() {
+      try {
+        return localStorage.getItem(WHATS_NEW_SEEN_KEY) !== CURRENT_WHATS_NEW_VERSION;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function syncWhatsNewBadges() {
+      const unread = isWhatsNewUnread();
+      document.querySelectorAll('[data-whats-new-badge]').forEach(el => {
+        el.classList.toggle('hidden', !unread);
+      });
+      const subEl = document.getElementById('drawer-whats-new-sub');
+      if (subEl) subEl.textContent = `${CURRENT_WHATS_NEW_VERSION} · Latest updates & fixes`;
+    }
+
+    function markWhatsNewAsSeen() {
+      try {
+        localStorage.setItem(WHATS_NEW_SEEN_KEY, CURRENT_WHATS_NEW_VERSION);
+        localStorage.setItem(WHATS_NEW_DISMISSED_KEY, CURRENT_WHATS_NEW_VERSION);
+      } catch (_) {}
+      document.querySelectorAll('.whats-new-toast').forEach(el => el.remove());
+      syncWhatsNewBadges();
+    }
+
+    function openWhatsNewFromEntry() {
+      if (typeof toggleMobileMore === 'function') toggleMobileMore(false);
+      switchTab('whats-new');
+      markWhatsNewAsSeen();
+    }
+    window.openWhatsNewFromEntry = openWhatsNewFromEntry;
+
+    function checkForWhatsNewUpdates() {
+      syncWhatsNewBadges();
+      if (!isWhatsNewUnread()) return;
+      try {
+        if (localStorage.getItem(WHATS_NEW_DISMISSED_KEY) === CURRENT_WHATS_NEW_VERSION) return;
+      } catch (_) {}
+      const container = document.getElementById('toast-container');
+      if (!container || container.querySelector('.whats-new-toast')) return;
+
+      const el = document.createElement('div');
+      el.className = 'whats-new-toast pointer-events-auto';
+      el.setAttribute('role', 'status');
+      el.dataset.type = 'success';
+
+      const msg = document.createElement('span');
+      msg.className = 'whats-new-toast-msg';
+      msg.textContent = `New update available (${CURRENT_WHATS_NEW_VERSION}) — Check out what's new`;
+
+      const actions = document.createElement('div');
+      actions.className = 'whats-new-toast-actions';
+
+      const viewBtn = document.createElement('button');
+      viewBtn.type = 'button';
+      viewBtn.className = 'whats-new-toast-view';
+      viewBtn.textContent = 'View';
+      viewBtn.addEventListener('click', () => {
+        el.remove();
+        openWhatsNewFromEntry();
+      });
+
+      const closeBtn = document.createElement('button');
+      closeBtn.type = 'button';
+      closeBtn.className = 'whats-new-toast-close';
+      closeBtn.textContent = '×';
+      closeBtn.setAttribute('aria-label', 'Dismiss update notification');
+      closeBtn.addEventListener('click', () => {
+        try { localStorage.setItem(WHATS_NEW_DISMISSED_KEY, CURRENT_WHATS_NEW_VERSION); } catch (_) {}
+        el.remove();
+      });
+
+      actions.append(viewBtn, closeBtn);
+      el.append(msg, actions);
+      container.appendChild(el);
+    }
+
     let activeTab = 'dashboard';
 
     function renderNavigation() {
@@ -1994,6 +2077,7 @@ const CATEGORY_EMOJIS = {
         section.classList.toggle('hidden', section !== target);
         section.classList.remove('tab-enter');
       });
+      if (tabId === 'whats-new') markWhatsNewAsSeen();
       renderTabContent(tabId);
       if (isChangingTab) {
         void target.offsetWidth; // restart the short fade
@@ -7591,6 +7675,7 @@ ${front ? `<g stroke-linecap="round" fill="none">
       if (window.VaultCrypto?.renderVaultSecurityCard) window.VaultCrypto.renderVaultSecurityCard();
       if (window.DeviceStorage?.checkStorageWarnings) window.DeviceStorage.checkStorageWarnings().catch(() => {});
       if (window.DeviceStorage?.checkBackupReminder) setTimeout(() => window.DeviceStorage.checkBackupReminder(), 1800);
+      setTimeout(() => checkForWhatsNewUpdates(), 1000);
       if (window.VaultCrypto?.isEnabled()) {
         window.VaultCrypto.showUnlockOverlay();
       }

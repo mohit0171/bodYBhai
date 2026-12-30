@@ -72,6 +72,7 @@
     openMuscleAddModal
     openNotificationItem
     openStorageManager
+    openWhatsNewFromEntry
     pauseRestTimer
     pickBackupFile
     printReport

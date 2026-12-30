@@ -199,10 +199,15 @@
             </div>
           </div>
 
-          <div class="flex flex-wrap items-center gap-2.5 self-start sm:self-center">
+          <div class="flex flex-wrap items-center gap-2.5 self-start sm:self-center dash-hero-actions">
             <span id="dash-goal-badge" class="pill-chip px-3.5 py-1.5 text-xs bg-gray-200 dark:bg-charcoal-800 text-gray-800 dark:text-gray-200 border border-gray-300 dark:border-charcoal-700">Goal: Muscle Growth</span>
             <button data-click="[[&quot;switchTab&quot;,&quot;log&quot;]]" class="btn-primary px-5 py-2.5 text-xs flex items-center gap-1.5">
               <i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i> Quick Session
+            </button>
+            <button type="button" id="desktop-whats-new-btn" data-click="[[&quot;openWhatsNewFromEntry&quot;]]" class="whats-new-header-btn" aria-label="What's New" title="What's New">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+              <span class="whats-new-header-label">What's New</span>
+              <span class="whats-new-dot hidden" data-whats-new-badge aria-hidden="true"></span>
             </button>
             <!-- GitHub URL is configured once in app.js (GITHUB_REPOSITORY_URL). -->
             <button data-click="[[&quot;openGitHubRepo&quot;]]" data-github-repo class="github-repo-button px-4 py-2.5 text-xs flex items-center gap-1.5" title="Open GitHub repository">
@@ -1230,6 +1235,66 @@
         </section>
       </section>
 
+      <!-- What's New Tab -->
+      <section id="tab-whats-new" class="tab-section hidden space-y-5">
+        <div class="page-header flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold">What's New</h1>
+            <p class="text-sm text-gray-500 dark:text-gray-400">Latest upgrades to keep your workouts fast, private, and 100% on your device.</p>
+          </div>
+          <button type="button" data-click="[[&quot;openStorageManager&quot;]]" class="btn-primary px-4 py-2 text-xs font-extrabold self-start inline-flex items-center gap-1.5">
+            <i data-lucide="settings" class="w-3.5 h-3.5"></i> Open Settings
+          </button>
+        </div>
+
+        <article class="surface-card p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="flex items-center gap-2.5">
+              <span class="profile-settings-icon" aria-hidden="true">
+                <i data-lucide="sparkles" class="w-5 h-5"></i>
+              </span>
+              <div>
+                <h2 class="text-lg font-extrabold">Device Storage, Vault &amp; UI Upgrade</h2>
+                <p class="text-xs text-gray-500 dark:text-gray-400">December 2026 · Offline PWA Release (v79)</p>
+              </div>
+            </div>
+            <span class="sm-status-pill is-ok">Latest</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            <div class="elevated-box p-4 space-y-1.5">
+              <h3 class="settings-group-title"><i data-lucide="hard-drive" class="w-4 h-4"></i> Device-Based Storage Manager</h3>
+              <p class="text-xs text-gray-500 dark:text-gray-400">Your data now syncs into IndexedDB (<code>bodybhai-device-db</code>) across 8 organized stores with live quota usage, persistent storage requests, 70% / 85% / 95% warnings, and 7-day backup reminders.</p>
+            </div>
+
+            <div class="elevated-box p-4 space-y-1.5">
+              <h3 class="settings-group-title"><i data-lucide="shield-check" class="w-4 h-4"></i> AES-256-GCM Local Vault</h3>
+              <p class="text-xs text-gray-500 dark:text-gray-400">Optionally lock your profile, workouts, plans, nutrition, and measurements with a passphrase-derived key (PBKDF2-SHA256, 310,000 iterations) plus encrypted JSON backup export/import.</p>
+            </div>
+
+            <div class="elevated-box p-4 space-y-1.5">
+              <h3 class="settings-group-title"><i data-lucide="lock" class="w-4 h-4"></i> Zero Duplicate Plaintext Photos</h3>
+              <p class="text-xs text-gray-500 dark:text-gray-400">Progress photos stay AES-GCM encrypted exclusively inside <code>PhotoVault</code>—no unencrypted <code>Blob</code> copies are kept on disk.</p>
+            </div>
+
+            <div class="elevated-box p-4 space-y-1.5">
+              <h3 class="settings-group-title"><i data-lucide="settings" class="w-4 h-4"></i> Reorganized Profile &amp; Settings</h3>
+              <p class="text-xs text-gray-500 dark:text-gray-400">All settings are now grouped into a dedicated <strong>Settings</strong> panel right below <strong>Overall Progress Summary</strong> in the Athlete tab.</p>
+            </div>
+
+            <div class="elevated-box p-4 space-y-1.5">
+              <h3 class="settings-group-title"><i data-lucide="layout-grid" class="w-4 h-4"></i> Compact Single-Line UI Polish</h3>
+              <p class="text-xs text-gray-500 dark:text-gray-400">Fixed Mon–Sun day pills, streak pill, <em>Know Your Move</em> button, exercise filter bar, single-row exercise cards, visible dark <code>+</code> icon on <em>Add Exercise</em>, segmented toggles, and compact bottom toasts.</p>
+            </div>
+
+            <div class="elevated-box p-4 space-y-1.5">
+              <h3 class="settings-group-title"><i data-lucide="smartphone" class="w-4 h-4"></i> PWA &amp; Security Hardening</h3>
+              <p class="text-xs text-gray-500 dark:text-gray-400">Linked <code>manifest.webmanifest</code> on both entry pages, tightened <code>index.html</code> CSP to <code>style-src 'self'</code>, removed unused assets, and refreshed the offline service worker cache.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+
     </div>
   </main>
 
@@ -1246,14 +1311,20 @@
 
   <!-- Mobile "More" Drawer Sheet -->
   <div id="mobile-more-drawer" class="hidden fixed inset-0 z-50 bg-charcoal-950/75 backdrop-blur-sm flex items-end lg:hidden" data-click="[[&quot;closeMoreOnBackdrop&quot;,{&quot;$&quot;:&quot;event&quot;},{&quot;$&quot;:&quot;el&quot;}]]">
-    <div class="w-full bg-white dark:bg-charcoal-900 rounded-t-3xl p-6 border-t border-charcoal-700 space-y-4">
-      <div class="flex items-center justify-between">
+    <div class="mobile-more-drawer-inner w-full bg-white dark:bg-charcoal-900 rounded-t-3xl p-6 border-t border-charcoal-700 flex flex-col gap-4">
+      <div class="flex items-center justify-between shrink-0">
         <h3 class="font-display font-extrabold text-lg">All Navigation Tabs</h3>
-        <button data-click="[[&quot;toggleMobileMore&quot;,false]]" class="p-2 rounded-full bg-gray-100 dark:bg-charcoal-800">
+        <button data-click="[[&quot;toggleMobileMore&quot;,false]]" class="p-2 rounded-full bg-gray-100 dark:bg-charcoal-800" aria-label="Close navigation menu">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
-      <div id="mobile-more-grid" class="grid grid-cols-2 gap-2.5"></div>
+      <div id="mobile-more-grid" class="grid grid-cols-2 gap-2.5 shrink-0"></div>
+      <div class="whats-new-drawer-anchor">
+        <button type="button" id="drawer-whats-new-btn" data-click="[[&quot;openWhatsNewFromEntry&quot;]]" class="whats-new-drawer-circle" aria-label="What's New" title="What's New">
+          <i data-lucide="sparkles" class="w-5 h-5"></i>
+          <span class="whats-new-dot hidden" data-whats-new-badge aria-hidden="true"></span>
+        </button>
+      </div>
     </div>
   </div>
 
