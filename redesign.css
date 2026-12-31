@@ -1,0 +1,730 @@
+/* =========================================================================
+ * bodYBhai — Minimal Enhancement Layer
+ * 1. Preserves original lime / dark / light app colors & dark button text.
+ * 2. Applies subtle Liquid Glass treatment to existing cards.
+ * 3. Removes the horizontal bottom navigation completely on every device.
+ * 4. Keeps 12-hour reminder time pickers compact and overflow-free.
+ * ========================================================================= */
+
+/* 1. Subtle Liquid Glass on existing cards (preserves original theme colors) */
+body.bodybhai-ui .surface-card,
+html:not(.dark) body.bodybhai-ui .surface-card {
+  background: rgba(255, 255, 255, 0.78) !important;
+  backdrop-filter: blur(14px) saturate(135%);
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
+  border: 1px solid rgba(17, 24, 39, 0.10) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 4px 16px -8px rgba(17, 24, 39, 0.10) !important;
+}
+
+html.dark body.bodybhai-ui .surface-card {
+  background: rgba(16, 26, 23, 0.72) !important;
+  backdrop-filter: blur(16px) saturate(135%);
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
+  border: 1px solid rgba(255, 255, 255, 0.11) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 24px -14px rgba(0, 0, 0, 0.55) !important;
+}
+
+body.bodybhai-ui .elevated-box,
+html:not(.dark) body.bodybhai-ui .elevated-box {
+  background: rgba(243, 244, 246, 0.74) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(17, 24, 39, 0.08) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55) !important;
+}
+
+html.dark body.bodybhai-ui .elevated-box {
+  background: rgba(22, 35, 31, 0.70) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+}
+
+/* 2. Remove horizontal bottom navigation completely on every device */
+#mobile-bottom-nav,
+body.bodybhai-ui #mobile-bottom-nav,
+html.dark body.bodybhai-ui #mobile-bottom-nav {
+  display: none !important;
+}
+
+@media (max-width: 1023px) {
+  body.bodybhai-ui main {
+    padding-bottom: max(1.75rem, env(safe-area-inset-bottom)) !important;
+  }
+  body.bodybhai-ui #toast-container {
+    bottom: max(0.85rem, env(safe-area-inset-bottom)) !important;
+  }
+  body.bodybhai-ui .take-measure {
+    bottom: max(1rem, env(safe-area-inset-bottom)) !important;
+  }
+}
+
+/* 3. Compact, zero-overflow 12-hour reminder time pickers: [ 08 ] : [ 00 ] [ AM ▼ ] */
+html body.bodybhai-ui #athlete-notifications-card .notif-setting-group {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  padding: 0.65rem !important;
+  gap: 0.5rem !important;
+}
+
+html body.bodybhai-ui #athlete-notifications-card .notif-setting-row {
+  box-sizing: border-box !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: nowrap !important;
+  gap: 0.5rem !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+}
+
+html body.bodybhai-ui #athlete-notifications-card .notif-setting-row > label,
+html body.bodybhai-ui #athlete-notifications-card .notif-setting-row > span {
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
+  overflow-wrap: break-word !important;
+  line-height: 1.25 !important;
+}
+
+html body.bodybhai-ui #athlete-notifications-card .notif-setting-row input[type="checkbox"] {
+  flex-shrink: 0 !important;
+  width: 1rem !important;
+  height: 1rem !important;
+  margin: 0 !important;
+}
+
+html body.bodybhai-ui #athlete-notifications-card .notif-time-12h {
+  box-sizing: border-box !important;
+  display: inline-grid !important;
+  grid-template-columns: 42px auto 46px 52px !important;
+  align-items: center !important;
+  gap: 3px !important;
+  flex: 0 0 auto !important;
+  white-space: nowrap !important;
+  max-width: 100% !important;
+}
+
+html body.bodybhai-ui #athlete-notifications-card .notif-time-sep {
+  font-size: 0.72rem !important;
+  font-weight: 800 !important;
+  opacity: 0.65;
+  text-align: center !important;
+  line-height: 1 !important;
+}
+
+html body.bodybhai-ui #athlete-notifications-card select.notif-time-input {
+  box-sizing: border-box !important;
+  height: 30px !important;
+  min-height: 30px !important;
+  padding: 0 0.2rem !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  line-height: 1.1 !important;
+  border-radius: 0.45rem !important;
+  font-variant-numeric: tabular-nums !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+
+html body.bodybhai-ui #athlete-notifications-card .notif-time-12h select.notif-time-input {
+  width: 100% !important;
+}
+
+html body.bodybhai-ui #athlete-notifications-card .notif-setting-row > select.notif-time-input {
+  width: auto !important;
+  max-width: 7.25rem !important;
+  padding: 0 0.4rem !important;
+  flex: 0 0 auto !important;
+}
+
+@media (max-width: 460px) {
+  html body.bodybhai-ui #athlete-notifications-card .notif-setting-row:has(.notif-time-12h) {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0.28rem !important;
+  }
+  html body.bodybhai-ui #athlete-notifications-card .notif-setting-row:has(.notif-time-12h) > .notif-time-12h {
+    display: inline-grid !important;
+    width: fit-content !important;
+    max-width: 100% !important;
+    grid-template-columns: 44px auto 48px 54px !important;
+    gap: 3px !important;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  html body.bodybhai-ui #athlete-notifications-card .notif-setting-group {
+    padding: 0.75rem !important;
+  }
+  html body.bodybhai-ui #athlete-notifications-card .notif-time-12h {
+    grid-template-columns: 50px auto 54px 62px !important;
+    gap: 4px !important;
+  }
+  html body.bodybhai-ui #athlete-notifications-card select.notif-time-input {
+    height: 34px !important;
+    min-height: 34px !important;
+    font-size: 12.5px !important;
+    padding: 0 0.35rem !important;
+  }
+  html body.bodybhai-ui #athlete-notifications-card .notif-setting-row > select.notif-time-input {
+    max-width: 9rem !important;
+  }
+}
+
+@media (min-width: 1025px) {
+  html body.bodybhai-ui #athlete-notifications-card .notif-setting-group {
+    padding: 0.85rem !important;
+  }
+  html body.bodybhai-ui #athlete-notifications-card .notif-time-12h {
+    grid-template-columns: 56px auto 60px 68px !important;
+    gap: 4px !important;
+  }
+  html body.bodybhai-ui #athlete-notifications-card select.notif-time-input {
+    height: 36px !important;
+    min-height: 36px !important;
+    font-size: 13px !important;
+    padding: 0 0.4rem !important;
+  }
+  html body.bodybhai-ui #athlete-notifications-card .notif-setting-row > select.notif-time-input {
+    max-width: 10rem !important;
+  }
+}
+
+/* 4. Premium athletic background photo for Home Dashboard welcome panel */
+body.bodybhai-ui #tab-dashboard .dash-welcome-hero {
+  position: relative !important;
+  isolation: isolate !important;
+  overflow: hidden !important;
+  border-radius: 1.35rem !important;
+  padding: 1.15rem 1.25rem !important;
+  background-color: #0D1412 !important;
+  border: 1px solid rgba(255, 255, 255, 0.10) !important;
+  box-shadow: 0 12px 30px -16px rgba(0, 0, 0, 0.65) !important;
+}
+
+body.bodybhai-ui #tab-dashboard .dash-welcome-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: url("assets/hero-athlete.webp");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center right;
+  opacity: 0.88;
+}
+
+body.bodybhai-ui #tab-dashboard .dash-welcome-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(10, 15, 13, 0.94) 0%,
+    rgba(10, 15, 13, 0.86) 44%,
+    rgba(10, 15, 13, 0.56) 72%,
+    rgba(10, 15, 13, 0.22) 100%
+  );
+}
+
+body.bodybhai-ui #tab-dashboard .dash-welcome-hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Keep welcome panel text crisp over the dark cinematic hero in both modes */
+html body.bodybhai-ui #tab-dashboard .dash-welcome-hero :is(#dash-greeting, #dash-greeting *) {
+  color: #F4F8F2 !important;
+}
+
+html body.bodybhai-ui #tab-dashboard .dash-welcome-hero :is(#dash-motivation, #dash-motivation *) {
+  color: #CBD5CF !important;
+}
+
+html body.bodybhai-ui #tab-dashboard .dash-welcome-hero #dash-date {
+  color: #C8F542 !important;
+}
+
+/* Fix top-right What's New button text & icon contrast on dark hero */
+html body.bodybhai-ui #tab-dashboard .dash-welcome-hero #desktop-whats-new-btn,
+html body.bodybhai-ui #tab-dashboard .dash-welcome-hero #desktop-whats-new-btn * {
+  color: #C8F542 !important;
+  stroke: #C8F542 !important;
+}
+html body.bodybhai-ui #tab-dashboard .dash-welcome-hero #desktop-whats-new-btn {
+  background: rgba(200, 245, 66, 0.14) !important;
+  border: 1px solid rgba(200, 245, 66, 0.48) !important;
+}
+html body.bodybhai-ui #tab-dashboard .dash-welcome-hero #desktop-whats-new-btn:hover {
+  background: rgba(200, 245, 66, 0.24) !important;
+}
+
+/* Uniform, aligned welcome action buttons (no oversized GitHub Repo pill) */
+body.bodybhai-ui #tab-dashboard .dash-welcome-hero .dash-hero-actions > * {
+  height: 2.05rem !important;
+  min-height: 2.05rem !important;
+  padding: 0 0.75rem !important;
+  font-size: 0.72rem !important;
+  line-height: 1 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.32rem !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+
+body.bodybhai-ui #tab-dashboard .dash-welcome-hero .dash-hero-actions > * svg {
+  width: 0.82rem !important;
+  height: 0.82rem !important;
+  flex-shrink: 0 !important;
+}
+
+/* Tablet positioning (640px - 1023px) */
+@media (max-width: 1023px) {
+  body.bodybhai-ui #tab-dashboard .dash-welcome-hero {
+    padding: 1rem 1.05rem !important;
+  }
+  body.bodybhai-ui #tab-dashboard .dash-welcome-hero::before {
+    background-position: 82% center;
+    opacity: 0.72;
+  }
+  body.bodybhai-ui #tab-dashboard .dash-welcome-hero::after {
+    background: linear-gradient(
+      90deg,
+      rgba(10, 15, 13, 0.95) 0%,
+      rgba(10, 15, 13, 0.84) 55%,
+      rgba(10, 15, 13, 0.42) 100%
+    );
+  }
+}
+
+/* Mobile positioning (< 640px): stronger overlay for crisp readability, compact height */
+@media (max-width: 639px) {
+  body.bodybhai-ui #tab-dashboard .dash-welcome-hero {
+    padding: 0.9rem 0.95rem !important;
+    border-radius: 1.15rem !important;
+  }
+  body.bodybhai-ui #tab-dashboard .dash-welcome-hero::before {
+    background-position: 78% 18%;
+    opacity: 0.50;
+  }
+  body.bodybhai-ui #tab-dashboard .dash-welcome-hero::after {
+    background: linear-gradient(
+      115deg,
+      rgba(10, 15, 13, 0.95) 0%,
+      rgba(10, 15, 13, 0.85) 58%,
+      rgba(10, 15, 13, 0.52) 100%
+    );
+  }
+}
+
+/* 5. Matching cinematic dark hero banners for key training & progress tabs */
+body.bodybhai-ui :is(#tab-plan, #tab-log, #tab-library, #tab-progress) .page-header {
+  position: relative !important;
+  isolation: isolate !important;
+  overflow: hidden !important;
+  border-radius: 1.25rem !important;
+  padding: 1.1rem 1.25rem !important;
+  background-color: #0D1412 !important;
+  border: 1px solid rgba(255, 255, 255, 0.10) !important;
+  box-shadow: 0 12px 30px -16px rgba(0, 0, 0, 0.6) !important;
+}
+
+body.bodybhai-ui :is(#tab-plan, #tab-log, #tab-library, #tab-progress) .page-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center right;
+  opacity: 0.85;
+}
+
+body.bodybhai-ui :is(#tab-plan, #tab-log, #tab-library, #tab-progress) .page-header::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(10, 15, 13, 0.94) 0%,
+    rgba(10, 15, 13, 0.84) 46%,
+    rgba(10, 15, 13, 0.52) 74%,
+    rgba(10, 15, 13, 0.22) 100%
+  );
+}
+
+body.bodybhai-ui :is(#tab-plan, #tab-log, #tab-library, #tab-progress) .page-header > * {
+  position: relative;
+  z-index: 1;
+}
+
+html body.bodybhai-ui :is(#tab-plan, #tab-log, #tab-library, #tab-progress) .page-header :is(h1, h1 *, h1 span) {
+  color: #F4F8F2 !important;
+}
+
+html body.bodybhai-ui :is(#tab-plan, #tab-log, #tab-library, #tab-progress) .page-header :is(p, p *) {
+  color: #D1DCD5 !important;
+}
+
+/* Fix vertical gap & add distinct per-workout background image on Today's & Tomorrow's Workout cards */
+html body.bodybhai-ui :is(#todays-workout-card, #tomorrows-workout-card) {
+  position: relative !important;
+  isolation: isolate !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  gap: 0.6rem !important;
+  background-color: #0D1412 !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+
+html body.bodybhai-ui #tomorrows-workout-card {
+  flex: 1 1 auto !important;
+  justify-content: center !important;
+}
+
+html body.bodybhai-ui :is(#todays-workout-card, #tomorrows-workout-card)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center right;
+  opacity: 0.78;
+  background-image: url("assets/hero-plan.webp");
+}
+
+html body.bodybhai-ui :is(#todays-workout-card, #tomorrows-workout-card)[data-workout-theme="push"]::before {
+  background-image: url("assets/hero-plan.webp");
+}
+html body.bodybhai-ui :is(#todays-workout-card, #tomorrows-workout-card)[data-workout-theme="pull"]::before {
+  background-image: url("assets/hero-athlete.webp");
+}
+html body.bodybhai-ui :is(#todays-workout-card, #tomorrows-workout-card)[data-workout-theme="legs"]::before {
+  background-image: url("assets/hero-log.webp");
+}
+html body.bodybhai-ui :is(#todays-workout-card, #tomorrows-workout-card)[data-workout-theme="upper"]::before {
+  background-image: url("assets/hero-library.webp");
+}
+html body.bodybhai-ui :is(#todays-workout-card, #tomorrows-workout-card)[data-workout-theme="rest"]::before {
+  background-image: url("assets/hero-progress.webp");
+}
+
+html body.bodybhai-ui :is(#todays-workout-card, #tomorrows-workout-card)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(10, 15, 13, 0.94) 0%,
+    rgba(10, 15, 13, 0.86) 52%,
+    rgba(10, 15, 13, 0.45) 100%
+  );
+}
+
+html body.bodybhai-ui :is(#todays-workout-card, #tomorrows-workout-card) > * {
+  position: relative;
+  z-index: 1;
+}
+
+html body.bodybhai-ui :is(#todays-workout-card, #tomorrows-workout-card) :is(h2, h2 *, h3, h3 *) {
+  color: #F4F8F2 !important;
+}
+
+html body.bodybhai-ui :is(#todays-workout-card, #tomorrows-workout-card) p {
+  color: #D1DCD5 !important;
+}
+
+/* Crisp high-contrast chips, pills, and secondary button on dark Tomorrow/Today cards */
+html body.bodybhai-ui #tomorrows-workout-card span:not(.pill-chip),
+html body.bodybhai-ui #tomorrows-workout-card span:not(.pill-chip) * {
+  color: #F1F5F2 !important;
+  stroke: #F1F5F2 !important;
+}
+
+html body.bodybhai-ui #tomorrows-workout-card span:not(.pill-chip) {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-color: rgba(255, 255, 255, 0.24) !important;
+}
+
+html body.bodybhai-ui #tomorrows-workout-card .pill-chip {
+  background: rgba(200, 245, 66, 0.18) !important;
+  border: 1px solid rgba(200, 245, 66, 0.5) !important;
+  color: #C8F542 !important;
+}
+
+html body.bodybhai-ui #tomorrows-workout-card button,
+html body.bodybhai-ui #tomorrows-workout-card button * {
+  color: #F4F8F2 !important;
+  stroke: #F4F8F2 !important;
+}
+
+html body.bodybhai-ui #tomorrows-workout-card button {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+}
+
+html body.bodybhai-ui #tomorrows-workout-card button:hover {
+  background: rgba(255, 255, 255, 0.24) !important;
+}
+
+/* 6. Highlight TODAY's workout card & heading in Workout Plans (Saved/Active Plan) */
+html body.bodybhai-ui #tab-plan .is-today-plan-day {
+  border: 2px solid #84CC16 !important;
+  box-shadow: 0 0 0 3px rgba(132, 204, 22, 0.16) !important;
+}
+
+html.dark body.bodybhai-ui #tab-plan .is-today-plan-day {
+  border-color: #C8F542 !important;
+  box-shadow: 0 0 0 3px rgba(200, 245, 66, 0.14) !important;
+}
+
+html body.bodybhai-ui #tab-plan .is-today-plan-day h3 {
+  color: #3F6212 !important;
+}
+
+html.dark body.bodybhai-ui #tab-plan .is-today-plan-day h3 {
+  color: #C8F542 !important;
+}
+
+html body.bodybhai-ui #tab-plan .plan-today-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.1rem 0.42rem;
+  border-radius: 9999px;
+  background: #84CC16;
+  color: #111827 !important;
+  font-size: 0.62rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+
+html.dark body.bodybhai-ui #tab-plan .plan-today-tag {
+  background: #C8F542;
+}
+
+/* 7. Achievements (#tab-levelup): guaranteed even spacing on ALL screen sizes */
+html body.bodybhai-ui #tab-levelup > *:not(header):not(.page-header):not(footer),
+html body.bodybhai-ui #tab-levelup #progression-page-content,
+html body.bodybhai-ui #tab-levelup #levelup-content {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 1rem !important;
+}
+
+html body.bodybhai-ui #tab-levelup .progression-overview-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 0.75rem !important;
+  margin: 0 !important;
+}
+
+@media (max-width: 1023px) {
+  html body.bodybhai-ui #tab-levelup .progression-overview-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.65rem !important;
+  }
+}
+
+html body.bodybhai-ui #tab-levelup .progression-rank-card {
+  grid-column: 1 / -1 !important;
+  margin: 0 !important;
+}
+
+html body.bodybhai-ui #tab-levelup .progression-section-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 1rem !important;
+  margin: 0 !important;
+}
+
+@media (max-width: 1023px) {
+  html body.bodybhai-ui #tab-levelup .progression-section-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 1rem !important;
+  }
+}
+
+html body.bodybhai-ui #tab-levelup .progression-overview-card,
+html body.bodybhai-ui #tab-levelup .progression-panel,
+html body.bodybhai-ui #tab-levelup .progression-stat-card {
+  padding: 1rem 1.15rem !important;
+  border-radius: 1rem !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+}
+
+html body.bodybhai-ui #tab-levelup .progression-badge-grid {
+  gap: 0.75rem !important;
+}
+
+html body.bodybhai-ui #tab-levelup .progression-stat-card {
+  background: var(--bg-surface) !important;
+  border: 1px solid var(--border-subtle) !important;
+  box-shadow: none !important;
+}
+
+html body.bodybhai-ui #tab-levelup .progression-panel > * + * {
+  margin-top: 0.75rem;
+}
+
+@media (max-width: 480px) {
+  html body.bodybhai-ui #tab-levelup .progression-overview-card,
+  html body.bodybhai-ui #tab-levelup .progression-panel,
+  html body.bodybhai-ui #tab-levelup .progression-stat-card {
+    padding: 0.85rem !important;
+  }
+}
+
+/* 8. Add cinematic dark hero banners to Athlete, Training Calendar, Achievements & Monthly Reports */
+body.bodybhai-ui :is(#tab-athlete, #tab-calendar, #tab-levelup, #tab-report) .page-header {
+  position: relative !important;
+  isolation: isolate !important;
+  overflow: hidden !important;
+  border-radius: 1.25rem !important;
+  padding: 1.1rem 1.25rem !important;
+  background-color: #0D1412 !important;
+  border: 1px solid rgba(255, 255, 255, 0.10) !important;
+  box-shadow: 0 12px 30px -16px rgba(0, 0, 0, 0.6) !important;
+}
+
+body.bodybhai-ui :is(#tab-athlete, #tab-calendar, #tab-levelup, #tab-report) .page-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center right;
+  opacity: 0.82;
+}
+
+body.bodybhai-ui :is(#tab-athlete, #tab-calendar, #tab-levelup, #tab-report) .page-header::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(10, 15, 13, 0.94) 0%,
+    rgba(10, 15, 13, 0.84) 46%,
+    rgba(10, 15, 13, 0.50) 76%,
+    rgba(10, 15, 13, 0.22) 100%
+  );
+}
+
+body.bodybhai-ui :is(#tab-athlete, #tab-calendar, #tab-levelup, #tab-report) .page-header > * {
+  position: relative;
+  z-index: 1;
+}
+
+html body.bodybhai-ui :is(#tab-athlete, #tab-calendar, #tab-levelup, #tab-report) .page-header :is(h1, h1 *, h1 span) {
+  color: #F4F8F2 !important;
+}
+
+html body.bodybhai-ui :is(#tab-athlete, #tab-calendar, #tab-levelup, #tab-report) .page-header :is(p, p *) {
+  color: #D1DCD5 !important;
+}
+
+body.bodybhai-ui #tab-athlete .page-header::before {
+  background-image: url("assets/hero-athlete.webp");
+}
+
+body.bodybhai-ui #tab-calendar .page-header::before {
+  background-image: url("assets/hero-log.webp");
+}
+
+body.bodybhai-ui #tab-levelup .page-header::before {
+  background-image: url("assets/hero-progress.webp");
+}
+
+body.bodybhai-ui #tab-report .page-header::before {
+  background-image: url("assets/hero-plan.webp");
+}
+
+@media (max-width: 639px) {
+  body.bodybhai-ui :is(#tab-athlete, #tab-calendar, #tab-levelup, #tab-report) .page-header {
+    padding: 0.88rem 0.95rem !important;
+    border-radius: 1.1rem !important;
+  }
+  body.bodybhai-ui :is(#tab-athlete, #tab-calendar, #tab-levelup, #tab-report) .page-header::before {
+    background-position: 78% center;
+    opacity: 0.48;
+  }
+}
+
+html body.bodybhai-ui #todays-workout-card .flex.flex-wrap.gap-1\.5 {
+  margin-bottom: 0.25rem !important;
+}
+
+@media (max-width: 639px) {
+  html body.bodybhai-ui :is(#todays-workout-card, #tomorrows-workout-card)::before {
+    background-position: 80% center;
+    opacity: 0.48;
+  }
+}
+
+body.bodybhai-ui #tab-plan .page-header::before {
+  background-image: url("assets/hero-plan.webp");
+}
+
+body.bodybhai-ui #tab-log .page-header::before {
+  background-image: url("assets/hero-log.webp");
+}
+
+body.bodybhai-ui #tab-library .page-header::before {
+  background-image: url("assets/hero-library.webp");
+}
+
+body.bodybhai-ui #tab-progress .page-header::before {
+  background-image: url("assets/hero-progress.webp");
+}
+
+@media (max-width: 1023px) {
+  body.bodybhai-ui :is(#tab-plan, #tab-log, #tab-library, #tab-progress) .page-header {
+    padding: 0.95rem 1.05rem !important;
+  }
+  body.bodybhai-ui :is(#tab-plan, #tab-log, #tab-library, #tab-progress) .page-header::before {
+    background-position: 82% center;
+    opacity: 0.70;
+  }
+}
+
+@media (max-width: 639px) {
+  body.bodybhai-ui :is(#tab-plan, #tab-log, #tab-library, #tab-progress) .page-header {
+    padding: 0.88rem 0.95rem !important;
+    border-radius: 1.1rem !important;
+  }
+  body.bodybhai-ui :is(#tab-plan, #tab-log, #tab-library, #tab-progress) .page-header::before {
+    background-position: 78% center;
+    opacity: 0.48;
+  }
+  body.bodybhai-ui :is(#tab-plan, #tab-log, #tab-library, #tab-progress) .page-header::after {
+    background: linear-gradient(
+      115deg,
+      rgba(10, 15, 13, 0.95) 0%,
+      rgba(10, 15, 13, 0.86) 58%,
+      rgba(10, 15, 13, 0.54) 100%
+    );
+  }
+}

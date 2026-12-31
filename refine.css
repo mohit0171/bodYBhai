@@ -34,7 +34,7 @@ body #toast-container button{min-width:1.65rem;min-height:1.65rem;padding:0.15re
 
 /* Forms and keyboard: 16px stops iOS focus zoom */
 @media (max-width:1023px){
-  body :is(input:not([type=checkbox],[type=radio],[type=range]),select,textarea){font-size:max(16px,1rem)!important;scroll-margin:96px 0 120px}
+  body :is(input:not([type=checkbox],[type=radio],[type=range]),select:not(.notif-time-input),textarea){font-size:max(16px,1rem)!important;scroll-margin:96px 0 120px}
   body.kb-open #mobile-bottom-nav,body.kb-open #toast-container{display:none!important}
   #modal-content{max-height:calc(100dvh - 2rem);overflow-y:auto}
 }

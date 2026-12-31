@@ -209,19 +209,19 @@ const CATEGORY_EMOJIS = {
     const BACKUP_FORMAT_VERSION = 1;
     const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
     const COPY_TEXT = {
-      'nav.dashboard': 'Your Space ⚡',
-      'nav.dashboardShort': 'Space',
-      'nav.plan': 'Your Game Plan 🏋️',
-      'nav.planShort': 'Plan',
-      'nav.log': 'Grind History 🔥',
+      'nav.dashboard': 'Dashboard',
+      'nav.dashboardShort': 'Home',
+      'nav.plan': 'Workout Plans',
+      'nav.planShort': 'Plans',
+      'nav.log': 'Workout History',
       'nav.logShort': 'Log',
-      'nav.library': 'Exercise Zone 💪',
-      'nav.libraryShort': 'Zone',
-      'nav.calendar': 'Your Schedule 📅',
-      'nav.progress': 'Transformation 📈',
-      'nav.report': 'Monthly Recap 🎯',
-      'nav.athlete': 'Athlete Zone 🦾',
-      'nav.levelup': 'LEVEL UP ⚡',
+      'nav.library': 'Exercise Library',
+      'nav.libraryShort': 'Library',
+      'nav.calendar': 'Training Calendar',
+      'nav.progress': 'Body Progress',
+      'nav.report': 'Monthly Reports',
+      'nav.athlete': 'Athlete Profile',
+      'nav.levelup': 'Achievements',
       'dashboard.completedToday': 'Session Crushed! 💪',
       'dashboard.todayGrind': 'Today’s Grind 🔥',
       'dashboard.restDay': 'Recovery Mode 💤',
@@ -229,50 +229,50 @@ const CATEGORY_EMOJIS = {
       'dashboard.streak': 'You’re on Fire!',
       'dashboard.weeklyWins': 'Your Weekly Wins',
       'dashboard.trainingVolume': 'Your Weekly Training Volume',
-      'dashboard.buildTitle': 'Your Game Plan Starts Here',
+      'dashboard.buildTitle': 'Workout Plans Start Here',
       'dashboard.buildDescription': 'Build a weekly routine for your goals and schedule, or start a free session right away.',
       'dashboard.noSessions': 'No sessions logged yet.',
       'dashboard.emptySessions': 'Log your first session and your stats will show up here.',
       'dashboard.volumeDescription': 'Total weight lifted per day over the last 7 days',
-      'plan.title': 'Your Game Plan',
+      'plan.title': 'Workout Plans',
       'plan.description': 'Pick your goal, training days, and equipment. We’ll build a weekly split that fits.',
       'plan.goal': '1. What’s the mission?',
       'plan.level': '2. What’s your level?',
       'plan.duration': '3. Session length?',
       'plan.schedule': '4. Training days & schedule (Mon–Sun)',
       'plan.equipment': '5. Available equipment',
-      'plan.generate': 'Build My Game Plan',
+      'plan.generate': 'Build My Workout Plan',
       'plan.rest': 'Recovery Mode',
-      'plan.start': 'Let’s Get It!',
+      'plan.start': 'Start Workout',
       'plan.addExercise': 'Add to the Session',
-      'plan.emptyTitle': 'Ready to build your game plan?',
+      'plan.emptyTitle': 'Ready to build your workout plan?',
       'plan.emptyDescription': 'Choose your goal, training days, and equipment, then build your weekly split.',
-      'log.title': 'Grind History',
+      'log.title': 'Workout History',
       'log.description': 'Start today’s plan, log your sets, or look back at past sessions.',
       'log.startEmpty': 'Start an Empty Workout',
-      'log.weeklyPlan': 'This Week’s Game Plan',
+      'log.weeklyPlan': 'This Week’s Workout Plan',
       'log.savedPlans': 'Saved Plans',
       'log.pastWorkouts': 'Past Sessions',
-      'log.restTimer': 'Catch Your Breath',
-      'log.finishWorkout': 'Lock It In',
+      'log.restTimer': 'Rest Timer',
+      'log.finishWorkout': 'Finish Workout',
       'log.prListTitle': 'New PRs set:',
-      'library.title': 'Exercise Zone',
-      'library.description': 'Find your next move, check form cues, and add exercises to your plan.',
-      'library.search': 'Find your next move by name, muscle, or cue...',
-      'library.empty': 'Nothing found. Try another search! 👀',
-      'library.details': 'Know Your Move',
-      'calendar.title': 'Your Schedule',
+      'library.title': 'Exercise Library',
+      'library.description': 'Find exercises, check form cues, and add them to your plan.',
+      'library.search': 'Search exercises by name, muscle, or cue...',
+      'library.empty': 'No matching exercises found.',
+      'library.details': 'View Details',
+      'calendar.title': 'Training Calendar',
       'calendar.description': 'See planned sessions, completed workouts, recovery days, and progress photos.',
-      'calendar.completed': 'Days You Showed Up 🔥',
-      'calendar.rest': 'Recovery Days 💤',
-      'progress.title': 'Transformation',
+      'calendar.completed': 'Completed Workouts',
+      'calendar.rest': 'Recovery Days',
+      'progress.title': 'Body Progress',
       'progress.description': 'Track your measurements, see your trends, and compare private progress photos.',
-      'progress.measurements': 'Track Your Gains',
-      'progress.record': 'Log Your Progress',
+      'progress.measurements': 'Measurements',
+      'progress.record': 'Log Measurement',
       'progress.photo': 'Add Progress Photo',
-      'progress.history': 'Look How Far You’ve Come!',
-      'progress.trend': 'Your Progress Check',
-      'report.title': 'Monthly Recap',
+      'progress.history': 'Measurement History',
+      'progress.trend': 'Progress Trends',
+      'report.title': 'Monthly Reports',
       'report.description': 'Your workouts, training volume, measurements, and progress photos, month by month.',
       'report.workouts': 'Sessions Completed',
       'report.monthGains': 'Your Month in Gains',
@@ -1842,8 +1842,8 @@ const CATEGORY_EMOJIS = {
       { id: 'levelup', label: copyText('nav.levelup'), icon: 'trophy', mobilePrimary: false }
     ];
 
-    const CURRENT_WHATS_NEW_VERSION = 'v79';
-    const WHATS_NEW_SUMMARY = "Device Storage Manager, AES-256-GCM Local Vault & Settings";
+    const CURRENT_WHATS_NEW_VERSION = 'v101';
+    const WHATS_NEW_SUMMARY = "Cinematic tab banners, Tomorrow's Workout card, renamed navigation, compact reminders & security upgrade";
     const WHATS_NEW_SEEN_KEY = 'bodybhai_last_seen_whats_new';
     const WHATS_NEW_DISMISSED_KEY = 'bodybhai_dismissed_whats_new_toast';
 
@@ -3083,7 +3083,7 @@ const CATEGORY_EMOJIS = {
         showToast(`+${changes.xpEarned} XP added to your total. Keep showing up! ⚡`, 'success');
       }
       if (changes && changes.unlockedBadgeIds.length && changes.xpEarned === 0) {
-        showToast('New achievement unlocked! Check your LEVEL UP page. 🏆', 'success');
+        showToast('New achievement unlocked! Check your Achievements page.', 'success');
       }
       scheduleProgressionCelebration();
     }
@@ -3188,7 +3188,7 @@ const CATEGORY_EMOJIS = {
             <span class="progression-latest-badge">${latestBadge ? `${esc(latestBadge.name)} unlocked` : 'Your first badge is waiting'}</span>
           </div>
           ${challenge ? `<p class="progression-preview-challenge"><strong>${esc(challenge.cadence === 'daily' ? 'Today' : 'This week')}:</strong> ${esc(challenge.title)} · ${challenge.progress}/${challenge.target}</p>` : ''}
-          <button type="button" class="btn-primary progression-open-button" data-click="[[&quot;switchTab&quot;,&quot;levelup&quot;]]">LEVEL UP <span aria-hidden="true">→</span></button>
+          <button type="button" class="btn-primary progression-open-button" data-click="[[&quot;switchTab&quot;,&quot;levelup&quot;]]">Achievements <span aria-hidden="true">→</span></button>
         </div>`;
       lucide.createIcons();
     }
@@ -3394,6 +3394,22 @@ const CATEGORY_EMOJIS = {
       const todayPlan = db.activePlan?.days?.[todayDay];
       const card = document.getElementById('todays-workout-card');
 
+      // Pick a distinct local WebP hero image per workout type / day
+      if (card) {
+        const titleStr = String((completedToday && completedToday.title) || (todayPlan && todayPlan.title) || '').toLowerCase();
+        let theme = 'rest';
+        if (todayPlan && todayPlan.isRest && !completedToday) theme = 'rest';
+        else if (/push|chest|shoulder|delt|tricep/.test(titleStr)) theme = 'push';
+        else if (/pull|back|bicep|lat|row/.test(titleStr)) theme = 'pull';
+        else if (/leg|squat|quad|hamstring|glute|calf/.test(titleStr)) theme = 'legs';
+        else if (/upper|arm|full|core|abs/.test(titleStr)) theme = 'upper';
+        else if (completedToday || (todayPlan && !todayPlan.isRest)) {
+          const cycle = ['push', 'pull', 'legs', 'upper', 'rest'];
+          theme = cycle[new Date().getDay() % cycle.length];
+        }
+        card.dataset.workoutTheme = theme;
+      }
+
       if (completedToday) {
         card.innerHTML = `
           <div>
@@ -3470,6 +3486,73 @@ const CATEGORY_EMOJIS = {
             </button>
           </div>
         `;
+      }
+
+      // Tomorrow's Workout Preview Card (fills the space below Today's Workout)
+      const tomorrowCard = document.getElementById('tomorrows-workout-card');
+      if (tomorrowCard) {
+        const tomorrowDateObj = new Date(now);
+        tomorrowDateObj.setDate(now.getDate() + 1);
+        const tomorrowDay = getWeekdayShort(tomorrowDateObj);
+        const tomorrowPlan = db.activePlan?.days?.[tomorrowDay];
+        const tTitleStr = String((tomorrowPlan && tomorrowPlan.title) || '').toLowerCase();
+        let tTheme = 'rest';
+        if (tomorrowPlan && !tomorrowPlan.isRest) {
+          if (/push|chest|shoulder|delt|tricep/.test(tTitleStr)) tTheme = 'push';
+          else if (/pull|back|bicep|lat|row/.test(tTitleStr)) tTheme = 'pull';
+          else if (/leg|squat|quad|hamstring|glute|calf/.test(tTitleStr)) tTheme = 'legs';
+          else if (/upper|arm|full|core|abs/.test(tTitleStr)) tTheme = 'upper';
+          else tTheme = ['pull', 'legs', 'upper', 'push', 'rest'][tomorrowDateObj.getDay() % 5];
+        }
+        tomorrowCard.dataset.workoutTheme = tTheme;
+
+        if (tomorrowPlan && !tomorrowPlan.isRest) {
+          tomorrowCard.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="pill-chip px-3 py-1 text-[11px] bg-volt-400/20 text-volt-400 border border-volt-400/35 font-extrabold uppercase tracking-wider">Up Next · ${esc(tomorrowDay)}</span>
+              <div class="flex items-center gap-2 text-[11px] font-semibold">
+                <span class="px-2.5 py-0.5 rounded-full bg-white/10 text-gray-200 border border-white/15 flex items-center gap-1">
+                  <i data-lucide="clock" class="w-3 h-3"></i> ${esc(tomorrowPlan.duration)} min
+                </span>
+                <span class="px-2.5 py-0.5 rounded-full bg-white/10 text-gray-200 border border-white/15">
+                  ${esc(tomorrowPlan.exercises.length)} Exercises
+                </span>
+              </div>
+            </div>
+            <h3 class="text-lg sm:text-xl font-extrabold mb-0.5">Tomorrow: ${esc(tomorrowPlan.title)}</h3>
+            <p class="text-xs mb-3">Target Muscles: ${esc(tomorrowPlan.muscles)}</p>
+            <div class="flex flex-wrap gap-1.5 mb-3">
+              ${tomorrowPlan.exercises.slice(0, 3).map(ex => `<span class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/15 text-[11px] font-medium text-gray-100">${esc(ex.name)}</span>`).join('')}
+              ${tomorrowPlan.exercises.length > 3 ? `<span class="px-2.5 py-1 rounded-lg bg-white/10 text-[11px] text-gray-300">+${tomorrowPlan.exercises.length - 3} more</span>` : ''}
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" data-click="[[&quot;switchTab&quot;,&quot;plan&quot;]]" class="px-4 py-2 rounded-full text-xs font-bold bg-white/10 hover:bg-white/20 border border-white/20 text-white transition inline-flex items-center gap-1.5">
+                <i data-lucide="calendar-days" class="w-3.5 h-3.5"></i> Preview Plan
+              </button>
+            </div>
+          `;
+        } else if (tomorrowPlan && tomorrowPlan.isRest) {
+          tomorrowCard.innerHTML = `
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="pill-chip px-3 py-1 text-[11px] bg-white/10 text-gray-200 border border-white/15 font-bold uppercase tracking-wider">Tomorrow · ${esc(tomorrowDay)}</span>
+            </div>
+            <h3 class="text-lg font-extrabold mb-1">Recovery &amp; Rest Day</h3>
+            <p class="text-xs">Light mobility, walking, hydration, and good sleep to recharge for your next lift.</p>
+          `;
+        } else {
+          tomorrowCard.innerHTML = `
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="pill-chip px-3 py-1 text-[11px] bg-white/10 text-gray-200 border border-white/15 font-bold uppercase tracking-wider">Tomorrow · ${esc(tomorrowDay)}</span>
+            </div>
+            <h3 class="text-lg font-extrabold mb-1">No Workout Scheduled</h3>
+            <p class="text-xs mb-3">Build a weekly split in Workout Plans to automatically schedule tomorrow's session.</p>
+            <div>
+              <button type="button" data-click="[[&quot;switchTab&quot;,&quot;plan&quot;]]" class="px-4 py-2 rounded-full text-xs font-bold bg-white/10 hover:bg-white/20 border border-white/20 text-white transition">
+                Open Workout Plans
+              </button>
+            </div>
+          `;
+        }
       }
 
       // Weekly rings and week strip
@@ -3901,11 +3984,12 @@ const CATEGORY_EMOJIS = {
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             ${WEEKDAYS.map(day => {
               const d = planToShow.days[day];
+              const isToday = day === getWeekdayShort(new Date());
               if (d.isRest) {
                 return `
-                  <div class="surface-card box-plan-rest-day box-plan-day-${day.toLowerCase()} p-5 opacity-75 flex items-center justify-between">
+                  <div class="surface-card box-plan-rest-day box-plan-day-${day.toLowerCase()} ${isToday ? 'is-today-plan-day' : ''} p-5 opacity-75 flex items-center justify-between">
                     <div>
-                      <span class="text-xs font-extrabold uppercase tracking-wider text-gray-400">${esc(day)}</span>
+                      <span class="text-xs font-extrabold uppercase tracking-wider text-gray-400">${esc(day)}${isToday ? ' · <span class="plan-today-tag">Today</span>' : ''}</span>
                       <h3 class="text-base font-bold mt-0.5">${esc(copyText('plan.rest'))}</h3>
                       <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Mobility, light walking, and sleep.</p>
                     </div>
@@ -3914,10 +3998,10 @@ const CATEGORY_EMOJIS = {
                 `;
               }
               return `
-                <div class="surface-card box-plan-training-day box-plan-day-${day.toLowerCase()} p-5 space-y-3">
+                <div class="surface-card box-plan-training-day box-plan-day-${day.toLowerCase()} ${isToday ? 'is-today-plan-day' : ''} p-5 space-y-3">
                   <div class="flex items-start justify-between gap-2">
                     <div>
-                      <span class="text-xs font-extrabold uppercase tracking-wider text-volt-600 dark:text-volt-400">${esc(day)}</span>
+                      <span class="text-xs font-extrabold uppercase tracking-wider text-volt-600 dark:text-volt-400">${esc(day)}${isToday ? ' · <span class="plan-today-tag">Today</span>' : ''}</span>
                       <h3 class="text-lg font-extrabold">${esc(d.title)}</h3>
                       <p class="text-xs text-gray-500 dark:text-gray-400">${esc(d.muscles)} • Rest: ${esc(d.restInterval)}</p>
                     </div>
@@ -4959,12 +5043,12 @@ const CATEGORY_EMOJIS = {
             <input type="text" id="post-workout-photo-note" maxlength="1000" placeholder="Optional note (e.g., Post push-day pump)" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-charcoal-900 border border-gray-200 dark:border-charcoal-700 text-xs" />
 
             <div class="grid grid-cols-2 gap-2">
-              <label class="btn-primary py-2.5 text-xs flex items-center justify-center gap-1.5 cursor-pointer">
-                <i data-lucide="camera" class="w-3.5 h-3.5"></i> 📷 Take Photo
+              <label class="btn-primary py-2.5 px-3 text-xs flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer">
+                <i data-lucide="camera" class="w-3.5 h-3.5 flex-shrink-0"></i> <span>Take Photo</span>
                 <input type="file" accept="image/*" capture="environment" class="hidden" data-change="[[&quot;savePostWorkoutPhoto&quot;,{&quot;$&quot;:&quot;event&quot;},${inlineJsArg(completedRecord.id)},${inlineJsArg(completedRecord.date)}]]" />
               </label>
-              <label class="py-2.5 rounded-full bg-gray-200 dark:bg-charcoal-900 text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer">
-                <i data-lucide="image" class="w-3.5 h-3.5 text-volt-400"></i> 🖼️ Upload Gallery
+              <label class="py-2.5 px-3 rounded-full bg-gray-200 dark:bg-charcoal-900 text-xs font-bold flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer">
+                <i data-lucide="image" class="w-3.5 h-3.5 flex-shrink-0 text-volt-400"></i> <span>Upload Gallery</span>
                 <input type="file" accept="image/*" class="hidden" data-change="[[&quot;savePostWorkoutPhoto&quot;,{&quot;$&quot;:&quot;event&quot;},${inlineJsArg(completedRecord.id)},${inlineJsArg(completedRecord.date)}]]" />
               </label>
             </div>

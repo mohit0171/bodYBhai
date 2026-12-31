@@ -684,14 +684,14 @@
 
     return `
       <div class="notif-time-12h" role="group" aria-label="${esc(labelPrefix)}">
-        <select data-change="[[&quot;updateReminderTime12hPart&quot;,${inlineJsArg(path)},&quot;hour&quot;,{&quot;$&quot;:&quot;value&quot;}]]" aria-label="${esc(labelPrefix)} hour" class="notif-time-input">
-          ${hours.map(h => `<option value="${h}" ${h === hour12 ? 'selected' : ''}>${h}</option>`).join('')}
+        <select data-change="[[&quot;updateReminderTime12hPart&quot;,${inlineJsArg(path)},&quot;hour&quot;,{&quot;$&quot;:&quot;value&quot;}]]" aria-label="${esc(labelPrefix)} hour" class="notif-time-input notif-time-hour">
+          ${hours.map(h => `<option value="${h}" ${h === hour12 ? 'selected' : ''}>${String(h).padStart(2, '0')}</option>`).join('')}
         </select>
-        <span class="text-xs font-bold text-gray-400">:</span>
-        <select data-change="[[&quot;updateReminderTime12hPart&quot;,${inlineJsArg(path)},&quot;minute&quot;,{&quot;$&quot;:&quot;value&quot;}]]" aria-label="${esc(labelPrefix)} minute" class="notif-time-input">
+        <span class="notif-time-sep" aria-hidden="true">:</span>
+        <select data-change="[[&quot;updateReminderTime12hPart&quot;,${inlineJsArg(path)},&quot;minute&quot;,{&quot;$&quot;:&quot;value&quot;}]]" aria-label="${esc(labelPrefix)} minute" class="notif-time-input notif-time-min">
           ${mins.map(m => `<option value="${m}" ${m === minute ? 'selected' : ''}>${String(m).padStart(2, '0')}</option>`).join('')}
         </select>
-        <select data-change="[[&quot;updateReminderTime12hPart&quot;,${inlineJsArg(path)},&quot;ampm&quot;,{&quot;$&quot;:&quot;value&quot;}]]" aria-label="${esc(labelPrefix)} AM or PM" class="notif-time-input">
+        <select data-change="[[&quot;updateReminderTime12hPart&quot;,${inlineJsArg(path)},&quot;ampm&quot;,{&quot;$&quot;:&quot;value&quot;}]]" aria-label="${esc(labelPrefix)} AM or PM" class="notif-time-input notif-time-ampm">
           <option value="AM" ${ampm === 'AM' ? 'selected' : ''}>AM</option>
           <option value="PM" ${ampm === 'PM' ? 'selected' : ''}>PM</option>
         </select>

@@ -2,7 +2,7 @@
 // Strategy:
 //  - Navigations: network first, fall back to the cached shell when offline.
 //  - Other GETs: stale-while-revalidate, strictly same-origin only.
-const CACHE_NAME = 'bodybhai-shell-v85';
+const CACHE_NAME = 'bodybhai-shell-v103';
 
 // Relative to this file so the app works from any sub-path.
 const SHELL = [
@@ -17,6 +17,7 @@ const SHELL = [
   './styles.tailwind.css',
   './theme-lime.css',
   './refine.css',
+  './redesign.css',
   './refine.js',
   './print.css',
   './actions.js',
@@ -29,7 +30,12 @@ const SHELL = [
   './nutrition.js',
   './manifest.webmanifest',
   './icons/icon-192.png',
-  './icons/icon-512.png'
+  './icons/icon-512.png',
+  './assets/hero-athlete.webp',
+  './assets/hero-plan.webp',
+  './assets/hero-log.webp',
+  './assets/hero-library.webp',
+  './assets/hero-progress.webp'
 ];
 
 self.addEventListener('install', event => {
