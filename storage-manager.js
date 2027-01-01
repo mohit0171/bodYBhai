@@ -412,6 +412,9 @@
   }
 
   async function loadEncryptedPhotos() {
+    if (typeof window.arePhotosLocked === 'function' && window.arePhotosLocked()) {
+      return [];
+    }
     if (typeof window.PhotoVault?.loadAll === 'function') {
       try {
         const vaultPhotos = await window.PhotoVault.loadAll();
@@ -419,6 +422,44 @@
       } catch (_) {}
     }
     return Array.isArray(window.db?.photos) ? window.db.photos.filter(p => p && p.dataUrl) : [];
+  }
+
+  async function savePhotosToDeviceFolder() {
+    if (typeof window.arePhotosLocked === 'function' && window.arePhotosLocked()) {
+      notify('Unlock your Vault first before saving photos to a device folder.', 'info');
+      if (window.VaultCrypto?.showUnlockOverlay) window.VaultCrypto.showUnlockOverlay();
+      return;
+    }
+    const photos = await loadEncryptedPhotos();
+    if (!photos.length) {
+      notify('No progress photos to save to your device folder.', 'info');
+      return;
+    }
+    if (typeof window.showDirectoryPicker !== 'function') {
+      // Honest browser fallback: Safari/iOS and Firefox don't support direct folder writes.
+      notify('This browser does not allow direct folder writing. Use "Export Encrypted Backup" or "Export Photos Backup" to save files on your device.', 'info');
+      return;
+    }
+    try {
+      const dirHandle = await window.showDirectoryPicker({ mode: 'readwrite' });
+      let saved = 0;
+      for (const p of photos) {
+        const blob = p.blob instanceof Blob ? p.blob : dataUrlToBlob(p.dataUrl);
+        if (!blob) continue;
+        const ext = blob.type === 'image/png' ? 'png' : (blob.type === 'image/webp' ? 'webp' : 'jpg');
+        const safeDate = String(p.date || 'photo').replace(/[^0-9-]/g, '') || 'photo';
+        const safeId = String(p.id || saved).replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 24);
+        const fileHandle = await dirHandle.getFileHandle(`bodybhai-${safeDate}-${safeId}.${ext}`, { create: true });
+        const writable = await fileHandle.createWritable();
+        await writable.write(blob);
+        await writable.close();
+        saved++;
+      }
+      notify(`Saved ${saved} photo(s) directly to your chosen device folder (survives clearing browser data).`, 'success');
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+      notify(`Could not save photos to device folder: ${formatErrorMessage(err)}`, 'error');
+    }
   }
 
   async function removePhotoBlob(id) {
@@ -760,7 +801,13 @@
       if (!photoIdsSet.has(id)) selectedPhotoIds.delete(id);
     }
 
-    const photoItemsHtml = photos.length
+    const photoLocked = typeof window.arePhotosLocked === 'function' && window.arePhotosLocked();
+    const photoItemsHtml = photoLocked
+      ? `<div class="col-span-full text-xs text-gray-400 space-y-2 py-2">
+          <p class="font-bold">Progress photos are locked by your Vault passphrase.</p>
+          <button type="button" class="sm-btn-ghost" data-click="[[&quot;vaultPromptUnlock&quot;]]">Unlock Vault</button>
+        </div>`
+      : photos.length
       ? photos
           .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')))
           .map(p => {
@@ -831,6 +878,7 @@
           <button type="button" class="sm-btn-ghost" data-click="[[&quot;smRequestPersist&quot;]]">Request Persistent Storage</button>
           <button type="button" class="sm-btn-ghost" data-click="[[&quot;smSaveSnapshot&quot;]]">Save Snapshot</button>
           <button type="button" class="sm-btn-ghost" data-click="[[&quot;smExportPhotosBackup&quot;]]">Export Photos Backup</button>
+          <button type="button" class="sm-btn-ghost" data-click="[[&quot;smSavePhotosToDeviceFolder&quot;]]">Save Photos to Device Folder</button>
         </div>
       </div>
 
@@ -867,6 +915,7 @@
   window.smRetrySave = () => retryLastSave();
   window.smSaveSnapshot = () => saveLocalBackupSnapshot();
   window.smExportPhotosBackup = () => exportPhotosBackupOnly();
+  window.smSavePhotosToDeviceFolder = () => savePhotosToDeviceFolder();
   window.smDeleteBackup = id => deleteLocalBackupSnapshot(id);
   window.smTogglePhotoSelect = (id, checked) => toggleStoragePhotoSelect(id, checked);
   window.smDeletePhoto = id => deletePhotosByIds([id]);

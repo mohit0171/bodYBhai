@@ -172,11 +172,21 @@
   function lockNow() {
     sessionKey = null;
     lastVaultError = '';
+    // Clear decrypted photo dataUrls from in-memory state and DOM immediately.
+    if (window.db && Array.isArray(window.db.photos)) {
+      window.db.photos = window.db.photos.map(({ dataUrl, ...meta }) => meta);
+    }
+    if (typeof window.renderProgressPhotos === 'function') {
+      try { window.renderProgressPhotos(); } catch (_) {}
+    }
+    if (window.DeviceStorage?.renderStorageManager) {
+      try { window.DeviceStorage.renderStorageManager(); } catch (_) {}
+    }
     if (isEnabled()) {
       showUnlockOverlay();
     }
     renderVaultSecurityCard();
-    notify('Vault locked. Encryption key cleared from memory.', 'info');
+    notify('Vault locked. Keys and photo previews cleared from memory.', 'info');
   }
 
   function buildSensitivePayload() {
@@ -298,8 +308,12 @@
     sessionKey = key;
     lastVaultError = '';
     hideUnlockOverlay();
+    if (typeof window.hydratePhotos === 'function') {
+      try { await window.hydratePhotos(); } catch (_) {}
+    }
     if (typeof window.applyThemeAndUnits === 'function') window.applyThemeAndUnits();
     if (typeof window.renderDashboard === 'function') window.renderDashboard();
+    if (typeof window.renderProgressPhotos === 'function') window.renderProgressPhotos();
     if (typeof window.renderProfileTab === 'function') window.renderProfileTab();
     renderVaultSecurityCard();
     notify('Vault unlocked successfully.', 'success');
@@ -376,7 +390,7 @@
       throw new Error('Backup generator is not ready yet.');
     }
 
-    const plainBackup = await window.createDataBackupDocument();
+    const plainBackup = await window.createDataBackupDocument({ includePhotos: true });
     const salt = crypto.getRandomValues(new Uint8Array(16));
     const key = await deriveAesKey(passphrase, salt, KDF_ITERATIONS);
     const envelope = await encryptJsonWithKey(key, plainBackup);
@@ -536,6 +550,7 @@
   };
 
   window.vaultLockNow = () => lockNow();
+  window.vaultPromptUnlock = () => showUnlockOverlay();
 
   window.vaultChangePassphrase = async () => {
     const cur = document.getElementById('vault-cur-pass')?.value || '';

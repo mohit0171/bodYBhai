@@ -782,7 +782,7 @@
               <h2 class="text-lg font-bold flex items-center gap-2">
                 <i data-lucide="lock" class="w-4 h-4 text-volt-500 dark:text-volt-400"></i> <span class="heading-emoji" aria-hidden="true">📸</span> Private Progress Photo Journal
               </h2>
-              <p class="text-xs text-gray-500 dark:text-gray-400">Stored locally on your device. Never uploaded or shared publicly.</p>
+              <p class="text-xs text-gray-500 dark:text-gray-400">Encrypted on this device inside browser storage (IndexedDB). Clearing browser data deletes them—use <strong>Export Encrypted Backup</strong> or <strong>Save Photos to Device Folder</strong> to keep a safe copy. When Local Vault Encryption is enabled, photos lock behind your passphrase.</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <input type="month" id="photo-filter-month" data-change="[[&quot;renderProgressPhotos&quot;]]" class="px-3 py-1.5 rounded-full bg-gray-100 dark:bg-charcoal-800 border border-gray-200 dark:border-charcoal-700 text-xs" />
@@ -1202,14 +1202,17 @@
               </div>
               <div>
                 <h2 id="data-backup-heading" class="text-lg font-extrabold">Backup &amp; Restore</h2>
-                <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Download your local bodYBhai data as a JSON file, including workout history, measurements, preferences, and private progress photos. Backups stay on your device unless you choose to move the file.</p>
+                <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Normal JSON backups exclude progress photos so unencrypted images are never leaked into plain files. Use <strong>Export Encrypted Backup</strong> (AES-256-GCM) to safely back up everything including photos.</p>
               </div>
             </div>
 
             <p id="backup-last-info" class="text-xs text-gray-500 dark:text-gray-400">No backup has been downloaded on this device yet.</p>
             <div class="flex flex-wrap gap-2.5">
-              <button id="backup-download-button" type="button" data-click="[[&quot;downloadDataBackup&quot;]]" class="btn-primary inline-flex items-center gap-2 px-4 py-2.5 text-xs disabled:opacity-50">
-                <i data-lucide="download" class="w-4 h-4"></i> Download Backup
+              <button type="button" data-click="[[&quot;vaultExportEncryptedBackup&quot;]]" class="btn-primary inline-flex items-center gap-2 px-4 py-2.5 text-xs">
+                <i data-lucide="shield-check" class="w-4 h-4"></i> Export Encrypted Backup
+              </button>
+              <button id="backup-download-button" type="button" data-click="[[&quot;downloadDataBackup&quot;]]" class="px-4 py-2.5 rounded-full text-xs font-bold border border-gray-300 dark:border-charcoal-600 bg-gray-50 dark:bg-charcoal-800 hover:bg-gray-100 dark:hover:bg-charcoal-700 transition inline-flex items-center gap-2 disabled:opacity-50">
+                <i data-lucide="download" class="w-4 h-4"></i> Download Data-Only Backup
               </button>
               <button type="button" data-click="[[&quot;pickBackupFile&quot;]]" class="px-4 py-2.5 rounded-full text-xs font-bold border border-gray-300 dark:border-charcoal-600 bg-gray-50 dark:bg-charcoal-800 hover:bg-gray-100 dark:hover:bg-charcoal-700 transition inline-flex items-center gap-2">
                 <i data-lucide="upload" class="w-4 h-4"></i> Restore Backup
@@ -1233,13 +1236,14 @@
               <i data-lucide="alert-triangle" class="w-5 h-5"></i>
               <h2 class="text-lg font-extrabold">Reset Zone</h2>
             </div>
-            <p class="text-xs text-gray-500 dark:text-gray-400 mb-4">Destructive actions permanently erase selected records from local storage. Confirmation is required.</p>
-            <div class="flex flex-wrap gap-2.5">
-              <button data-click="[[&quot;confirmDestructiveAction&quot;,&quot;workouts&quot;]]" class="px-4 py-2 rounded-full text-xs font-semibold border border-rose-500/30 text-rose-500 hover:bg-rose-500/10 transition">Reset Workout History</button>
-              <button data-click="[[&quot;confirmDestructiveAction&quot;,&quot;measurements&quot;]]" class="px-4 py-2 rounded-full text-xs font-semibold border border-rose-500/30 text-rose-500 hover:bg-rose-500/10 transition">Reset Body Measurements</button>
-              <button data-click="[[&quot;confirmDestructiveAction&quot;,&quot;photos&quot;]]" class="px-4 py-2 rounded-full text-xs font-semibold border border-rose-500/30 text-rose-500 hover:bg-rose-500/10 transition">Delete Progress Photos</button>
-              <button data-click="[[&quot;confirmDestructiveAction&quot;,&quot;all&quot;]]" class="px-4 py-2 rounded-full text-xs font-bold bg-rose-600 text-white hover:bg-rose-700 transition">Reset All App Data</button>
+            <p class="text-xs text-gray-500 dark:text-gray-400 mb-4">Destructive actions permanently erase selected records from local storage. Press and hold any button below, then confirm.</p>
+            <div class="flex flex-wrap gap-2.5" role="group" aria-label="Data reset controls">
+              <button type="button" data-hold-reset="workouts" aria-describedby="reset-hold-hint" class="bb-hold-btn px-4 py-2 rounded-full text-xs font-semibold border border-rose-500/30 text-rose-500 hover:bg-rose-500/10 transition"><span class="bb-hold-fill" aria-hidden="true"></span><span class="bb-hold-label">Reset Workout History</span></button>
+              <button type="button" data-hold-reset="measurements" aria-describedby="reset-hold-hint" class="bb-hold-btn px-4 py-2 rounded-full text-xs font-semibold border border-rose-500/30 text-rose-500 hover:bg-rose-500/10 transition"><span class="bb-hold-fill" aria-hidden="true"></span><span class="bb-hold-label">Reset Body Measurements</span></button>
+              <button type="button" data-hold-reset="photos" aria-describedby="reset-hold-hint" class="bb-hold-btn px-4 py-2 rounded-full text-xs font-semibold border border-rose-500/30 text-rose-500 hover:bg-rose-500/10 transition"><span class="bb-hold-fill" aria-hidden="true"></span><span class="bb-hold-label">Delete Progress Photos</span></button>
+              <button type="button" data-hold-reset="all" aria-describedby="reset-hold-hint" class="bb-hold-btn is-danger-solid px-4 py-2 rounded-full text-xs font-bold bg-rose-600 text-white hover:bg-rose-700 transition"><span class="bb-hold-fill" aria-hidden="true"></span><span class="bb-hold-label">Reset All App Data</span></button>
             </div>
+            <p id="reset-hold-hint" class="text-[11px] text-gray-500 dark:text-gray-400 mt-3" role="status" aria-live="polite">Hold any button for 1.5 seconds to start a reset. Releasing early cancels safely.</p>
           </div>
         </section>
       </section>
@@ -1263,11 +1267,64 @@
                 <i data-lucide="sparkles" class="w-5 h-5"></i>
               </span>
               <div>
+                <h2 class="text-lg font-extrabold">Hold-to-Confirm Resets &amp; Scoped Undo Toast (v117)</h2>
+                <p class="text-xs text-gray-500 dark:text-gray-400">January 2027 · Offline PWA Release (v117)</p>
+              </div>
+            </div>
+            <span class="sm-status-pill is-ok">Latest</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            <div class="elevated-box p-4 space-y-1.5">
+              <h3 class="settings-group-title"><i data-lucide="file-bar-chart-2" class="w-4 h-4"></i> Redesigned Monthly Performance Report</h3>
+              <p class="text-xs text-gray-500 dark:text-gray-400">Upgraded light, dark, and print/PDF report styling with a lime-to-sky top accent bar, glossy 3D header &amp; section badges, 5 color-coded Liquid Glass KPI cards, and clean dashed empty states.</p>
+            </div>
+            <div class="elevated-box p-4 space-y-1.5">
+              <h3 class="settings-group-title"><i data-lucide="trending-up" class="w-4 h-4"></i> Overload Hints &amp; Weekly Comparison</h3>
+              <p class="text-xs text-gray-500 dark:text-gray-400">Dashboard KPIs now show <strong>±% vs last week</strong> badges for volume and workouts, and Workout Log displays automatic progressive overload targets from your last logged session.</p>
+            </div>
+            <div class="elevated-box p-4 space-y-1.5">
+              <h3 class="settings-group-title"><i data-lucide="activity" class="w-4 h-4"></i> Muscle Recovery &amp; Set Tags (W/D/F)</h3>
+              <p class="text-xs text-gray-500 dark:text-gray-400">Track 72-hour muscle readiness (<strong>Ready</strong>, <strong>Recovering</strong>, <strong>Fatigued</strong>) on the Dashboard and tag exercises as <strong>W</strong> (Warm-up), <strong>D</strong> (Drop set), or <strong>F</strong> (Failure) in Workout Log.</p>
+            </div>
+            <div class="elevated-box p-4 space-y-1.5">
+              <h3 class="settings-group-title"><i data-lucide="share-2" class="w-4 h-4"></i> PR Milestone Card &amp; Undo Delete</h3>
+              <p class="text-xs text-gray-500 dark:text-gray-400">Download a Liquid Glass <strong>PR Milestone PNG card</strong> from Achievements, and recover accidentally deleted workouts within 5 seconds via the new <strong>Undo</strong> toast.</p>
+            </div>
+            <div class="elevated-box p-4 space-y-1.5">
+              <h3 class="settings-group-title"><i data-lucide="layers" class="w-4 h-4"></i> Multi-Color Liquid Glass &amp; 3D Badges</h3>
+              <p class="text-xs text-gray-500 dark:text-gray-400">Upgraded frosted glass cards with specular highlights, soft corner colour washes (emerald, coral, amber, violet, and sky blue), and glossy circular 3D icon badges across Dashboard, Sidebar, Mobile Header, Drawer, Achievements, Exercise Library, and Workout Plans.</p>
+            </div>
+
+            <div class="elevated-box p-4 space-y-1.5">
+              <h3 class="settings-group-title"><i data-lucide="droplets" class="w-4 h-4"></i> Daily Check-In (Water &amp; Sleep)</h3>
+              <p class="text-xs text-gray-500 dark:text-gray-400">New Dashboard check-in card with one-tap hydration (<code>±0.25L</code> toward <code>3.00L</code>) and sleep (<code>±0.5h</code>) steppers. Saved safely in <code>localStorage</code> under <code>bodybhai_daily_checkin_v1</code> with automatic daily rollover.</p>
+            </div>
+
+            <div class="elevated-box p-4 space-y-1.5">
+              <h3 class="settings-group-title"><i data-lucide="bell" class="w-4 h-4"></i> Glossy 3D Notification Icons</h3>
+              <p class="text-xs text-gray-500 dark:text-gray-400">Upgraded every Notification Center category icon (workout, hydration, nutrition, goals, and system), the empty-state bell, and reminder section icons into glossy circular 3D badges matching your light and dark Liquid Glass themes.</p>
+            </div>
+
+            <div class="elevated-box p-4 space-y-1.5">
+              <h3 class="settings-group-title"><i data-lucide="sliders" class="w-4 h-4"></i> Structural UI/UX Refinement</h3>
+              <p class="text-xs text-gray-500 dark:text-gray-400">Centralized structural tokens (<code>20px</code> cards, <code>14px</code> nested boxes, pill buttons, <code>1px</code> borders), <code>tabular-nums</code> for KPIs and timers, smooth tab/modal/drawer transitions (respecting <code>prefers-reduced-motion</code>), and matching <code>login.css</code> onboarding polish.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="surface-card p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="flex items-center gap-2.5">
+              <span class="profile-settings-icon" aria-hidden="true">
+                <i data-lucide="sparkles" class="w-5 h-5"></i>
+              </span>
+              <div>
                 <h2 class="text-lg font-extrabold">Cinematic UI, Device Storage &amp; Vault Upgrade</h2>
                 <p class="text-xs text-gray-500 dark:text-gray-400">December 2026 · Offline PWA Release (v101)</p>
               </div>
             </div>
-            <span class="sm-status-pill is-ok">Latest</span>
+            <span class="sm-status-pill">Previous</span>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
@@ -1353,6 +1410,7 @@
   <script src="storage-manager.js"></script>
   <script src="app.js"></script>
   <script src="refine.js"></script>
+  <script src="enhancements.js"></script>
 </body>
 </html>
 <!-- Theme is managed by app.js (db.settings.theme) -->

@@ -12,15 +12,18 @@ The interface branding is bodYBhai. Existing local storage keys and photo databa
 - **Exercise Library**: searchable database with interactive muscle map, form cues, and custom exercise creation.
 - **Training Calendar**: visual schedule of planned, completed, missed, and recovery days.
 - **Body Progress**: record measurements and view changes since the first entry (delta and percentage), charted over time alongside private progress photos.
-- **Monthly Reports**: KPIs, PR cards, and photos that can be printed or exported to PDF (without emojis in the exported PDF).
+- **Monthly Reports**: redesigned Liquid Glass performance report (light, dark, and print/PDF) with a lime-to-sky top accent stripe, glossy 3D badges, 5 color-coded KPI cards, dashed empty states, PR cards, and photos (without emojis in the exported PDF).
 - **Achievements**: XP, levels, streaks, and milestone badges in a clean, compact card layout.
-- **Notifications & Reminders**: Notification Center panel and compact, responsive 12-hour AM/PM reminder settings (`[08] : [00] [AM ▼]`) under Athlete → Settings for workouts, hydration, meals, and goals.
+- **Notifications & Reminders**: Notification Center panel with glossy 3D circular category icons (workout, hydration, nutrition, goals, and system) plus compact, responsive 12-hour AM/PM reminder settings (`[08] : [00] [AM ▼]`) under Athlete → Settings.
 - **Athlete & Settings**: profile details and goals alongside a dedicated **Settings** panel (right below **Overall Progress Summary**) grouped into Appearance & Theme, Workout Preferences, App Preferences, Notifications & Reminders, Privacy & Security, Data & Storage Management, Backup & Restore, and Reset Zone.
 - **What's New & Release Notifications**: quick-access **What's New** button in the desktop header (right of `Quick Session`) and a compact circular sparkle button at the bottom of the mobile/tablet navigation drawer. Tracks `CURRENT_WHATS_NEW_VERSION` in `localStorage` (`bodybhai_last_seen_whats_new`) with synced unread dots and a one-time bottom toast (`View` / dismiss `×`).
 - **Device Storage Manager**: IndexedDB-backed local storage monitor (`navigator.storage.estimate()` / `persist()`), 70% / 85% / 95% warning notifications, 7-day backup reminders, encrypted photo thumbnails (AES-GCM via `PhotoVault` with zero duplicate plaintext blobs), and local snapshot management.
 - **Local Vault Encryption (AES-256-GCM)**: optional passphrase lock (`PBKDF2-SHA256`, 310,000 iterations, non-extractable in-memory key) protecting profile, workouts, plans, nutrition, and measurements, plus optional encrypted JSON backup export/import.
 - **Data Backup & Restore**: download all local storage and progress photos to a versioned JSON backup (or encrypted backup), then validate, preview, and confirm a restore with automatic rollback protection.
-- **Offline support & Liquid Glass UI**: subtle Liquid Glass cards across light/dark modes, 5 lightweight local WebP hero banners (`~105 KB` total) cached by the service worker (`bodybhai-shell-v101`), and zero horizontal bottom bar clutter.
+- **Daily Check-In, Recovery & Weekly Comparison**: Dashboard cards for hydration (`±0.25L` toward `3.00L`), sleep (`±0.5h`), 72-hour muscle recovery status (**Ready** / **Recovering** / **Fatigued**), and `+X% vs last week` KPI badges.
+- **Overload Hints, Set Tags & Undo Delete**: automatic progressive overload suggestions and `W` / `D` / `F` set type tags inside Workout Log, plus a 5-second **Undo** toast when deleting a workout.
+- **Shareable PR Milestone Card**: one-tap downloadable Liquid Glass PNG card for any Personal Record inside Achievements.
+- **Offline support & Liquid Glass 3D UI**: multi-color Liquid Glass cards with specular highlights and glossy circular 3D icon badges across desktop, tablet, and mobile in both light and dark modes, 5 lightweight local WebP hero banners (`~105 KB` total) cached by the service worker (`bodybhai-shell-v117`), and zero horizontal bottom bar clutter.
 - **Installable**: `manifest.webmanifest` linked on both `index.html` and `main.html` lets you install bodYBhai as a PWA.
 
 ## Project structure
@@ -37,7 +40,9 @@ The interface branding is bodYBhai. Existing local storage keys and photo databa
 | `vault-crypto.js` | Optional passphrase-derived `AES-256-GCM` local vault (`bodybhai-vault-db`, `PBKDF2-SHA256`, 310,000 iterations), in-memory non-extractable key management, unlock overlay, and encrypted JSON backup export/import. |
 | `vercel.json` | Security headers, including the Content Security Policy. Keep it in step with the policy in `main.html`. |
 | `.vercelignore` | Files that are not published. |
-| `refine.css`, `refine.js` | Final screen-only layer (semantic tokens, toasts, small-screen and large-text fixes) and keyboard-aware fields. |
+| `refine.css`, `refine.js` | Screen-only refinement layer (semantic tokens, toasts, small-screen and large-text fixes) and keyboard-aware fields. |
+| `redesign.css` | Final Liquid Glass layer: multi-color corner washes, glossy 3D icon badges (including notification category icons), mobile/tablet styling, structural tokens (`20px`/`14px`, `tabular-nums`, transitions), and Daily Check-In styles. |
+| `enhancements.js` | Additive, CSP-safe module for Daily Check-In, Weekly Comparison, Muscle Recovery, Overload Hints, Set Tags (`W`/`D`/`F`), Undo Delete toast, and Shareable PR Milestone PNG cards. |
 | `print.css` | Layout of the exported recap PDF. |
 | `nutrition.js` | Nutrition calculation engine. Exports `calculateNutrition` and related helpers, or sets `window.wegogymNutrition` in the browser. |
 | `styles.css` | Custom styles, including theme overrides and toast notifications. |

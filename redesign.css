@@ -6,39 +6,189 @@
  * 4. Keeps 12-hour reminder time pickers compact and overflow-free.
  * ========================================================================= */
 
-/* 1. Subtle Liquid Glass on existing cards (preserves original theme colors) */
+/* 1. Elevated Liquid Glass Cards & Ambient Atmosphere (preserves lime/dark/light brand) */
+html:not(.dark) body.bodybhai-ui {
+  background-color: #f4f7f2 !important;
+  background-image:
+    radial-gradient(ellipse 52% 40% at 12% 8%, rgba(132, 204, 22, 0.14), transparent 65%),
+    radial-gradient(ellipse 46% 38% at 90% 14%, rgba(56, 189, 248, 0.09), transparent 68%),
+    radial-gradient(ellipse 55% 42% at 50% 92%, rgba(16, 185, 129, 0.09), transparent 65%) !important;
+  background-attachment: fixed !important;
+}
+
+html.dark body.bodybhai-ui {
+  background-color: #09100e !important;
+  background-image:
+    radial-gradient(ellipse 50% 40% at 14% 10%, rgba(200, 245, 66, 0.10), transparent 65%),
+    radial-gradient(ellipse 45% 38% at 88% 12%, rgba(16, 185, 129, 0.11), transparent 66%),
+    radial-gradient(ellipse 52% 40% at 52% 94%, rgba(56, 189, 248, 0.07), transparent 68%) !important;
+  background-attachment: fixed !important;
+}
+
 body.bodybhai-ui .surface-card,
 html:not(.dark) body.bodybhai-ui .surface-card {
-  background: rgba(255, 255, 255, 0.78) !important;
-  backdrop-filter: blur(14px) saturate(135%);
-  -webkit-backdrop-filter: blur(14px) saturate(135%);
-  border: 1px solid rgba(17, 24, 39, 0.10) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 4px 16px -8px rgba(17, 24, 39, 0.10) !important;
+  position: relative;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.84) 0%,
+    rgba(248, 251, 246, 0.68) 100%
+  ) !important;
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.88) !important;
+  outline: 1px solid rgba(17, 24, 39, 0.075);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    inset 1px 0 0 rgba(255, 255, 255, 0.62),
+    inset 0 -1px 0 rgba(17, 24, 39, 0.03),
+    0 12px 30px -14px rgba(15, 23, 42, 0.14),
+    0 2px 8px -2px rgba(15, 23, 42, 0.05) !important;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.24s ease;
+}
+
+html:not(.dark) body.bodybhai-ui .surface-card:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 1px 0 0 rgba(255, 255, 255, 0.72),
+    0 18px 38px -16px rgba(15, 23, 42, 0.18),
+    0 4px 12px -3px rgba(132, 204, 22, 0.10) !important;
 }
 
 html.dark body.bodybhai-ui .surface-card {
-  background: rgba(16, 26, 23, 0.72) !important;
-  backdrop-filter: blur(16px) saturate(135%);
-  -webkit-backdrop-filter: blur(16px) saturate(135%);
-  border: 1px solid rgba(255, 255, 255, 0.11) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 24px -14px rgba(0, 0, 0, 0.55) !important;
+  background: linear-gradient(
+    145deg,
+    rgba(22, 36, 31, 0.78) 0%,
+    rgba(12, 21, 18, 0.66) 100%
+  ) !important;
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  outline: 1px solid rgba(0, 0, 0, 0.35);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 1px 0 0 rgba(255, 255, 255, 0.08),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.25),
+    0 16px 36px -16px rgba(0, 0, 0, 0.68),
+    0 2px 10px -2px rgba(0, 0, 0, 0.35) !important;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.24s ease;
 }
 
+html.dark body.bodybhai-ui .surface-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(200, 245, 66, 0.28) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    inset 1px 0 0 rgba(255, 255, 255, 0.10),
+    0 20px 42px -18px rgba(0, 0, 0, 0.78),
+    0 0 0 1px rgba(200, 245, 66, 0.08) !important;
+}
+
+/* Elevated Liquid Glass Accent Cards (Streak, Consistency, Active Plan) */
+html:not(.dark) body.bodybhai-ui :is(.box-dashboard-stat-streak, .box-calendar-stat-consistency) {
+  background: linear-gradient(145deg, rgba(244, 252, 229, 0.88), rgba(255, 255, 255, 0.72)) !important;
+  border-color: rgba(132, 204, 22, 0.42) !important;
+}
+
+html.dark body.bodybhai-ui :is(.box-dashboard-stat-streak, .box-calendar-stat-consistency) {
+  background: linear-gradient(145deg, rgba(35, 52, 22, 0.78), rgba(14, 24, 20, 0.68)) !important;
+  border-color: rgba(200, 245, 66, 0.34) !important;
+}
+
+/* Elevated inner boxes (nutrition cells, sub-cards) */
 body.bodybhai-ui .elevated-box,
 html:not(.dark) body.bodybhai-ui .elevated-box {
-  background: rgba(243, 244, 246, 0.74) !important;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(17, 24, 39, 0.08) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55) !important;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.72), rgba(241, 245, 240, 0.56)) !important;
+  backdrop-filter: blur(14px) saturate(145%);
+  -webkit-backdrop-filter: blur(14px) saturate(145%);
+  border: 1px solid rgba(255, 255, 255, 0.78) !important;
+  outline: 1px solid rgba(17, 24, 39, 0.06);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.82), 0 4px 12px -6px rgba(15, 23, 42, 0.08) !important;
 }
 
 html.dark body.bodybhai-ui .elevated-box {
-  background: rgba(22, 35, 31, 0.70) !important;
+  background: linear-gradient(145deg, rgba(28, 43, 37, 0.68), rgba(17, 27, 23, 0.58)) !important;
+  backdrop-filter: blur(14px) saturate(145%);
+  -webkit-backdrop-filter: blur(14px) saturate(145%);
+  border: 1px solid rgba(255, 255, 255, 0.11) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 6px 18px -10px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* Liquid Glass Desktop Sidebar, Notification Panel & Mobile Drawer */
+html:not(.dark) body.bodybhai-ui > aside {
+  background: rgba(255, 255, 255, 0.74) !important;
+  backdrop-filter: blur(26px) saturate(165%);
+  -webkit-backdrop-filter: blur(26px) saturate(165%);
+  border-right: 1px solid rgba(17, 24, 39, 0.09) !important;
+  box-shadow: 6px 0 30px -18px rgba(15, 23, 42, 0.12), inset -1px 0 0 rgba(255, 255, 255, 0.75) !important;
+}
+
+html.dark body.bodybhai-ui > aside {
+  background: rgba(11, 19, 16, 0.78) !important;
+  backdrop-filter: blur(26px) saturate(160%);
+  -webkit-backdrop-filter: blur(26px) saturate(160%);
+  border-right: 1px solid rgba(255, 255, 255, 0.10) !important;
+  box-shadow: 8px 0 32px -18px rgba(0, 0, 0, 0.65) !important;
+}
+
+html:not(.dark) body.bodybhai-ui .notif-panel,
+html:not(.dark) body.bodybhai-ui .mobile-more-drawer-inner {
+  background: rgba(255, 255, 255, 0.86) !important;
+  backdrop-filter: blur(24px) saturate(170%);
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.92) !important;
+  box-shadow: 0 22px 50px -18px rgba(15, 23, 42, 0.22), inset 0 1px 0 #ffffff !important;
+}
+
+html.dark body.bodybhai-ui .notif-panel,
+html.dark body.bodybhai-ui .mobile-more-drawer-inner {
+  background: rgba(15, 25, 22, 0.84) !important;
+  backdrop-filter: blur(24px) saturate(165%);
+  -webkit-backdrop-filter: blur(24px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: 0 24px 56px -18px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+}
+
+/* Smooth glass polish for pill chips & macro preview boxes */
+html:not(.dark) body.bodybhai-ui .pill-chip {
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.08) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+html.dark body.bodybhai-ui .pill-chip {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+html:not(.dark) body.bodybhai-ui :is(.box-profile-nutrition-calories, .box-profile-nutrition-protein, .box-profile-nutrition-carbs, .box-profile-nutrition-fat) {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.78), rgba(243, 246, 241, 0.62)) !important;
+  border-color: rgba(255, 255, 255, 0.85) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 4px 12px -6px rgba(15, 23, 42, 0.08) !important;
+}
+
+html.dark body.bodybhai-ui :is(.box-profile-nutrition-calories, .box-profile-nutrition-protein, .box-profile-nutrition-carbs, .box-profile-nutrition-fat) {
+  background: linear-gradient(145deg, rgba(27, 42, 36, 0.72), rgba(16, 26, 22, 0.62)) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+}
+
+/* Disable hover lift on reduced-motion preference & touch-only devices */
+@media (prefers-reduced-motion: reduce), (hover: none) {
+  body.bodybhai-ui .surface-card,
+  html:not(.dark) body.bodybhai-ui .surface-card,
+  html.dark body.bodybhai-ui .surface-card {
+    transition: none !important;
+  }
+  html:not(.dark) body.bodybhai-ui .surface-card:hover,
+  html.dark body.bodybhai-ui .surface-card:hover {
+    transform: none !important;
+  }
 }
 
 /* 2. Remove horizontal bottom navigation completely on every device */
@@ -726,5 +876,1696 @@ body.bodybhai-ui #tab-progress .page-header::before {
       rgba(10, 15, 13, 0.86) 58%,
       rgba(10, 15, 13, 0.54) 100%
     );
+  }
+}
+
+
+/* =========================================================================
+ * 9. Multi-Color Liquid Glass Corner Washes & Glossy 3D Icon Badges
+ *    Inspired by vibrant pastel-glass bento cards (light & dark compatible).
+ * ========================================================================= */
+
+/* Richer multi-color ambient background mesh */
+html:not(.dark) body.bodybhai-ui {
+  background-color: #f7f9fb !important;
+  background-image:
+    radial-gradient(ellipse 46% 36% at 8% 10%, rgba(16, 185, 129, 0.14), transparent 65%),
+    radial-gradient(ellipse 44% 34% at 92% 8%, rgba(244, 63, 94, 0.12), transparent 65%),
+    radial-gradient(ellipse 48% 36% at 50% 45%, rgba(139, 92, 246, 0.08), transparent 70%),
+    radial-gradient(ellipse 44% 36% at 14% 88%, rgba(14, 165, 233, 0.13), transparent 65%),
+    radial-gradient(ellipse 44% 36% at 88% 86%, rgba(249, 115, 22, 0.12), transparent 65%) !important;
+}
+
+html.dark body.bodybhai-ui {
+  background-color: #090e12 !important;
+  background-image:
+    radial-gradient(ellipse 46% 36% at 8% 10%, rgba(16, 185, 129, 0.13), transparent 65%),
+    radial-gradient(ellipse 44% 34% at 92% 8%, rgba(244, 63, 94, 0.11), transparent 65%),
+    radial-gradient(ellipse 48% 36% at 50% 45%, rgba(139, 92, 246, 0.09), transparent 70%),
+    radial-gradient(ellipse 44% 36% at 14% 88%, rgba(14, 165, 233, 0.12), transparent 65%),
+    radial-gradient(ellipse 44% 36% at 88% 86%, rgba(249, 115, 22, 0.11), transparent 65%) !important;
+}
+
+/* Vibrant corner glass washes — Light Mode */
+html:not(.dark) body.bodybhai-ui :is(.box-dashboard-stat-streak, .box-calendar-stat-completed, .box-dashboard-volume-chart, .box-log-weekly-plan) {
+  background: radial-gradient(circle at 100% 0%, rgba(16, 185, 129, 0.24) 0%, transparent 52%),
+              radial-gradient(circle at 0% 0%, rgba(52, 211, 153, 0.12) 0%, transparent 45%),
+              linear-gradient(145deg, rgba(255, 255, 255, 0.88), rgba(246, 252, 249, 0.72)) !important;
+  border-color: rgba(16, 185, 129, 0.24) !important;
+}
+
+html:not(.dark) body.bodybhai-ui :is(.box-dashboard-stat-workouts, .box-calendar-stat-missed, .box-progress-measurement-form, .box-profile-nutrition-protein) {
+  background: radial-gradient(circle at 100% 0%, rgba(244, 63, 94, 0.23) 0%, transparent 52%),
+              radial-gradient(circle at 0% 0%, rgba(251, 113, 133, 0.12) 0%, transparent 45%),
+              linear-gradient(145deg, rgba(255, 255, 255, 0.88), rgba(255, 245, 247, 0.72)) !important;
+  border-color: rgba(244, 63, 94, 0.22) !important;
+}
+
+html:not(.dark) body.bodybhai-ui :is(.box-dashboard-monthly-consistency, .box-calendar-stat-consistency, .box-dashboard-nutrition-overview, .box-profile-nutrition-calories) {
+  background: radial-gradient(circle at 100% 0%, rgba(249, 115, 22, 0.24) 0%, transparent 52%),
+              radial-gradient(circle at 0% 0%, rgba(251, 191, 36, 0.14) 0%, transparent 45%),
+              linear-gradient(145deg, rgba(255, 255, 255, 0.88), rgba(255, 249, 242, 0.72)) !important;
+  border-color: rgba(249, 115, 22, 0.22) !important;
+}
+
+html:not(.dark) body.bodybhai-ui :is(.box-dashboard-stat-activity, .box-calendar-stat-rest, .box-dashboard-recent-sessions, .box-profile-nutrition-fat) {
+  background: radial-gradient(circle at 100% 0%, rgba(139, 92, 246, 0.24) 0%, transparent 52%),
+              radial-gradient(circle at 0% 0%, rgba(192, 132, 252, 0.13) 0%, transparent 45%),
+              linear-gradient(145deg, rgba(255, 255, 255, 0.88), rgba(248, 245, 255, 0.72)) !important;
+  border-color: rgba(139, 92, 246, 0.22) !important;
+}
+
+html:not(.dark) body.bodybhai-ui :is(.box-dashboard-stat-volume, .box-calendar-stat-planned, .box-progress-trend, .box-library-filters, .box-profile-nutrition-carbs) {
+  background: radial-gradient(circle at 100% 0%, rgba(14, 165, 233, 0.24) 0%, transparent 52%),
+              radial-gradient(circle at 0% 0%, rgba(56, 189, 248, 0.13) 0%, transparent 45%),
+              linear-gradient(145deg, rgba(255, 255, 255, 0.88), rgba(244, 250, 255, 0.72)) !important;
+  border-color: rgba(14, 165, 233, 0.22) !important;
+}
+
+/* Vibrant corner glass washes — Dark Mode */
+html.dark body.bodybhai-ui :is(.box-dashboard-stat-streak, .box-calendar-stat-completed, .box-dashboard-volume-chart, .box-log-weekly-plan) {
+  background: radial-gradient(circle at 100% 0%, rgba(52, 211, 153, 0.24) 0%, transparent 52%),
+              linear-gradient(145deg, rgba(19, 34, 28, 0.80), rgba(11, 20, 17, 0.70)) !important;
+  border-color: rgba(52, 211, 153, 0.26) !important;
+}
+
+html.dark body.bodybhai-ui :is(.box-dashboard-stat-workouts, .box-calendar-stat-missed, .box-progress-measurement-form, .box-profile-nutrition-protein) {
+  background: radial-gradient(circle at 100% 0%, rgba(251, 113, 133, 0.22) 0%, transparent 52%),
+              linear-gradient(145deg, rgba(35, 20, 26, 0.80), rgba(20, 12, 16, 0.70)) !important;
+  border-color: rgba(251, 113, 133, 0.25) !important;
+}
+
+html.dark body.bodybhai-ui :is(.box-dashboard-monthly-consistency, .box-calendar-stat-consistency, .box-dashboard-nutrition-overview, .box-profile-nutrition-calories) {
+  background: radial-gradient(circle at 100% 0%, rgba(251, 146, 60, 0.22) 0%, transparent 52%),
+              linear-gradient(145deg, rgba(36, 25, 16, 0.80), rgba(21, 15, 11, 0.70)) !important;
+  border-color: rgba(251, 146, 60, 0.25) !important;
+}
+
+html.dark body.bodybhai-ui :is(.box-dashboard-stat-activity, .box-calendar-stat-rest, .box-dashboard-recent-sessions, .box-profile-nutrition-fat) {
+  background: radial-gradient(circle at 100% 0%, rgba(167, 139, 250, 0.24) 0%, transparent 52%),
+              linear-gradient(145deg, rgba(28, 21, 40, 0.80), rgba(16, 12, 24, 0.70)) !important;
+  border-color: rgba(167, 139, 250, 0.26) !important;
+}
+
+html.dark body.bodybhai-ui :is(.box-dashboard-stat-volume, .box-calendar-stat-planned, .box-progress-trend, .box-library-filters, .box-profile-nutrition-carbs) {
+  background: radial-gradient(circle at 100% 0%, rgba(56, 189, 248, 0.24) 0%, transparent 52%),
+              linear-gradient(145deg, rgba(16, 29, 39, 0.80), rgba(10, 18, 25, 0.70)) !important;
+  border-color: rgba(56, 189, 248, 0.26) !important;
+}
+
+/* Glossy Circular 3D Icon Badges on KPI Cards, Sidebar Nav & Notification Bell */
+body.bodybhai-ui :is(.box-dashboard-stat-volume, .box-dashboard-stat-streak, .box-dashboard-stat-workouts, .box-dashboard-stat-activity) svg.lucide {
+  width: 2.35rem !important;
+  height: 2.35rem !important;
+  padding: 0.52rem !important;
+  border-radius: 9999px !important;
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+  stroke-width: 2.1 !important;
+  flex-shrink: 0 !important;
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.65),
+    inset 0 -2px 5px rgba(15, 23, 42, 0.18),
+    0 8px 18px -6px rgba(15, 23, 42, 0.30) !important;
+}
+
+body.bodybhai-ui .box-dashboard-stat-volume svg.lucide {
+  background: linear-gradient(145deg, #60a5fa, #0284c7) !important;
+}
+
+body.bodybhai-ui .box-dashboard-stat-streak svg.lucide {
+  background: linear-gradient(145deg, #34d399, #059669) !important;
+}
+
+body.bodybhai-ui .box-dashboard-stat-workouts svg.lucide {
+  background: linear-gradient(145deg, #fb7185, #e11d48) !important;
+}
+
+body.bodybhai-ui .box-dashboard-stat-activity svg.lucide {
+  background: linear-gradient(145deg, #c084fc, #7c3aed) !important;
+}
+
+/* Glossy 3D circular notification bell button */
+body.bodybhai-ui #desktop-notif-btn.notif-bell-btn,
+body.bodybhai-ui #mobile-notif-btn.notif-bell-btn {
+  background: linear-gradient(145deg, #c084fc, #7c3aed) !important;
+  border: 1px solid rgba(255, 255, 255, 0.45) !important;
+  color: #ffffff !important;
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.55),
+    0 8px 18px -6px rgba(124, 58, 237, 0.45) !important;
+}
+
+body.bodybhai-ui #desktop-notif-btn.notif-bell-btn svg.lucide,
+body.bodybhai-ui #mobile-notif-btn.notif-bell-btn svg.lucide {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
+
+/* Subtle glossy 3D look on card-level Lucide icon badges inside rounded containers */
+body.bodybhai-ui .surface-card :is(span, div).rounded-xl > svg.lucide,
+body.bodybhai-ui .surface-card :is(span, div).rounded-full > svg.lucide {
+  filter: drop-shadow(0 2px 4px rgba(15, 23, 42, 0.16));
+}
+
+/* Vibrant multi-color 3D pill styling for desktop sidebar nav icons */
+body.bodybhai-ui #desktop-nav button svg.lucide {
+  width: 1.9rem !important;
+  height: 1.9rem !important;
+  padding: 0.36rem !important;
+  border-radius: 9999px !important;
+  box-shadow:
+    inset 0 1.5px 3px rgba(255, 255, 255, 0.6),
+    0 4px 10px -4px rgba(15, 23, 42, 0.22) !important;
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
+
+body.bodybhai-ui #desktop-nav button:nth-child(1) svg.lucide { background: linear-gradient(145deg, #34d399, #059669) !important; }
+body.bodybhai-ui #desktop-nav button:nth-child(2) svg.lucide { background: linear-gradient(145deg, #fb7185, #e11d48) !important; }
+body.bodybhai-ui #desktop-nav button:nth-child(3) svg.lucide { background: linear-gradient(145deg, #fbbf24, #ea580c) !important; }
+body.bodybhai-ui #desktop-nav button:nth-child(4) svg.lucide { background: linear-gradient(145deg, #60a5fa, #0284c7) !important; }
+body.bodybhai-ui #desktop-nav button:nth-child(5) svg.lucide { background: linear-gradient(145deg, #c084fc, #7c3aed) !important; }
+body.bodybhai-ui #desktop-nav button:nth-child(6) svg.lucide { background: linear-gradient(145deg, #2dd4bf, #0d9488) !important; }
+body.bodybhai-ui #desktop-nav button:nth-child(7) svg.lucide { background: linear-gradient(145deg, #818cf8, #4f46e5) !important; }
+body.bodybhai-ui #desktop-nav button:nth-child(8) svg.lucide { background: linear-gradient(145deg, #f472b6, #db2777) !important; }
+body.bodybhai-ui #desktop-nav button:nth-child(9) svg.lucide { background: linear-gradient(145deg, #fcd34d, #d97706) !important; }
+
+
+/* =========================================================================
+ * 10. Small-Screen & Tablet Liquid Glass + 3D Icon Badges
+ *     Covers #mobile-header, #mobile-more-drawer, #mobile-more-grid,
+ *     compact KPI badges, and touch-safe spacing on phones & tablets.
+ * ========================================================================= */
+
+@media (max-width: 1023px) {
+  /* Liquid Glass sticky mobile header */
+  html:not(.dark) body.bodybhai-ui #mobile-header {
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.84) 0%,
+      rgba(246, 252, 249, 0.78) 55%,
+      rgba(248, 245, 255, 0.80) 100%
+    ) !important;
+    backdrop-filter: blur(22px) saturate(165%) !important;
+    -webkit-backdrop-filter: blur(22px) saturate(165%) !important;
+    border-bottom: 1px solid rgba(17, 24, 39, 0.08) !important;
+    box-shadow: 0 8px 24px -14px rgba(15, 23, 42, 0.14), inset 0 -1px 0 rgba(255, 255, 255, 0.75) !important;
+  }
+
+  html.dark body.bodybhai-ui #mobile-header {
+    background: linear-gradient(
+      90deg,
+      rgba(13, 21, 19, 0.86) 0%,
+      rgba(16, 24, 29, 0.82) 55%,
+      rgba(22, 18, 32, 0.84) 100%
+    ) !important;
+    backdrop-filter: blur(22px) saturate(160%) !important;
+    -webkit-backdrop-filter: blur(22px) saturate(160%) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.10) !important;
+    box-shadow: 0 10px 26px -14px rgba(0, 0, 0, 0.65) !important;
+  }
+
+  /* Glossy 3D circular mobile header action buttons */
+  body.bodybhai-ui #mobile-menu-btn {
+    background: linear-gradient(145deg, #34d399, #059669) !important;
+    border: 1px solid rgba(255, 255, 255, 0.45) !important;
+    color: #ffffff !important;
+    border-radius: 9999px !important;
+    box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.55), 0 6px 14px -5px rgba(5, 150, 105, 0.42) !important;
+  }
+
+  body.bodybhai-ui #mobile-theme-btn {
+    background: linear-gradient(145deg, #fbbf24, #ea580c) !important;
+    border: 1px solid rgba(255, 255, 255, 0.45) !important;
+    color: #ffffff !important;
+    border-radius: 9999px !important;
+    box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.55), 0 6px 14px -5px rgba(234, 88, 12, 0.42) !important;
+  }
+
+  body.bodybhai-ui :is(#mobile-menu-btn, #mobile-theme-btn) svg.lucide {
+    color: #ffffff !important;
+    stroke: #ffffff !important;
+  }
+
+  /* Mobile More Drawer — airy multi-color Liquid Glass sheet */
+  html:not(.dark) body.bodybhai-ui #mobile-more-drawer .mobile-more-drawer-inner {
+    background: radial-gradient(circle at 100% 0%, rgba(139, 92, 246, 0.18) 0%, transparent 45%),
+                radial-gradient(circle at 0% 0%, rgba(16, 185, 129, 0.16) 0%, transparent 45%),
+                linear-gradient(160deg, rgba(255, 255, 255, 0.90), rgba(246, 250, 255, 0.84)) !important;
+    backdrop-filter: blur(26px) saturate(170%) !important;
+    -webkit-backdrop-filter: blur(26px) saturate(170%) !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.95) !important;
+    box-shadow: 0 -18px 48px -16px rgba(15, 23, 42, 0.22), inset 0 1px 0 #ffffff !important;
+  }
+
+  html.dark body.bodybhai-ui #mobile-more-drawer .mobile-more-drawer-inner {
+    background: radial-gradient(circle at 100% 0%, rgba(139, 92, 246, 0.22) 0%, transparent 48%),
+                radial-gradient(circle at 0% 0%, rgba(16, 185, 129, 0.18) 0%, transparent 48%),
+                linear-gradient(160deg, rgba(18, 28, 26, 0.90), rgba(11, 17, 22, 0.86)) !important;
+    backdrop-filter: blur(26px) saturate(165%) !important;
+    -webkit-backdrop-filter: blur(26px) saturate(165%) !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.16) !important;
+    box-shadow: 0 -20px 52px -16px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+  }
+
+  /* Glossy 3D circular icons inside the mobile navigation drawer grid */
+  body.bodybhai-ui #mobile-more-grid button {
+    border-radius: 1.15rem !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+  }
+
+  body.bodybhai-ui #mobile-more-grid button svg.lucide {
+    width: 2.15rem !important;
+    height: 2.15rem !important;
+    padding: 0.44rem !important;
+    border-radius: 9999px !important;
+    color: #ffffff !important;
+    stroke: #ffffff !important;
+    box-shadow:
+      inset 0 2px 3.5px rgba(255, 255, 255, 0.60),
+      inset 0 -2px 4px rgba(15, 23, 42, 0.18),
+      0 6px 14px -5px rgba(15, 23, 42, 0.28) !important;
+  }
+
+  body.bodybhai-ui #mobile-more-grid button:nth-child(1) svg.lucide { background: linear-gradient(145deg, #34d399, #059669) !important; }
+  body.bodybhai-ui #mobile-more-grid button:nth-child(2) svg.lucide { background: linear-gradient(145deg, #fb7185, #e11d48) !important; }
+  body.bodybhai-ui #mobile-more-grid button:nth-child(3) svg.lucide { background: linear-gradient(145deg, #fbbf24, #ea580c) !important; }
+  body.bodybhai-ui #mobile-more-grid button:nth-child(4) svg.lucide { background: linear-gradient(145deg, #60a5fa, #0284c7) !important; }
+  body.bodybhai-ui #mobile-more-grid button:nth-child(5) svg.lucide { background: linear-gradient(145deg, #c084fc, #7c3aed) !important; }
+  body.bodybhai-ui #mobile-more-grid button:nth-child(6) svg.lucide { background: linear-gradient(145deg, #2dd4bf, #0d9488) !important; }
+  body.bodybhai-ui #mobile-more-grid button:nth-child(7) svg.lucide { background: linear-gradient(145deg, #818cf8, #4f46e5) !important; }
+  body.bodybhai-ui #mobile-more-grid button:nth-child(8) svg.lucide { background: linear-gradient(145deg, #f472b6, #db2777) !important; }
+  body.bodybhai-ui #mobile-more-grid button:nth-child(9) svg.lucide { background: linear-gradient(145deg, #fcd34d, #d97706) !important; }
+
+  /* Glossy 3D circular What's New button inside mobile drawer */
+  body.bodybhai-ui #drawer-whats-new-btn {
+    background: linear-gradient(145deg, #f472b6, #7c3aed) !important;
+    border: 1px solid rgba(255, 255, 255, 0.45) !important;
+    color: #ffffff !important;
+    box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.55), 0 8px 18px -6px rgba(124, 58, 237, 0.45) !important;
+  }
+
+  body.bodybhai-ui #drawer-whats-new-btn svg.lucide {
+    color: #ffffff !important;
+    stroke: #ffffff !important;
+  }
+}
+
+@media (max-width: 639px) {
+  /* Compact card radius, tighter 3D KPI icon sizing & crisp corner glow on phones */
+  body.bodybhai-ui .surface-card {
+    border-radius: 1.25rem !important;
+    backdrop-filter: blur(18px) saturate(155%);
+    -webkit-backdrop-filter: blur(18px) saturate(155%);
+  }
+
+  body.bodybhai-ui :is(.box-dashboard-stat-volume, .box-dashboard-stat-streak, .box-dashboard-stat-workouts, .box-dashboard-stat-activity) svg.lucide {
+    width: 2rem !important;
+    height: 2rem !important;
+    padding: 0.42rem !important;
+  }
+
+  body.bodybhai-ui :is(.box-dashboard-stat-volume, .box-dashboard-stat-streak, .box-dashboard-stat-workouts, .box-dashboard-stat-activity) {
+    padding: 0.85rem !important;
+  }
+
+  /* Keep notification center panel crisp and comfortably inset on small phones */
+  body.bodybhai-ui #notification-center-panel {
+    border-radius: 1.35rem !important;
+    max-width: calc(100vw - 1.5rem) !important;
+  }
+}
+
+
+/* =========================================================================
+ * 11. Achievements (#tab-levelup), Exercise Library (#tab-library) &
+ *     Workout Plan (#tab-plan) — Multi-Color Liquid Glass & 3D Accents
+ * ========================================================================= */
+
+/* --- Achievements (#tab-levelup) --- */
+html:not(.dark) body.bodybhai-ui #tab-levelup .progression-rank-card {
+  background: radial-gradient(circle at 100% 0%, rgba(249, 115, 22, 0.24) 0%, transparent 50%),
+              radial-gradient(circle at 0% 100%, rgba(139, 92, 246, 0.16) 0%, transparent 48%),
+              linear-gradient(145deg, rgba(255, 255, 255, 0.88), rgba(255, 249, 242, 0.74)) !important;
+  backdrop-filter: blur(22px) saturate(165%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(165%) !important;
+  border: 1px solid rgba(249, 115, 22, 0.26) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96), 0 14px 32px -16px rgba(15, 23, 42, 0.16) !important;
+}
+
+html.dark body.bodybhai-ui #tab-levelup .progression-rank-card {
+  background: radial-gradient(circle at 100% 0%, rgba(251, 146, 60, 0.22) 0%, transparent 50%),
+              radial-gradient(circle at 0% 100%, rgba(139, 92, 246, 0.18) 0%, transparent 48%),
+              linear-gradient(145deg, rgba(32, 24, 24, 0.82), rgba(16, 14, 24, 0.72)) !important;
+  backdrop-filter: blur(22px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(160%) !important;
+  border: 1px solid rgba(251, 146, 60, 0.28) !important;
+}
+
+html:not(.dark) body.bodybhai-ui #tab-levelup .progression-overview-card:nth-child(4n+1),
+html:not(.dark) body.bodybhai-ui #tab-levelup .progression-panel:nth-child(odd) {
+  background: radial-gradient(circle at 100% 0%, rgba(16, 185, 129, 0.22) 0%, transparent 52%),
+              linear-gradient(145deg, rgba(255, 255, 255, 0.86), rgba(246, 252, 249, 0.72)) !important;
+  border: 1px solid rgba(16, 185, 129, 0.22) !important;
+}
+
+html:not(.dark) body.bodybhai-ui #tab-levelup .progression-overview-card:nth-child(4n+2),
+html:not(.dark) body.bodybhai-ui #tab-levelup .progression-panel:nth-child(even) {
+  background: radial-gradient(circle at 100% 0%, rgba(14, 165, 233, 0.22) 0%, transparent 52%),
+              linear-gradient(145deg, rgba(255, 255, 255, 0.86), rgba(244, 250, 255, 0.72)) !important;
+  border: 1px solid rgba(14, 165, 233, 0.22) !important;
+}
+
+html:not(.dark) body.bodybhai-ui #tab-levelup .progression-overview-card:nth-child(4n+3) {
+  background: radial-gradient(circle at 100% 0%, rgba(139, 92, 246, 0.22) 0%, transparent 52%),
+              linear-gradient(145deg, rgba(255, 255, 255, 0.86), rgba(248, 245, 255, 0.72)) !important;
+  border: 1px solid rgba(139, 92, 246, 0.22) !important;
+}
+
+html:not(.dark) body.bodybhai-ui #tab-levelup .progression-overview-card:nth-child(4n+4) {
+  background: radial-gradient(circle at 100% 0%, rgba(244, 63, 94, 0.22) 0%, transparent 52%),
+              linear-gradient(145deg, rgba(255, 255, 255, 0.86), rgba(255, 245, 247, 0.72)) !important;
+  border: 1px solid rgba(244, 63, 94, 0.22) !important;
+}
+
+html.dark body.bodybhai-ui #tab-levelup .progression-overview-card:nth-child(4n+1),
+html.dark body.bodybhai-ui #tab-levelup .progression-panel:nth-child(odd) {
+  background: radial-gradient(circle at 100% 0%, rgba(52, 211, 153, 0.20) 0%, transparent 52%),
+              linear-gradient(145deg, rgba(19, 34, 28, 0.80), rgba(11, 20, 17, 0.70)) !important;
+  border: 1px solid rgba(52, 211, 153, 0.24) !important;
+}
+
+html.dark body.bodybhai-ui #tab-levelup .progression-overview-card:nth-child(4n+2),
+html.dark body.bodybhai-ui #tab-levelup .progression-panel:nth-child(even) {
+  background: radial-gradient(circle at 100% 0%, rgba(56, 189, 248, 0.20) 0%, transparent 52%),
+              linear-gradient(145deg, rgba(16, 29, 39, 0.80), rgba(10, 18, 25, 0.70)) !important;
+  border: 1px solid rgba(56, 189, 248, 0.24) !important;
+}
+
+html.dark body.bodybhai-ui #tab-levelup .progression-overview-card:nth-child(4n+3) {
+  background: radial-gradient(circle at 100% 0%, rgba(167, 139, 250, 0.20) 0%, transparent 52%),
+              linear-gradient(145deg, rgba(28, 21, 40, 0.80), rgba(16, 12, 24, 0.70)) !important;
+  border: 1px solid rgba(167, 139, 250, 0.24) !important;
+}
+
+html.dark body.bodybhai-ui #tab-levelup .progression-overview-card:nth-child(4n+4) {
+  background: radial-gradient(circle at 100% 0%, rgba(251, 113, 133, 0.20) 0%, transparent 52%),
+              linear-gradient(145deg, rgba(35, 20, 26, 0.80), rgba(20, 12, 16, 0.70)) !important;
+  border: 1px solid rgba(251, 113, 133, 0.24) !important;
+}
+
+body.bodybhai-ui #tab-levelup :is(.progression-overview-card, .progression-panel) svg.lucide {
+  filter: drop-shadow(0 3px 6px rgba(15, 23, 42, 0.20));
+}
+
+body.bodybhai-ui #tab-levelup .progression-badge-grid > * {
+  border-radius: 1.15rem !important;
+  backdrop-filter: blur(14px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(150%) !important;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+}
+
+@media (hover: hover) {
+  body.bodybhai-ui #tab-levelup .progression-badge-grid > *:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px -12px rgba(15, 23, 42, 0.22) !important;
+  }
+}
+
+/* --- Exercise Library (#tab-library) --- */
+html:not(.dark) body.bodybhai-ui #tab-library .box-library-filters {
+  background: radial-gradient(circle at 100% 0%, rgba(14, 165, 233, 0.22) 0%, transparent 50%),
+              radial-gradient(circle at 0% 100%, rgba(139, 92, 246, 0.14) 0%, transparent 48%),
+              linear-gradient(145deg, rgba(255, 255, 255, 0.88), rgba(244, 250, 255, 0.74)) !important;
+  border-color: rgba(14, 165, 233, 0.24) !important;
+}
+
+html.dark body.bodybhai-ui #tab-library .box-library-filters {
+  background: radial-gradient(circle at 100% 0%, rgba(56, 189, 248, 0.22) 0%, transparent 50%),
+              radial-gradient(circle at 0% 100%, rgba(167, 139, 250, 0.14) 0%, transparent 48%),
+              linear-gradient(145deg, rgba(16, 29, 39, 0.82), rgba(10, 18, 25, 0.72)) !important;
+  border-color: rgba(56, 189, 248, 0.26) !important;
+}
+
+body.bodybhai-ui #tab-library .library-selection-control.is-selected {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 6px 14px -6px rgba(14, 165, 233, 0.32) !important;
+}
+
+html:not(.dark) body.bodybhai-ui #tab-library .grid.grid-cols-1.sm\:grid-cols-2.lg\:grid-cols-3 > .surface-card:nth-child(4n+1) {
+  background: radial-gradient(circle at 100% 0%, rgba(16, 185, 129, 0.20) 0%, transparent 52%),
+              linear-gradient(145deg, rgba(255, 255, 255, 0.86), rgba(246, 252, 249, 0.72)) !important;
+  border-color: rgba(16, 185, 129, 0.22) !important;
+}
+html:not(.dark) body.bodybhai-ui #tab-library .grid.grid-cols-1.sm\:grid-cols-2.lg\:grid-cols-3 > .surface-card:nth-child(4n+2) {
+  background: radial-gradient(circle at 100% 0%, rgba(244, 63, 94, 0.20) 0%, transparent 52%),
+              linear-gradient(145deg, rgba(255, 255, 255, 0.86), rgba(255, 245, 247, 0.72)) !important;
+  border-color: rgba(244, 63, 94, 0.22) !important;
+}
+html:not(.dark) body.bodybhai-ui #tab-library .grid.grid-cols-1.sm\:grid-cols-2.lg\:grid-cols-3 > .surface-card:nth-child(4n+3) {
+  background: radial-gradient(circle at 100% 0%, rgba(249, 115, 22, 0.20) 0%, transparent 52%),
+              linear-gradient(145deg, rgba(255, 255, 255, 0.86), rgba(255, 249, 242, 0.72)) !important;
+  border-color: rgba(249, 115, 22, 0.22) !important;
+}
+html:not(.dark) body.bodybhai-ui #tab-library .grid.grid-cols-1.sm\:grid-cols-2.lg\:grid-cols-3 > .surface-card:nth-child(4n+4) {
+  background: radial-gradient(circle at 100% 0%, rgba(139, 92, 246, 0.20) 0%, transparent 52%),
+              linear-gradient(145deg, rgba(255, 255, 255, 0.86), rgba(248, 245, 255, 0.72)) !important;
+  border-color: rgba(139, 92, 246, 0.22) !important;
+}
+
+/* --- Workout Plans (#tab-plan) --- */
+html:not(.dark) body.bodybhai-ui #tab-plan .box-plan-builder {
+  background: radial-gradient(circle at 100% 0%, rgba(16, 185, 129, 0.20) 0%, transparent 48%),
+              radial-gradient(circle at 0% 100%, rgba(14, 165, 233, 0.14) 0%, transparent 48%),
+              linear-gradient(145deg, rgba(255, 255, 255, 0.88), rgba(246, 252, 249, 0.74)) !important;
+  border-color: rgba(16, 185, 129, 0.24) !important;
+}
+
+html.dark body.bodybhai-ui #tab-plan .box-plan-builder {
+  background: radial-gradient(circle at 100% 0%, rgba(52, 211, 153, 0.20) 0%, transparent 48%),
+              radial-gradient(circle at 0% 100%, rgba(56, 189, 248, 0.14) 0%, transparent 48%),
+              linear-gradient(145deg, rgba(19, 34, 28, 0.82), rgba(11, 20, 17, 0.72)) !important;
+  border-color: rgba(52, 211, 153, 0.26) !important;
+}
+
+/* Glossy 3D circular icon styling for Workout Plan action buttons */
+body.bodybhai-ui #tab-plan .plan-action-button {
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 8px 18px -8px rgba(15, 23, 42, 0.24);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+@media (hover: hover) {
+  body.bodybhai-ui #tab-plan .plan-action-button:hover {
+    transform: translateY(-1.5px);
+  }
+}
+
+/* Multi-color corner washes across generated Workout Plan day cards */
+html:not(.dark) body.bodybhai-ui #tab-plan .surface-card:not(.box-plan-builder):not(.is-today-plan-day):nth-child(4n+1) {
+  background: radial-gradient(circle at 100% 0%, rgba(14, 165, 233, 0.20) 0%, transparent 52%),
+              linear-gradient(145deg, rgba(255, 255, 255, 0.86), rgba(244, 250, 255, 0.72)) !important;
+  border-color: rgba(14, 165, 233, 0.22) !important;
+}
+html:not(.dark) body.bodybhai-ui #tab-plan .surface-card:not(.box-plan-builder):not(.is-today-plan-day):nth-child(4n+2) {
+  background: radial-gradient(circle at 100% 0%, rgba(244, 63, 94, 0.20) 0%, transparent 52%),
+              linear-gradient(145deg, rgba(255, 255, 255, 0.86), rgba(255, 245, 247, 0.72)) !important;
+  border-color: rgba(244, 63, 94, 0.22) !important;
+}
+html:not(.dark) body.bodybhai-ui #tab-plan .surface-card:not(.box-plan-builder):not(.is-today-plan-day):nth-child(4n+3) {
+  background: radial-gradient(circle at 100% 0%, rgba(249, 115, 22, 0.20) 0%, transparent 52%),
+              linear-gradient(145deg, rgba(255, 255, 255, 0.86), rgba(255, 249, 242, 0.72)) !important;
+  border-color: rgba(249, 115, 22, 0.22) !important;
+}
+html:not(.dark) body.bodybhai-ui #tab-plan .surface-card:not(.box-plan-builder):not(.is-today-plan-day):nth-child(4n+4) {
+  background: radial-gradient(circle at 100% 0%, rgba(139, 92, 246, 0.20) 0%, transparent 52%),
+              linear-gradient(145deg, rgba(255, 255, 255, 0.86), rgba(248, 245, 255, 0.72)) !important;
+  border-color: rgba(139, 92, 246, 0.22) !important;
+}
+
+/* Keep TODAY's Workout Plan card unmistakably glowing emerald/lime */
+html:not(.dark) body.bodybhai-ui #tab-plan .is-today-plan-day {
+  background: radial-gradient(circle at 100% 0%, rgba(132, 204, 22, 0.30) 0%, transparent 52%),
+              linear-gradient(145deg, rgba(247, 254, 231, 0.90), rgba(255, 255, 255, 0.76)) !important;
+}
+
+html.dark body.bodybhai-ui #tab-plan .is-today-plan-day {
+  background: radial-gradient(circle at 100% 0%, rgba(200, 245, 66, 0.24) 0%, transparent 52%),
+              linear-gradient(145deg, rgba(30, 46, 20, 0.84), rgba(14, 24, 20, 0.74)) !important;
+}
+
+
+/* =========================================================================
+ * 12. UI/UX Structural Refinement Layer (Zero Colour Changes)
+ *     - Centralizes spacing, radius, blur, motion & control tokens
+ *     - Applies tabular-nums to all KPIs, timers, macros & numeric readouts
+ *     - Standardizes 20px major cards / 14px nested boxes / 1px hairline borders
+ *     - Improves nav/icon alignment, micro-interactions & modal/tab transitions
+ *     - Strictly preserves every existing colour, gradient, tint & 3D icon
+ * ========================================================================= */
+
+:root {
+  --bb-radius-card: 20px;
+  --bb-radius-nested: 14px;
+  --bb-radius-pill: 9999px;
+  --bb-blur-card: 22px;
+  --bb-blur-nested: 14px;
+  --bb-blur-chrome: 26px;
+  --bb-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --bb-t-fast: 160ms;
+  --bb-t-med: 240ms;
+  --bb-btn-h-sm: 34px;
+  --bb-btn-h-md: 40px;
+  --bb-btn-h-lg: 46px;
+  --bb-space-card: 1.25rem;
+  --bb-space-card-sm: 0.95rem;
+}
+
+/* Prevent accidental horizontal overflow across all viewports */
+html, body.bodybhai-ui {
+  overflow-x: clip;
+}
+
+/* 2. Typography Hierarchy & Tabular Numbers */
+body.bodybhai-ui :is(
+  .font-mono-stat,
+  .box-dashboard-stat-volume,
+  .box-dashboard-stat-streak,
+  .box-dashboard-stat-workouts,
+  .box-dashboard-stat-activity,
+  .box-calendar-stat-completed,
+  .box-calendar-stat-planned,
+  .box-calendar-stat-missed,
+  .box-calendar-stat-rest,
+  .box-calendar-stat-consistency,
+  .box-profile-nutrition-calories,
+  .box-profile-nutrition-protein,
+  .box-profile-nutrition-carbs,
+  .box-profile-nutrition-fat,
+  .nutrition-calorie-card,
+  .nutrition-macros,
+  .progression-overview-card,
+  .progression-stat-card,
+  .notif-time-12h,
+  .notif-bell-badge,
+  input[type="number"],
+  select.notif-time-input,
+  time
+) {
+  font-variant-numeric: tabular-nums;
+}
+
+body.bodybhai-ui :is(h1, h2, h3) {
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+body.bodybhai-ui p {
+  line-height: 1.5;
+}
+
+/* 3. Standardized Card, Nested Box & Hairline Border Geometry (colours untouched) */
+body.bodybhai-ui .surface-card,
+body.bodybhai-ui #tab-dashboard .dash-welcome-hero,
+body.bodybhai-ui :is(#tab-plan, #tab-log, #tab-library, #tab-progress, #tab-athlete, #tab-calendar, #tab-levelup, #tab-report) .page-header,
+body.bodybhai-ui #tab-levelup .progression-rank-card {
+  border-radius: var(--bb-radius-card);
+  border-width: 1px;
+}
+
+body.bodybhai-ui .elevated-box,
+body.bodybhai-ui :is(.box-profile-nutrition-calories, .box-profile-nutrition-protein, .box-profile-nutrition-carbs, .box-profile-nutrition-fat),
+body.bodybhai-ui #tab-levelup :is(.progression-stat-card, .progression-badge-grid > *) {
+  border-radius: var(--bb-radius-nested);
+  border-width: 1px;
+}
+
+/* Soften thick sidebar border while keeping existing border colour intact */
+body.bodybhai-ui > aside {
+  border-right-width: 1px;
+}
+
+/* 4. Navigation & Icon Alignment Consistency (zero icon colour changes) */
+body.bodybhai-ui #desktop-nav button,
+body.bodybhai-ui #mobile-more-grid button {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: var(--bb-btn-h-md);
+  border-radius: var(--bb-radius-nested);
+  transition: transform var(--bb-t-fast) var(--bb-ease-out),
+              box-shadow var(--bb-t-fast) var(--bb-ease-out);
+}
+
+body.bodybhai-ui #desktop-nav button > svg.lucide,
+body.bodybhai-ui #mobile-more-grid button > svg.lucide {
+  flex-shrink: 0;
+  display: block;
+}
+
+body.bodybhai-ui #desktop-nav button:active,
+body.bodybhai-ui #mobile-more-grid button:active {
+  transform: scale(0.98);
+}
+
+body.bodybhai-ui #desktop-nav button:is(.active, [aria-current="page"]),
+body.bodybhai-ui #mobile-more-grid button:is(.active, [aria-current="page"]) {
+  box-shadow: 0 8px 20px -10px rgba(15, 23, 42, 0.28);
+}
+
+body.bodybhai-ui :is(button, a, select, input):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+/* 5. Standardized Button Geometry & Micro-Interactions */
+body.bodybhai-ui :is(.btn-primary, .plan-action-button, .pill-chip, .notif-header-action) {
+  border-radius: var(--bb-radius-pill);
+  transition: transform var(--bb-t-fast) var(--bb-ease-out),
+              box-shadow var(--bb-t-fast) var(--bb-ease-out),
+              opacity var(--bb-t-fast) ease;
+}
+
+body.bodybhai-ui :is(.btn-primary, .plan-action-button) {
+  min-height: var(--bb-btn-h-md);
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+body.bodybhai-ui :is(.btn-primary, .plan-action-button, .notif-bell-btn):active {
+  transform: scale(0.97);
+}
+
+/* Smooth tab view entrance */
+@keyframes bbTabEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+body.bodybhai-ui main > section[id^="tab-"]:not(.hidden) {
+  animation: bbTabEnter var(--bb-t-med) var(--bb-ease-out);
+}
+
+/* Smooth dialog / notification panel entrance */
+@keyframes bbPanelPop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+body.bodybhai-ui [role="dialog"]:not(.hidden),
+body.bodybhai-ui #notification-center-panel:not(.hidden) {
+  animation: bbPanelPop var(--bb-t-med) var(--bb-ease-out);
+}
+
+@keyframes bbDrawerSlideUp {
+  from {
+    opacity: 0.7;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+body.bodybhai-ui #mobile-more-drawer:not(.hidden) .mobile-more-drawer-inner {
+  animation: bbDrawerSlideUp var(--bb-t-med) var(--bb-ease-out);
+}
+
+/* Reusable subtle skeleton shimmer (opt-in helper class) */
+@keyframes bbShimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+body.bodybhai-ui .bb-skeleton {
+  background-size: 200% 100%;
+  animation: bbShimmer 1.4s ease-in-out infinite;
+  border-radius: var(--bb-radius-nested);
+}
+
+/* Clean, balanced empty state framing */
+body.bodybhai-ui :is(.empty-state, [data-empty-state]) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.65rem;
+  padding: 2rem 1.25rem;
+  border-radius: var(--bb-radius-nested);
+}
+
+body.bodybhai-ui :is(.empty-state, [data-empty-state]) svg.lucide {
+  width: 2.25rem;
+  height: 2.25rem;
+  opacity: 0.85;
+}
+
+/* 7. Responsive Consistency (Tablets & Phones) */
+@media (max-width: 1023px) {
+  body.bodybhai-ui .surface-card {
+    padding: var(--bb-space-card);
+  }
+  body.bodybhai-ui :is(.plan-action-button, .btn-primary) {
+    min-height: var(--bb-btn-h-md);
+  }
+}
+
+@media (max-width: 639px) {
+  body.bodybhai-ui .surface-card {
+    padding: var(--bb-space-card-sm);
+    border-radius: var(--bb-radius-card);
+  }
+  body.bodybhai-ui #tab-dashboard .dash-welcome-hero .dash-hero-actions {
+    gap: 0.45rem;
+  }
+  body.bodybhai-ui #tab-plan .plan-action-button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.bodybhai-ui main > section[id^="tab-"]:not(.hidden),
+  body.bodybhai-ui [role="dialog"]:not(.hidden),
+  body.bodybhai-ui #notification-center-panel:not(.hidden),
+  body.bodybhai-ui #mobile-more-drawer:not(.hidden) .mobile-more-drawer-inner,
+  body.bodybhai-ui .bb-skeleton {
+    animation: none;
+  }
+  body.bodybhai-ui :is(#desktop-nav button, #mobile-more-grid button, .btn-primary, .plan-action-button) {
+    transition: none;
+  }
+}
+
+/* =========================================================================
+ * 13. Daily Check-In Card (enhancements.js)
+ *     Inherits existing bodYBhai Liquid Glass surfaces & theme colours.
+ * ========================================================================= */
+
+.bb-enh-checkin {
+  padding: var(--bb-space-card);
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.bb-enh-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.bb-enh-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.bb-enh-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  opacity: 0.7;
+  font-variant-numeric: tabular-nums;
+}
+
+.bb-enh-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+@media (max-width: 639px) {
+  .bb-enh-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.bb-enh-box {
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.bb-enh-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.bb-enh-val {
+  font-size: 0.82rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.bb-enh-sub {
+  font-size: 0.74rem;
+  opacity: 0.72;
+}
+
+.bb-enh-track {
+  width: 100%;
+  height: 8px;
+  border-radius: var(--bb-radius-pill);
+  background: rgba(15, 23, 42, 0.10);
+  overflow: hidden;
+}
+
+html.dark .bb-enh-track {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.bb-enh-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #38bdf8, #34d399);
+  transition: width 260ms var(--bb-ease-out);
+}
+
+.bb-enh-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  justify-content: flex-end;
+}
+
+.bb-enh-pill-btn {
+  min-height: 32px;
+  padding: 0 0.78rem;
+  border-radius: var(--bb-radius-pill);
+  border: 1px solid rgba(17, 24, 39, 0.14);
+  background: rgba(255, 255, 255, 0.78);
+  color: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform var(--bb-t-fast) var(--bb-ease-out);
+}
+
+html.dark .bb-enh-pill-btn {
+  border-color: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.bb-enh-pill-btn:active {
+  transform: scale(0.96);
+}
+
+.bb-enh-pill-btn.bb-enh-primary {
+  background: #84cc16;
+  border-color: #84cc16;
+  color: #111827;
+}
+
+html.dark .bb-enh-pill-btn.bb-enh-primary {
+  background: #c8f542;
+  border-color: #c8f542;
+  color: #0b1310;
+}
+
+/* =========================================================================
+ * 14. Glossy 3D Circular Notification Category & Empty-State Icons
+ * ========================================================================= */
+
+body.bodybhai-ui #notification-center-panel .notif-cat-icon,
+body.bodybhai-ui #notification-center-panel .notif-empty-icon {
+  width: 2.25rem !important;
+  height: 2.25rem !important;
+  border-radius: 9999px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.45) !important;
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.60),
+    inset 0 -2px 5px rgba(15, 23, 42, 0.18),
+    0 8px 18px -6px rgba(15, 23, 42, 0.30) !important;
+}
+
+body.bodybhai-ui #notification-center-panel .notif-cat-icon svg.lucide,
+body.bodybhai-ui #notification-center-panel .notif-empty-icon svg.lucide {
+  width: 1.05rem !important;
+  height: 1.05rem !important;
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+  stroke-width: 2.15 !important;
+}
+
+body.bodybhai-ui #notification-center-panel .notif-cat-workout {
+  background: linear-gradient(145deg, #34d399, #059669) !important;
+}
+
+body.bodybhai-ui #notification-center-panel .notif-cat-water {
+  background: linear-gradient(145deg, #60a5fa, #0284c7) !important;
+}
+
+body.bodybhai-ui #notification-center-panel .notif-cat-nutrition {
+  background: linear-gradient(145deg, #fbbf24, #ea580c) !important;
+}
+
+body.bodybhai-ui #notification-center-panel .notif-cat-goals {
+  background: linear-gradient(145deg, #c084fc, #7c3aed) !important;
+}
+
+body.bodybhai-ui #notification-center-panel .notif-cat-system {
+  background: linear-gradient(145deg, #818cf8, #4f46e5) !important;
+}
+
+body.bodybhai-ui #notification-center-panel .notif-empty-icon {
+  width: 3rem !important;
+  height: 3rem !important;
+  background: linear-gradient(145deg, #c084fc, #38bdf8) !important;
+}
+
+body.bodybhai-ui #notification-center-panel .notif-empty-icon svg.lucide {
+  width: 1.35rem !important;
+  height: 1.35rem !important;
+}
+
+/* Glossy 3D circular icon in Notification Settings group headings */
+body.bodybhai-ui #athlete-notifications-card .notif-setting-heading svg.lucide {
+  width: 1.65rem !important;
+  height: 1.65rem !important;
+  padding: 0.34rem !important;
+  border-radius: 9999px !important;
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+  background: linear-gradient(145deg, #c084fc, #7c3aed) !important;
+  box-shadow: inset 0 1.5px 3px rgba(255, 255, 255, 0.55), 0 5px 12px -4px rgba(124, 58, 237, 0.42) !important;
+}
+
+
+/* =========================================================================
+ * 15. New Additive Feature Styles (Recovery, Delta, Overload, Tags, Undo, PR)
+ * ========================================================================= */
+
+.bb-delta-pill {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 0.45rem;
+  padding: 0.16rem 0.55rem;
+  border-radius: var(--bb-radius-pill);
+  font-size: 0.68rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  background: rgba(15, 23, 42, 0.06);
+  color: inherit;
+}
+
+html.dark .bb-delta-pill {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.bb-delta-pill.is-up {
+  background: rgba(16, 185, 129, 0.16);
+  color: #047857;
+}
+html.dark .bb-delta-pill.is-up {
+  color: #34d399;
+}
+
+.bb-delta-pill.is-down {
+  background: rgba(244, 63, 94, 0.16);
+  color: #be123c;
+}
+html.dark .bb-delta-pill.is-down {
+  color: #fb7185;
+}
+
+.bb-recovery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+@media (max-width: 639px) {
+  .bb-recovery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.bb-recovery-pill {
+  padding: 0.7rem 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.bb-rec-tag {
+  width: fit-content;
+  padding: 0.12rem 0.5rem;
+  border-radius: var(--bb-radius-pill);
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+
+.bb-rec-tag.is-ready { background: rgba(16, 185, 129, 0.18); color: #047857; }
+html.dark .bb-rec-tag.is-ready { color: #34d399; }
+.bb-rec-tag.is-recovering { background: rgba(245, 158, 11, 0.20); color: #b45309; }
+html.dark .bb-rec-tag.is-recovering { color: #fbbf24; }
+.bb-rec-tag.is-fatigued { background: rgba(244, 63, 94, 0.20); color: #be123c; }
+html.dark .bb-rec-tag.is-fatigued { color: #fb7185; }
+
+.bb-ov-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.bb-ov-row {
+  padding: 0.7rem 0.85rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.bb-tag-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 0.55rem;
+}
+
+.bb-tag-btn {
+  padding: 0.65rem 0.8rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
+  cursor: pointer;
+  color: inherit;
+  text-align: left;
+  transition: transform var(--bb-t-fast) var(--bb-ease-out);
+}
+
+.bb-tag-btn:active { transform: scale(0.97); }
+
+.bb-tag-pill {
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 0.12rem 0.5rem;
+  border-radius: var(--bb-radius-pill);
+  background: rgba(15, 23, 42, 0.08);
+}
+
+html.dark .bb-tag-pill { background: rgba(255, 255, 255, 0.10); }
+.bb-tag-btn.is-w .bb-tag-pill { background: rgba(14, 165, 233, 0.20); color: #0284c7; }
+html.dark .bb-tag-btn.is-w .bb-tag-pill { color: #38bdf8; }
+.bb-tag-btn.is-d .bb-tag-pill { background: rgba(245, 158, 11, 0.22); color: #b45309; }
+html.dark .bb-tag-btn.is-d .bb-tag-pill { color: #fbbf24; }
+.bb-tag-btn.is-f .bb-tag-pill { background: rgba(244, 63, 94, 0.22); color: #be123c; }
+html.dark .bb-tag-btn.is-f .bb-tag-pill { color: #fb7185; }
+
+.bb-enh-select {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 38px;
+  padding: 0 0.75rem;
+  border-radius: var(--bb-radius-nested);
+  border: 1px solid rgba(17, 24, 39, 0.16);
+  background: rgba(255, 255, 255, 0.9);
+  color: #111827;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+html.dark .bb-enh-select {
+  border-color: rgba(255, 255, 255, 0.18);
+  background: rgba(16, 26, 23, 0.9);
+  color: #f4f8f2;
+}
+
+.bb-undo-toast,
+body.bodybhai-ui .bb-undo-toast {
+  position: fixed;
+  left: 50%;
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  width: min(calc(100vw - 1.5rem), 30rem);
+  max-width: calc(100vw - 1.5rem);
+  padding: 0.75rem 0.85rem 0.85rem 1.05rem;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #0f172a !important;
+  color: #f8fafc !important;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.35;
+  box-shadow: 0 18px 38px -12px rgba(0, 0, 0, 0.65);
+  box-sizing: border-box;
+}
+
+html.dark body.bodybhai-ui .bb-undo-toast {
+  background: #13201b !important;
+  color: #f4f8f2 !important;
+  border-color: rgba(200, 245, 66, 0.28);
+}
+
+body.bodybhai-ui .bb-undo-toast .bb-undo-msg {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: #f8fafc !important;
+  overflow-wrap: break-word;
+  word-break: normal;
+  margin: 0;
+  text-align: left;
+}
+
+html.dark body.bodybhai-ui .bb-undo-toast .bb-undo-msg {
+  color: #f4f8f2 !important;
+}
+
+.bb-undo-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex: 0 0 auto;
+}
+
+.bb-undo-btn,
+body.bodybhai-ui .bb-undo-btn {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  min-height: 34px;
+  padding: 0.38rem 0.9rem;
+  border-radius: var(--bb-radius-pill);
+  border: 0;
+  background: #c8f542 !important;
+  color: #0b1310 !important;
+  font-size: 0.76rem;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 0.12s ease, filter 0.12s ease;
+}
+
+body.bodybhai-ui .bb-undo-btn:hover {
+  filter: brightness(1.06);
+}
+
+body.bodybhai-ui .bb-undo-btn:active {
+  transform: scale(0.96);
+}
+
+body.bodybhai-ui .bb-undo-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.bb-undo-dismiss,
+body.bodybhai-ui .bb-undo-dismiss {
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  border: 0;
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #f8fafc !important;
+  font-size: 1rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+body.bodybhai-ui .bb-undo-dismiss:hover {
+  background: rgba(255, 255, 255, 0.2) !important;
+}
+
+.bb-undo-progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 100%;
+  background: #c8f542;
+  transform-origin: left center;
+  animation: bbUndoShrink var(--bb-undo-duration, 6500ms) linear forwards;
+  pointer-events: none;
+}
+
+@keyframes bbUndoShrink {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+
+@media (max-width: 420px) {
+  .bb-undo-toast,
+  body.bodybhai-ui .bb-undo-toast {
+    bottom: max(4.75rem, env(safe-area-inset-bottom));
+    padding: 0.7rem 0.75rem 0.8rem 0.9rem;
+    gap: 0.65rem;
+    font-size: 0.8rem;
+  }
+}
+
+/* Hold-to-Confirm Reset Zone Buttons (preserves existing rose button palette) */
+.bb-hold-btn {
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  cursor: pointer;
+  min-height: 38px;
+}
+
+.bb-hold-btn .bb-hold-label {
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.bb-hold-btn .bb-hold-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  background: rgba(244, 63, 94, 0.24);
+  z-index: 1;
+  pointer-events: none;
+  transition: width 160ms ease-out;
+}
+
+.bb-hold-btn.is-danger-solid .bb-hold-fill {
+  background: rgba(15, 23, 42, 0.34);
+}
+
+.bb-hold-btn.is-holding .bb-hold-fill {
+  width: 100%;
+  transition: width var(--bb-hold-duration, 1500ms) linear;
+}
+
+.bb-hold-btn.is-holding {
+  transform: scale(0.985);
+}
+
+.bb-hold-btn:focus-visible {
+  outline: 2px solid #f43f5e;
+  outline-offset: 2px;
+}
+
+
+/* =========================================================================
+ * 16. Redesigned Monthly Performance Report (#printable-report-area)
+ *     Light & Dark Liquid Glass with top gradient accent stripe,
+ *     5 color-coded KPI cards, glossy 3D badges, and dashed empty states.
+ * ========================================================================= */
+
+body.bodybhai-ui #printable-report-area {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  border-width: 1px;
+}
+
+body.bodybhai-ui #printable-report-area::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #84cc16 0%, #34d399 42%, #38bdf8 100%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+html:not(.dark) body.bodybhai-ui #printable-report-area {
+  background:
+    radial-gradient(circle at 95% 4%, rgba(16, 185, 129, 0.14) 0%, transparent 38%),
+    radial-gradient(circle at 4% 95%, rgba(56, 189, 248, 0.10) 0%, transparent 40%),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.96), rgba(248, 250, 252, 0.90)) !important;
+  border-color: rgba(17, 24, 39, 0.10) !important;
+  box-shadow: inset 0 1px 0 #ffffff, 0 18px 42px -18px rgba(15, 23, 42, 0.16) !important;
+}
+
+html.dark body.bodybhai-ui #printable-report-area {
+  background:
+    radial-gradient(circle at 92% 6%, rgba(200, 245, 66, 0.16) 0%, transparent 38%),
+    radial-gradient(circle at 8% 92%, rgba(56, 189, 248, 0.12) 0%, transparent 42%),
+    linear-gradient(160deg, rgba(13, 21, 18, 0.94), rgba(9, 14, 16, 0.92)) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 22px 48px -18px rgba(0, 0, 0, 0.72) !important;
+}
+
+/* Glossy 3D lime dumbbell mark in report header */
+body.bodybhai-ui #printable-report-area .report-document-mark {
+  background: linear-gradient(145deg, #d9f99d 0%, #84cc16 55%, #65a30d 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.55) !important;
+  border-radius: 14px !important;
+  box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.7), 0 10px 22px -8px rgba(132, 204, 22, 0.55) !important;
+}
+
+body.bodybhai-ui #printable-report-area .report-document-kicker {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.16rem 0.65rem;
+  border-radius: 9999px;
+  font-size: 0.66rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  background: rgba(132, 204, 22, 0.20);
+  color: #3f6212;
+  border: 1px solid rgba(132, 204, 22, 0.42);
+}
+
+html.dark body.bodybhai-ui #printable-report-area .report-document-kicker {
+  background: rgba(200, 245, 66, 0.18);
+  color: #c8f542;
+  border-color: rgba(200, 245, 66, 0.42);
+}
+
+/* Section 01-04 containers & crisp glossy 3D section badges */
+body.bodybhai-ui #printable-report-area .report-section {
+  border-radius: 16px;
+  border: 1px solid rgba(17, 24, 39, 0.08);
+  padding: 1rem 1.1rem;
+  background: rgba(255, 255, 255, 0.62);
+}
+
+html.dark body.bodybhai-ui #printable-report-area .report-section {
+  border-color: rgba(255, 255, 255, 0.10);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+body.bodybhai-ui #printable-report-area .report-section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  letter-spacing: 0.09em;
+}
+
+body.bodybhai-ui #printable-report-area .report-section-title > span:first-child {
+  box-shadow: inset 0 1.5px 3px rgba(255, 255, 255, 0.55), 0 6px 14px -5px rgba(15, 23, 42, 0.28);
+  border-radius: 9999px;
+}
+
+body.bodybhai-ui #printable-report-area .report-section:nth-of-type(1) .report-section-title > span:first-child {
+  background: linear-gradient(145deg, #34d399, #059669) !important;
+  color: #ffffff !important;
+}
+body.bodybhai-ui #printable-report-area .report-section:nth-of-type(2) .report-section-title > span:first-child {
+  background: linear-gradient(145deg, #60a5fa, #0284c7) !important;
+  color: #ffffff !important;
+}
+body.bodybhai-ui #printable-report-area .report-section:nth-of-type(3) .report-section-title > span:first-child {
+  background: linear-gradient(145deg, #fbbf24, #ea580c) !important;
+  color: #ffffff !important;
+}
+body.bodybhai-ui #printable-report-area .report-section:nth-of-type(4) .report-section-title > span:first-child {
+  background: linear-gradient(145deg, #c084fc, #7c3aed) !important;
+  color: #ffffff !important;
+}
+
+/* 5 Color-coded Liquid Glass KPI Cards inside Section 01 */
+body.bodybhai-ui #printable-report-area .report-kpi-grid > * {
+  border-radius: 14px !important;
+  border-width: 1px !important;
+  position: relative;
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72), 0 8px 18px -12px rgba(15, 23, 42, 0.16) !important;
+}
+
+html:not(.dark) body.bodybhai-ui #printable-report-area .report-kpi-grid > *:nth-child(1) {
+  background: radial-gradient(circle at 100% 0%, rgba(16, 185, 129, 0.24) 0%, transparent 56%), rgba(246, 252, 249, 0.88) !important;
+  border-color: rgba(16, 185, 129, 0.28) !important;
+}
+html:not(.dark) body.bodybhai-ui #printable-report-area .report-kpi-grid > *:nth-child(2) {
+  background: radial-gradient(circle at 100% 0%, rgba(14, 165, 233, 0.24) 0%, transparent 56%), rgba(244, 250, 255, 0.88) !important;
+  border-color: rgba(14, 165, 233, 0.28) !important;
+}
+html:not(.dark) body.bodybhai-ui #printable-report-area .report-kpi-grid > *:nth-child(3) {
+  background: radial-gradient(circle at 100% 0%, rgba(249, 115, 22, 0.24) 0%, transparent 56%), rgba(255, 249, 242, 0.88) !important;
+  border-color: rgba(249, 115, 22, 0.28) !important;
+}
+html:not(.dark) body.bodybhai-ui #printable-report-area .report-kpi-grid > *:nth-child(4) {
+  background: radial-gradient(circle at 100% 0%, rgba(244, 63, 94, 0.22) 0%, transparent 56%), rgba(255, 245, 247, 0.88) !important;
+  border-color: rgba(244, 63, 94, 0.26) !important;
+}
+html:not(.dark) body.bodybhai-ui #printable-report-area .report-kpi-grid > *:nth-child(5) {
+  background: radial-gradient(circle at 100% 0%, rgba(139, 92, 246, 0.24) 0%, transparent 56%), rgba(248, 245, 255, 0.88) !important;
+  border-color: rgba(139, 92, 246, 0.28) !important;
+}
+
+html.dark body.bodybhai-ui #printable-report-area .report-kpi-grid > *:nth-child(1) {
+  background: radial-gradient(circle at 100% 0%, rgba(52, 211, 153, 0.24) 0%, transparent 56%), rgba(17, 32, 26, 0.84) !important;
+  border-color: rgba(52, 211, 153, 0.30) !important;
+}
+html.dark body.bodybhai-ui #printable-report-area .report-kpi-grid > *:nth-child(2) {
+  background: radial-gradient(circle at 100% 0%, rgba(56, 189, 248, 0.24) 0%, transparent 56%), rgba(15, 28, 38, 0.84) !important;
+  border-color: rgba(56, 189, 248, 0.30) !important;
+}
+html.dark body.bodybhai-ui #printable-report-area .report-kpi-grid > *:nth-child(3) {
+  background: radial-gradient(circle at 100% 0%, rgba(251, 146, 60, 0.24) 0%, transparent 56%), rgba(36, 25, 16, 0.84) !important;
+  border-color: rgba(251, 146, 60, 0.30) !important;
+}
+html.dark body.bodybhai-ui #printable-report-area .report-kpi-grid > *:nth-child(4) {
+  background: radial-gradient(circle at 100% 0%, rgba(251, 113, 133, 0.22) 0%, transparent 56%), rgba(34, 19, 25, 0.84) !important;
+  border-color: rgba(251, 113, 133, 0.28) !important;
+}
+html.dark body.bodybhai-ui #printable-report-area .report-kpi-grid > *:nth-child(5) {
+  background: radial-gradient(circle at 100% 0%, rgba(167, 139, 250, 0.24) 0%, transparent 56%), rgba(26, 20, 38, 0.84) !important;
+  border-color: rgba(167, 139, 250, 0.30) !important;
+}
+
+/* Hairline dashed empty-state rows inside sections 02-04 */
+body.bodybhai-ui #printable-report-area .report-section > p:only-of-type {
+  border: 1px dashed rgba(100, 116, 139, 0.32);
+  border-radius: 12px;
+  padding: 0.75rem 0.95rem;
+  background: rgba(255, 255, 255, 0.42);
+}
+
+html.dark body.bodybhai-ui #printable-report-area .report-section > p:only-of-type {
+  border-color: rgba(148, 163, 184, 0.26);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+
+/* =========================================================================
+ * 17. Exact Monthly Report 3D Icons, Summary Strip &
+ *     Upgraded Achievement Completion Animations
+ * ========================================================================= */
+
+/* Glossy 3D circular icons inside the 5 KPI cards */
+body.bodybhai-ui #printable-report-area .bb-rep-icon-3d {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.45rem;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.65), 0 6px 14px -5px rgba(15, 23, 42, 0.30);
+}
+
+body.bodybhai-ui #printable-report-area .bb-rep-icon-3d svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+body.bodybhai-ui #printable-report-area .bb-rep-icon-3d.is-emerald,
+body.bodybhai-ui #printable-report-area .bb-rep-sec-icon.is-emerald {
+  background: linear-gradient(145deg, #34d399, #059669);
+}
+body.bodybhai-ui #printable-report-area .bb-rep-icon-3d.is-sky,
+body.bodybhai-ui #printable-report-area .bb-rep-sec-icon.is-sky {
+  background: linear-gradient(145deg, #60a5fa, #0284c7);
+}
+body.bodybhai-ui #printable-report-area .bb-rep-icon-3d.is-amber,
+body.bodybhai-ui #printable-report-area .bb-rep-sec-icon.is-amber {
+  background: linear-gradient(145deg, #fbbf24, #ea580c);
+}
+body.bodybhai-ui #printable-report-area .bb-rep-icon-3d.is-coral {
+  background: linear-gradient(145deg, #fb7185, #e11d48);
+}
+body.bodybhai-ui #printable-report-area .bb-rep-icon-3d.is-violet,
+body.bodybhai-ui #printable-report-area .bb-rep-sec-icon.is-violet {
+  background: linear-gradient(145deg, #c084fc, #7c3aed);
+}
+
+/* Glossy 3D rounded-square section badges (02 Ruler, 03 Trophy, 04 Camera) */
+body.bodybhai-ui #printable-report-area .bb-rep-sec-icon {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.60), 0 6px 14px -5px rgba(15, 23, 42, 0.30);
+}
+
+body.bodybhai-ui #printable-report-area .bb-rep-sec-icon svg {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+/* Mini circular progress ring on Consistency KPI card */
+body.bodybhai-ui #printable-report-area .bb-rep-ring {
+  position: absolute;
+  right: 0.7rem;
+  bottom: 0.7rem;
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  pointer-events: none;
+}
+
+/* Monthly Summary Strip */
+body.bodybhai-ui #printable-report-area .bb-rep-summary-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding-top: 0.9rem;
+  margin-top: 0.5rem;
+  border-top: 1px solid rgba(17, 24, 39, 0.08);
+}
+
+html.dark body.bodybhai-ui #printable-report-area .bb-rep-summary-strip {
+  border-top-color: rgba(255, 255, 255, 0.10);
+}
+
+body.bodybhai-ui #printable-report-area .bb-rep-summary-label {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.10em;
+  opacity: 0.65;
+}
+
+body.bodybhai-ui #printable-report-area .bb-rep-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+body.bodybhai-ui #printable-report-area .bb-rep-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 9999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid rgba(17, 24, 39, 0.10);
+  background: rgba(255, 255, 255, 0.72);
+}
+
+html.dark body.bodybhai-ui #printable-report-area .bb-rep-pill {
+  border-color: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+body.bodybhai-ui #printable-report-area .bb-rep-pill.is-active {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(16, 185, 129, 0.34);
+  color: #047857;
+}
+
+html.dark body.bodybhai-ui #printable-report-area .bb-rep-pill.is-active {
+  color: #34d399;
+}
+
+body.bodybhai-ui #printable-report-area .bb-rep-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: #10b981;
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.8);
+}
+
+/* --- Upgraded Achievement Celebration Animations --- */
+@keyframes bbCelebBackdrop {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes bbCelebPop {
+  0% { opacity: 0; transform: translateY(28px) scale(0.84); }
+  58% { opacity: 1; transform: translateY(-6px) scale(1.03); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes bbCelebBadgeSpinPop {
+  0% { opacity: 0; transform: scale(0.35) rotate(-22deg); }
+  55% { opacity: 1; transform: scale(1.14) rotate(6deg); }
+  80% { transform: scale(0.96) rotate(-2deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+@keyframes bbCelebGlowPulse {
+  0%, 100% { transform: scale(0.92); opacity: 0.65; }
+  50% { transform: scale(1.22); opacity: 1; }
+}
+
+@keyframes bbCelebRise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+#progression-celebration:not(.hidden) {
+  animation: bbCelebBackdrop 260ms var(--bb-ease-out) both !important;
+  backdrop-filter: blur(12px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(150%) !important;
+}
+
+#progression-celebration:not(.hidden) .progression-celebration-glow {
+  background: radial-gradient(circle, rgba(200, 245, 66, 0.45) 0%, rgba(56, 189, 248, 0.25) 42%, transparent 72%) !important;
+  animation: bbCelebGlowPulse 2.2s ease-in-out infinite !important;
+}
+
+#progression-celebration:not(.hidden) .progression-celebration-content {
+  border-radius: 26px !important;
+  backdrop-filter: blur(24px) saturate(165%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(165%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 28px 64px -20px rgba(0, 0, 0, 0.72) !important;
+  animation: bbCelebPop 520ms cubic-bezier(0.22, 1, 0.36, 1) both !important;
+}
+
+#progression-celebration:not(.hidden) .progression-celebration-content > .progression-badge-art {
+  animation: bbCelebBadgeSpinPop 680ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both !important;
+  filter: drop-shadow(0 12px 26px rgba(200, 245, 66, 0.42));
+}
+
+#progression-celebration:not(.hidden) .progression-celebration-kicker {
+  animation: bbCelebRise 380ms var(--bb-ease-out) 140ms both !important;
+}
+
+#progression-celebration:not(.hidden) .progression-celebration-content h2 {
+  animation: bbCelebRise 420ms var(--bb-ease-out) 220ms both !important;
+}
+
+#progression-celebration:not(.hidden) .progression-celebration-reward {
+  animation: bbCelebRise 440ms var(--bb-ease-out) 300ms both !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #progression-celebration:not(.hidden),
+  #progression-celebration:not(.hidden) .progression-celebration-glow,
+  #progression-celebration:not(.hidden) .progression-celebration-content,
+  #progression-celebration:not(.hidden) .progression-celebration-content > .progression-badge-art,
+  #progression-celebration:not(.hidden) .progression-celebration-kicker,
+  #progression-celebration:not(.hidden) .progression-celebration-content h2,
+  #progression-celebration:not(.hidden) .progression-celebration-reward {
+    animation: none !important;
   }
 }

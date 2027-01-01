@@ -14,7 +14,7 @@
     setTrendRange(range) { progressTrendRange = range; renderProgressChart(); },
     setVideoConsent(checked) { videoGenerationState.consentGranted = checked; },
     setVideoMusic(checked) { videoGenerationState.musicEnabled = checked; },
-    printReport() { window.print(); },
+    printReport() { if (typeof window.decorateMonthlyReport === 'function') window.decorateMonthlyReport(); window.print(); },
     pickBackupFile() { document.getElementById('backup-file-input').click(); },
     clearPhotoFilter() { document.getElementById('photo-filter-month').value = ''; renderProgressPhotos(); },
     scrollToMeasurements() { document.getElementById('measurement-form').scrollIntoView({ behavior: 'smooth', block: 'start' }); },
@@ -123,6 +123,7 @@
     smRefreshStorage
     smRequestPersist
     smRetrySave
+    smSavePhotosToDeviceFolder
     smSaveSnapshot
     smTogglePhotoSelect
     startEmptyWorkout
@@ -156,6 +157,7 @@
     vaultHandleEncryptedBackupFile
     vaultLockNow
     vaultPickEncryptedBackup
+    vaultPromptUnlock
   `.trim().split(/\s+/));
 
   function resolve(arg, event, el) {

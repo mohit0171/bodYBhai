@@ -53,3 +53,99 @@ main{padding-bottom:24px}
 .welcome-page main{padding-bottom:20px}
 .welcome-page .restore-panel{margin-top:18px;margin-bottom:24px}
 @media(max-width:520px){.restore-panel{width:calc(100% - 32px)}.brand-name{font-size:1.25rem}}
+
+
+/* Liquid Glass onboarding surface enhancement */
+body {
+  background-image:
+    radial-gradient(ellipse 65% 40% at 15% 5%, color-mix(in srgb, var(--lime) 16%, transparent), transparent 65%),
+    radial-gradient(ellipse 55% 40% at 88% 92%, color-mix(in srgb, var(--lime) 11%, transparent), transparent 68%);
+  background-attachment: fixed;
+}
+.list, .pick, .restore-panel, dialog {
+  background: color-mix(in srgb, var(--panel) 78%, transparent);
+  backdrop-filter: blur(20px) saturate(155%);
+  -webkit-backdrop-filter: blur(20px) saturate(155%);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, #fff 55%, transparent),
+    0 12px 28px -16px rgba(15, 23, 42, 0.24);
+}
+.pick {
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.pick:hover {
+  transform: translateY(-1px);
+  border-color: color-mix(in srgb, var(--lime) 60%, var(--line));
+}
+
+
+/* UI/UX Structural Refinement Layer (zero colour changes) */
+:root {
+  --bb-radius-card: 20px;
+  --bb-radius-nested: 14px;
+  --bb-radius-pill: 9999px;
+  --bb-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html, body {
+  overflow-x: clip;
+}
+
+h1, h2, .brand-name {
+  letter-spacing: -0.025em;
+}
+
+input[type="number"], .track, small {
+  font-variant-numeric: tabular-nums;
+}
+
+.list, .restore-panel, dialog {
+  border-radius: var(--bb-radius-card);
+  border-width: 1px;
+}
+
+.pick, input:not([type=range]):not([type=file]), select {
+  border-radius: var(--bb-radius-nested);
+  border-width: 1px;
+}
+
+.btn, .restore-file {
+  border-radius: var(--bb-radius-pill);
+  transition: transform 160ms var(--bb-ease-out), box-shadow 160ms var(--bb-ease-out);
+}
+
+.btn:active, .pick:active, .restore-file:active {
+  transform: scale(0.98);
+}
+
+dialog[open] {
+  animation: loginDialogPop 220ms var(--bb-ease-out);
+}
+
+@keyframes loginDialogPop {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (max-width: 480px) {
+  .two {
+    grid-template-columns: 1fr;
+  }
+  main {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .pick {
+    min-height: 60px;
+    padding: 10px 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog[open], .enter {
+    animation: none;
+  }
+  .btn, .pick, .restore-file {
+    transition: none;
+  }
+}

@@ -575,6 +575,11 @@ const CATEGORY_EMOJIS = {
     // Moves photos saved by older versions (inside localStorage) into the vault, then loads them.
     async function hydratePhotos() {
       try {
+        if (arePhotosLocked()) {
+          db.photos = (Array.isArray(db.photos) ? db.photos : []).map(({ dataUrl, ...meta }) => meta);
+          photoVaultReady = true;
+          return;
+        }
         const legacy = db.photos.filter(p => p.dataUrl);
         for (const p of legacy) await PhotoVault.put(p);
         const photos = await PhotoVault.loadAll();
@@ -592,6 +597,7 @@ const CATEGORY_EMOJIS = {
         showToast('Secure photo storage is unavailable here. Photos cannot be saved until it is (HTTPS needed).', 'error');
       }
     }
+    window.hydratePhotos = hydratePhotos;
 
 
     let db = loadDB();
@@ -1225,24 +1231,31 @@ const CATEGORY_EMOJIS = {
       return JSON.stringify(persisted);
     }
 
-    async function createDataBackupDocument() {
+    function arePhotosLocked() {
+      return !!(window.VaultCrypto?.isEnabled?.() && !window.VaultCrypto?.isUnlocked?.());
+    }
+    window.arePhotosLocked = arePhotosLocked;
+
+    async function createDataBackupDocument(options = {}) {
+      const includePhotos = options.includePhotos !== false;
       if (!photoVaultReady) {
         throw new Error('Secure photo storage is not ready. Please wait for the app to finish loading, then try again.');
       }
-      const progressPhotos = await PhotoVault.loadAllStrict();
-      if (progressPhotos.length > 500 || progressPhotos.some(photo =>
+      const progressPhotos = includePhotos ? await PhotoVault.loadAllStrict() : [];
+      if (includePhotos && (progressPhotos.length > 500 || progressPhotos.some(photo =>
         !validStoredDate(photo.date) || !validImageDataUrl(photo.dataUrl) ||
-        typeof photo.note !== 'string' || photo.note.length > 1000)) {
+        typeof photo.note !== 'string' || photo.note.length > 1000))) {
         throw new Error('One or more progress photos contain invalid data. They were not included in the backup.');
       }
-      if (progressPhotos.reduce((total, photo) => total + photo.dataUrl.length, 0) > MAX_BACKUP_SIZE_BYTES) {
+      if (includePhotos && progressPhotos.reduce((total, photo) => total + photo.dataUrl.length, 0) > MAX_BACKUP_SIZE_BYTES) {
         throw new Error(`Progress photos exceed the ${formatBackupSize(MAX_BACKUP_SIZE_BYTES)} backup limit.`);
       }
       const entries = getLocalStorageEntries();
       const athleteMetaRaw = localStorage.getItem(ATHLETE_META_KEY);
       if (athleteMetaRaw && !entries.some(entry => entry.key === ATHLETE_META_KEY)) entries.push({ key: ATHLETE_META_KEY, value: athleteMetaRaw });
       const currentDbIndex = entries.findIndex(entry => entry.key === DB_KEY);
-      const persistedDb = { ...db, photos: progressPhotos.map(({ dataUrl, ...meta }) => meta) };
+      const photoMetas = (Array.isArray(db.photos) ? db.photos : []).map(({ dataUrl, ...meta }) => meta);
+      const persistedDb = { ...db, photos: includePhotos ? progressPhotos.map(({ dataUrl, ...meta }) => meta) : photoMetas };
       const databaseEntry = { key: DB_KEY, value: JSON.stringify(persistedDb) };
       if (currentDbIndex === -1) entries.push(databaseEntry);
       else entries[currentDbIndex] = databaseEntry;
@@ -1262,6 +1275,7 @@ const CATEGORY_EMOJIS = {
       }
       return backup;
     }
+    window.createDataBackupDocument = createDataBackupDocument;
 
     function hasRecentMissedPlannedSession() {
       if (!db.activePlan) return false;
@@ -1472,8 +1486,8 @@ const CATEGORY_EMOJIS = {
       const button = document.getElementById('backup-download-button');
       if (button) button.disabled = true;
       try {
-        setBackupStatus('Preparing your local backup, including progress photos…');
-        const backup = await createDataBackupDocument();
+        setBackupStatus('Preparing your data-only backup (unencrypted photos excluded for safety)…');
+        const backup = await createDataBackupDocument({ includePhotos: false });
         const createdAt = backup.createdAt;
         const filename = `bodYBhai-backup-${createdAt.slice(0, 10)}.json`;
         const backupInfoEntry = { key: BACKUP_INFO_KEY, value: JSON.stringify({ filename, createdAt }) };
@@ -1498,8 +1512,8 @@ const CATEGORY_EMOJIS = {
         try {
           localStorage.setItem(BACKUP_INFO_KEY, JSON.stringify({ filename, createdAt }));
           updateLastBackupInfo();
-          setBackupStatus(`Backup download started: ${filename}`, 'success');
-          showToast('Your bodYBhai backup download has started.', 'success');
+          setBackupStatus(`Data-only backup downloaded: ${filename}. For photos, use "Export Encrypted Backup".`, 'success');
+          showToast('Data-only backup downloaded (use Export Encrypted Backup for photos).', 'success');
         } catch (error) {
           console.error('Backup downloaded, but last-backup details could not be saved:', error);
           setBackupStatus(`Backup download started, but the last-backup details could not be saved: ${error.message}`, 'error');
@@ -1842,8 +1856,8 @@ const CATEGORY_EMOJIS = {
       { id: 'levelup', label: copyText('nav.levelup'), icon: 'trophy', mobilePrimary: false }
     ];
 
-    const CURRENT_WHATS_NEW_VERSION = 'v101';
-    const WHATS_NEW_SUMMARY = "Cinematic tab banners, Tomorrow's Workout card, renamed navigation, compact reminders & security upgrade";
+    const CURRENT_WHATS_NEW_VERSION = 'v117';
+    const WHATS_NEW_SUMMARY = "Hold-to-confirm reset controls, scoped Undo toast with readable theme contrast & full data safety (v117)";
     const WHATS_NEW_SEEN_KEY = 'bodybhai_last_seen_whats_new';
     const WHATS_NEW_DISMISSED_KEY = 'bodybhai_dismissed_whats_new_toast';
 
@@ -6568,12 +6582,24 @@ ${front ? `<g stroke-linecap="round" fill="none">
     }
 
     function renderProgressPhotos() {
+      const baSection = document.getElementById('before-after-section');
+      const grid = document.getElementById('progress-photos-grid');
+      if (arePhotosLocked()) {
+        if (baSection) baSection.classList.add('hidden');
+        if (grid) {
+          grid.innerHTML = `<div class="col-span-full text-center py-8 px-4 space-y-2.5 text-xs text-slate-400 border border-dashed border-slate-300 dark:border-ice-400/20 rounded-2xl">
+            <p class="font-bold text-gray-800 dark:text-gray-100">Progress photos are locked by your Vault passphrase</p>
+            <p>Unlock your Vault to view, upload, or compare private progress photos.</p>
+            <button type="button" data-click="[[&quot;vaultPromptUnlock&quot;]]" class="btn-primary px-4 py-2 text-xs font-extrabold">Unlock Vault</button>
+          </div>`;
+        }
+        return;
+      }
       const filterMonth = document.getElementById('photo-filter-month')?.value || '';
       const sorted = [...db.photos].sort((a, b) => a.date.localeCompare(b.date));
       const filtered = filterMonth ? sorted.filter(p => p.date.startsWith(filterMonth)) : sorted;
 
       // Before/After Comparison Section
-      const baSection = document.getElementById('before-after-section');
       if (sorted.length >= 2) {
         baSection.classList.remove('hidden');
         const beforeSel = document.getElementById('ba-before-select');
@@ -6592,7 +6618,6 @@ ${front ? `<g stroke-linecap="round" fill="none">
         baSection.classList.add('hidden');
       }
 
-      const grid = document.getElementById('progress-photos-grid');
       if (filtered.length === 0) {
         grid.innerHTML = `<div class="col-span-full text-center py-8 text-xs text-slate-400 border border-dashed border-slate-300 dark:border-ice-400/20 rounded-2xl">No progress photos yet. Add one after your next workout or upload one above.</div>`;
         return;
@@ -6638,6 +6663,11 @@ ${front ? `<g stroke-linecap="round" fill="none">
     }
 
     function openFullPhotoModal(photoId) {
+      if (arePhotosLocked()) {
+        showToast('Unlock your Vault to view full progress photos.', 'info');
+        if (window.VaultCrypto?.showUnlockOverlay) window.VaultCrypto.showUnlockOverlay();
+        return;
+      }
       const p = db.photos.find(x => x.id === photoId);
       if (!p) return;
       if (!validImageDataUrl(p.dataUrl)) {
@@ -7196,12 +7226,14 @@ ${front ? `<g stroke-linecap="round" fill="none">
     function downloadReportPDF() {
       renderMonthlyReport();
       stripEmojisForPDF(document.getElementById('printable-report-area'));
+      if (typeof window.decorateMonthlyReport === 'function') window.decorateMonthlyReport();
       // The page title becomes the suggested PDF file name.
       const title = document.title;
       document.title = `bodYBhai-Recap-${document.getElementById('report-month-picker').value}`;
       window.addEventListener('afterprint', () => {
         document.title = title;
         renderMonthlyReport();
+        if (typeof window.decorateMonthlyReport === 'function') window.decorateMonthlyReport();
       }, { once: true });
       window.print();
     }
@@ -7382,27 +7414,57 @@ ${front ? `<g stroke-linecap="round" fill="none">
       showToast(`${tone.charAt(0).toUpperCase() + tone.slice(1)} mode is on.`, 'success');
     }
 
+    function cloneSnapshot(value) {
+      try {
+        return JSON.parse(JSON.stringify(value));
+      } catch (_) {
+        return null;
+      }
+    }
+
     function confirmDestructiveAction(scope) {
-      const labels = {
-        workouts: 'Reset Workout History (deletes all logged sessions)',
-        measurements: 'Reset Body Measurements (deletes all weight & tape logs)',
-        photos: 'Delete Progress Photos (permanently removes all private photos)',
-        all: 'Reset All Application Data (restores clean empty state)'
+      const details = {
+        workouts: {
+          title: 'Reset Workout History',
+          action: 'deletes all logged workouts and any active session.',
+          safe: 'Body measurements, progress photos, plans, and profile settings will be preserved.',
+          cta: 'Reset Workout History'
+        },
+        measurements: {
+          title: 'Reset Body Measurements',
+          action: 'deletes all saved weight and tape measurement logs.',
+          safe: 'Workout history, progress photos, plans, and profile settings will be preserved.',
+          cta: 'Reset Body Measurements'
+        },
+        photos: {
+          title: 'Delete Progress Photos',
+          action: 'removes all stored private progress photos from this device.',
+          safe: 'Workout history, body measurements, plans, and profile settings will be preserved.',
+          cta: 'Delete Progress Photos'
+        },
+        all: {
+          title: 'Reset All App Data',
+          action: 'permanently deletes ALL locally stored application data on this device — including workouts, body measurements, progress photos, plans, profile, and settings.',
+          safe: 'Export a backup first if you want to keep a copy. You will have 7 seconds to undo before returning to setup.',
+          cta: 'Yes, Reset All App Data'
+        }
       };
-      if (!Object.prototype.hasOwnProperty.call(labels, scope)) {
+      if (!Object.prototype.hasOwnProperty.call(details, scope)) {
         showToast('That reset option is not recognized. No data was changed.', 'error');
         return;
       }
+      const info = details[scope];
       openModal(`
         <div class="space-y-4">
           <div class="flex items-center gap-2 text-rose-500">
             <i data-lucide="alert-octagon" class="w-6 h-6"></i>
-            <h3 class="text-lg font-extrabold">Confirm Destructive Action</h3>
+            <h3 class="text-lg font-extrabold text-gray-900 dark:text-white">${info.title}</h3>
           </div>
-          <p class="text-sm text-gray-400">Selected action: <strong class="text-white">${labels[scope]}</strong>. This action cannot be undone.</p>
+          <p class="text-sm text-gray-600 dark:text-gray-300">This action <strong class="text-gray-900 dark:text-white">${info.action}</strong></p>
+          <p class="text-xs rounded-xl border border-gray-200 dark:border-charcoal-700 bg-gray-50 dark:bg-charcoal-800/70 px-3 py-2 text-gray-600 dark:text-gray-300">${info.safe}</p>
           <div class="flex justify-end gap-2 pt-2">
-            <button data-click="[[&quot;closeModal&quot;]]" class="px-4 py-2 rounded-full bg-gray-100 dark:bg-charcoal-800 text-xs font-bold">Cancel</button>
-            <button id="reset-confirm-button" class="px-5 py-2 rounded-full bg-rose-600 text-white text-xs font-bold">Yes, Confirm Delete</button>
+            <button type="button" data-click="[[&quot;closeModal&quot;]]" class="px-4 py-2 rounded-full bg-gray-100 dark:bg-charcoal-800 text-gray-800 dark:text-gray-100 text-xs font-bold">Cancel</button>
+            <button type="button" id="reset-confirm-button" class="px-5 py-2 rounded-full bg-rose-600 text-white text-xs font-bold hover:bg-rose-700">${info.cta}</button>
           </div>
         </div>
       `);
@@ -7416,41 +7478,141 @@ ${front ? `<g stroke-linecap="round" fill="none">
       }
       const button = document.getElementById('reset-confirm-button');
       if (button) button.disabled = true;
+
+      const allKeys = [
+        DB_KEY,
+        BACKUP_INFO_KEY,
+        RECOVERY_STORAGE_KEY,
+        'weGogym_athlete',
+        `${DB_KEY}_corrupt_copy`,
+        'bodybhai_daily_checkin_v1',
+        'bodybhai_set_tags_v1'
+      ];
+
       try {
         if (storageWritesBlocked && scope !== 'all') {
           throw new Error('existing storage is protected because it could not be recovered');
         }
-        if (scope === 'photos') await PhotoVault.clear();
-        if (scope === 'all') await PhotoVault.clearAll();
+
         if (scope === 'all') {
-          [DB_KEY, BACKUP_INFO_KEY, RECOVERY_STORAGE_KEY, 'weGogym_athlete', `${DB_KEY}_corrupt_copy`].forEach(key => localStorage.removeItem(key));
-          location.replace('index.html');
+          const lsBackup = {};
+          allKeys.forEach(key => {
+            const val = localStorage.getItem(key);
+            if (val !== null) lsBackup[key] = val;
+          });
+          let photoBackup = [];
+          try {
+            photoBackup = await PhotoVault.loadAllStrict();
+          } catch (photoReadErr) {
+            console.warn('Could not snapshot photos before full reset:', photoReadErr);
+          }
+
+          await PhotoVault.clearAll();
+          allKeys.forEach(key => localStorage.removeItem(key));
+          closeModal();
+
+          const finishRedirect = () => {
+            location.replace('index.html');
+          };
+
+          if (typeof window.showDestructiveUndoToast === 'function') {
+            window.showDestructiveUndoToast({
+              message: 'All app data reset — leaving in 7s',
+              durationMs: 7000,
+              onUndo: async () => {
+                Object.entries(lsBackup).forEach(([k, v]) => localStorage.setItem(k, v));
+                for (const photo of photoBackup) {
+                  if (photo && photo.id && photo.dataUrl) {
+                    await PhotoVault.put(photo);
+                  }
+                }
+                showToast('All app data restored.', 'success');
+                window.location.reload();
+              },
+              onExpire: finishRedirect
+            });
+          } else {
+            finishRedirect();
+          }
           return;
         }
 
+        let undoMessage = 'Data deleted';
+        let restoreFn = null;
+
         if (scope === 'workouts') {
+          const prevWorkouts = cloneSnapshot(db.workouts) || [];
+          const prevActiveSession = cloneSnapshot(db.activeSession);
           db.workouts = [];
           db.activeSession = null;
+          undoMessage = 'Workout history cleared';
+          restoreFn = () => {
+            db.workouts = prevWorkouts;
+            db.activeSession = prevActiveSession;
+            saveDB();
+            applyThemeAndUnits();
+            if (typeof renderDashboard === 'function') renderDashboard();
+            if (typeof renderWorkoutLogTab === 'function') renderWorkoutLogTab();
+            showToast('Workout history restored.', 'success');
+          };
         } else if (scope === 'measurements') {
+          const prevMeasurements = cloneSnapshot(db.measurements) || [];
           db.measurements = [];
+          undoMessage = 'Body measurements reset';
+          restoreFn = () => {
+            db.measurements = prevMeasurements;
+            saveDB();
+            applyThemeAndUnits();
+            if (typeof renderDashboard === 'function') renderDashboard();
+            if (typeof renderMeasurements === 'function') renderMeasurements();
+            showToast('Body measurements restored.', 'success');
+          };
         } else if (scope === 'photos') {
+          const prevDbPhotos = cloneSnapshot(db.photos) || [];
+          let prevVaultPhotos = [];
+          try {
+            prevVaultPhotos = await PhotoVault.loadAllStrict();
+          } catch (photoReadErr) {
+            console.warn('Could not snapshot photos before deletion:', photoReadErr);
+          }
+          await PhotoVault.clear();
           db.photos = [];
           videoGenerationState.generatedUrl = null;
+          undoMessage = 'Progress photos deleted';
+          restoreFn = async () => {
+            for (const photo of prevVaultPhotos) {
+              if (photo && photo.id && photo.dataUrl) {
+                await PhotoVault.put(photo);
+              }
+            }
+            db.photos = prevDbPhotos;
+            saveDB();
+            if (typeof renderProgressPhotos === 'function') renderProgressPhotos();
+            showToast('Progress photos restored.', 'success');
+          };
         }
+
         saveDB();
         const persisted = JSON.parse(localStorage.getItem(DB_KEY) || 'null');
         if (!isPlainObject(persisted) ||
             (scope === 'workouts' && (persisted.workouts.length || persisted.activeSession)) ||
             (scope === 'measurements' && persisted.measurements.length) ||
-            (scope === 'photos' && persisted.photos.length) ||
-            (scope === 'all' && (persisted.workouts.length || persisted.measurements.length ||
-              persisted.photos.length || persisted.activeSession))) {
+            (scope === 'photos' && persisted.photos.length)) {
           throw new Error('the cleared state could not be verified in browser storage');
         }
         closeModal();
         applyThemeAndUnits();
         switchTab('dashboard');
-        showToast('Requested data has been permanently cleared.', 'info');
+
+        if (typeof window.showDestructiveUndoToast === 'function' && restoreFn) {
+          window.showDestructiveUndoToast({
+            message: undoMessage,
+            durationMs: 6500,
+            onUndo: restoreFn
+          });
+        } else {
+          showToast(`${undoMessage}.`, 'info');
+        }
       } catch (error) {
         console.error(`Could not complete the ${scope} data reset.`, error);
         showToast(`Could not complete the reset: ${error.message || 'storage deletion failed'}. No success was reported.`, 'error');

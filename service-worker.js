@@ -2,7 +2,7 @@
 // Strategy:
 //  - Navigations: network first, fall back to the cached shell when offline.
 //  - Other GETs: stale-while-revalidate, strictly same-origin only.
-const CACHE_NAME = 'bodybhai-shell-v103';
+const CACHE_NAME = 'bodybhai-shell-v118';
 
 // Relative to this file so the app works from any sub-path.
 const SHELL = [
@@ -19,6 +19,7 @@ const SHELL = [
   './refine.css',
   './redesign.css',
   './refine.js',
+  './enhancements.js',
   './print.css',
   './actions.js',
   './notifications.js',
