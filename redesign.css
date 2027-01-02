@@ -823,6 +823,80 @@ body.bodybhai-ui #tab-report .page-header::before {
   }
 }
 
+/* =========================================================================
+ * Mobile & Low-End Device Scrolling Performance Optimization
+ * Eliminates expensive GPU framebuffer blur readbacks & fixed-bg repaints
+ * while preserving the exact BodyBhai palette, borders, radii & layout.
+ * ========================================================================= */
+@media (max-width: 1023px), (pointer: coarse) {
+  html,
+  body,
+  html.dark body,
+  html:not(.dark) body {
+    background-attachment: scroll !important;
+  }
+
+  /* Replace heavy 22px-26px blur on stacked scrolling cards with crisp translucent surfaces */
+  body.bodybhai-ui .surface-card,
+  html.dark body.bodybhai-ui .surface-card,
+  html:not(.dark) body.bodybhai-ui .surface-card,
+  body.bodybhai-ui .elevated-box,
+  html.dark body.bodybhai-ui .elevated-box,
+  html:not(.dark) body.bodybhai-ui .elevated-box {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  html:not(.dark) body.bodybhai-ui .surface-card {
+    background: rgba(255, 255, 255, 0.94) !important;
+  }
+
+  html.dark body.bodybhai-ui .surface-card {
+    background: rgba(16, 26, 23, 0.94) !important;
+  }
+
+  html:not(.dark) body.bodybhai-ui .elevated-box {
+    background: rgba(243, 244, 246, 0.94) !important;
+  }
+
+  html.dark body.bodybhai-ui .elevated-box {
+    background: rgba(22, 35, 31, 0.94) !important;
+  }
+
+  /* Keep a lightweight blur only on the sticky top bar for clean separation */
+  body.bodybhai-ui #mobile-header,
+  html.dark body.bodybhai-ui #mobile-header {
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+  }
+
+  /* Reduce expensive compositing on off-screen / long sections */
+  body.bodybhai-ui .tab-section {
+    contain: layout style;
+  }
+
+  /* GPU-friendly tab entrance (no blur filter animation on mobile) */
+  .tab-enter {
+    animation-duration: 0.16s !important;
+  }
+}
+
+/* Smooth scrolling without blocking touch gestures */
+html {
+  -webkit-text-size-adjust: 100%;
+  touch-action: manipulation;
+}
+
+/* Respect reduced-motion preferences everywhere */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 html body.bodybhai-ui #todays-workout-card .flex.flex-wrap.gap-1\.5 {
   margin-bottom: 0.25rem !important;
 }
@@ -2567,5 +2641,41 @@ body.bodybhai-ui #printable-report-area .bb-rep-status-dot {
   #progression-celebration:not(.hidden) .progression-celebration-content h2,
   #progression-celebration:not(.hidden) .progression-celebration-reward {
     animation: none !important;
+  }
+}
+
+/* Final cascade override: keep mobile & low-end scrolling fast and tear-free */
+@media (max-width: 1023px), (pointer: coarse) {
+  html,
+  body,
+  html.dark body,
+  html:not(.dark) body {
+    background-attachment: scroll !important;
+  }
+
+  body.bodybhai-ui .surface-card,
+  html.dark body.bodybhai-ui .surface-card,
+  html:not(.dark) body.bodybhai-ui .surface-card,
+  body.bodybhai-ui .elevated-box,
+  html.dark body.bodybhai-ui .elevated-box,
+  html:not(.dark) body.bodybhai-ui .elevated-box,
+  body.bodybhai-ui #mobile-more-drawer > div,
+  body.bodybhai-ui .notif-panel {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  html:not(.dark) body.bodybhai-ui .surface-card {
+    background: rgba(255, 255, 255, 0.95) !important;
+  }
+
+  html.dark body.bodybhai-ui .surface-card {
+    background: rgba(16, 26, 23, 0.95) !important;
+  }
+
+  body.bodybhai-ui #mobile-header,
+  html.dark body.bodybhai-ui #mobile-header {
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
   }
 }

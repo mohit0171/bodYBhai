@@ -7873,16 +7873,8 @@ ${front ? `<g stroke-linecap="round" fill="none">
     }
 
     function initializeStyleHooks() {
-      if (styleHookObserver) return;
-      assignStyleHooks(document);
-      styleHookObserver = new MutationObserver(mutations => {
-        mutations.forEach(mutation => {
-          mutation.addedNodes.forEach(node => {
-            if (node.nodeType === Node.ELEMENT_NODE) assignStyleHooks(node);
-          });
-        });
-      });
-      styleHookObserver.observe(document.body, { childList: true, subtree: true });
+      // Disabled eager global MutationObserver (no CSS rules depend on .ui-element hooks).
+      // Keeps refreshStyleHooks() available on demand for debugging without hurting mobile scroll FPS.
       window.refreshStyleHooks = () => assignStyleHooks(document);
     }
 
@@ -7896,12 +7888,8 @@ ${front ? `<g stroke-linecap="round" fill="none">
       });
     }
 
-    window.addEventListener('DOMContentLoaded', async () => {
-      saveDB();
-      await hydratePhotos();
-      if (window.DeviceStorage?.migrateFromLocalStorage) {
-        await window.DeviceStorage.migrateFromLocalStorage(db, db.photos);
-      }
+    window.addEventListener('DOMContentLoaded', () => {
+      // Render shell and Dashboard immediately without blocking on IndexedDB / photo decryption.
       applyConfiguredCopy();
       applyThemeAndUnits();
       renderBackupPreview();
@@ -7909,7 +7897,6 @@ ${front ? `<g stroke-linecap="round" fill="none">
       initNutrition();
       setupNutritionProfileListeners();
       switchTab('dashboard');
-      setTimeout(() => { if (activeTab === 'dashboard') renderDashboard(); }, 0);
       ensureTabFooters();
       initializeStyleHooks();
       updateInstallControls();
@@ -7917,13 +7904,34 @@ ${front ? `<g stroke-linecap="round" fill="none">
       scheduleChallengeBoundaryRefresh();
       scheduleProgressionCelebration();
       if (typeof initNotificationSystem === 'function') initNotificationSystem();
-      if (window.DeviceStorage?.renderStorageManager) window.DeviceStorage.renderStorageManager();
-      if (window.VaultCrypto?.renderVaultSecurityCard) window.VaultCrypto.renderVaultSecurityCard();
-      if (window.DeviceStorage?.checkStorageWarnings) window.DeviceStorage.checkStorageWarnings().catch(() => {});
-      if (window.DeviceStorage?.checkBackupReminder) setTimeout(() => window.DeviceStorage.checkBackupReminder(), 1800);
-      setTimeout(() => checkForWhatsNewUpdates(), 1000);
       if (window.VaultCrypto?.isEnabled()) {
         window.VaultCrypto.showUnlockOverlay();
       }
       if (storageRecoveryNotice) showToast(storageRecoveryNotice, 'error');
+
+      // Run IndexedDB photo hydration, migration, and storage checks after first paint.
+      const runDeferredStartup = async () => {
+        try {
+          await hydratePhotos();
+          if (window.DeviceStorage?.migrateFromLocalStorage) {
+            await window.DeviceStorage.migrateFromLocalStorage(db, db.photos);
+          }
+          if (activeTab === 'progress' && typeof renderProgressPhotos === 'function') {
+            renderProgressPhotos();
+          }
+          if (window.DeviceStorage?.renderStorageManager) window.DeviceStorage.renderStorageManager();
+          if (window.VaultCrypto?.renderVaultSecurityCard) window.VaultCrypto.renderVaultSecurityCard();
+          if (window.DeviceStorage?.checkStorageWarnings) window.DeviceStorage.checkStorageWarnings().catch(() => {});
+        } catch (err) {
+          console.error('Deferred startup check failed:', err);
+        }
+      };
+      if (typeof window.requestIdleCallback === 'function') {
+        window.requestIdleCallback(() => { runDeferredStartup(); }, { timeout: 600 });
+      } else {
+        setTimeout(runDeferredStartup, 50);
+      }
+
+      if (window.DeviceStorage?.checkBackupReminder) setTimeout(() => window.DeviceStorage.checkBackupReminder(), 2200);
+      setTimeout(() => checkForWhatsNewUpdates(), 1200);
     });
