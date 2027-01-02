@@ -2677,5 +2677,16 @@ body.bodybhai-ui #printable-report-area .bb-rep-status-dot {
   html.dark body.bodybhai-ui #mobile-header {
     backdrop-filter: blur(8px) !important;
     -webkit-backdrop-filter: blur(8px) !important;
+    z-index: 45 !important;
+  }
+
+  body.bodybhai-ui #mobile-theme-btn {
+    position: relative;
+    z-index: 46;
+    touch-action: manipulation;
+  }
+
+  body.bodybhai-ui #theme-menu-mobile {
+    z-index: 80 !important;
   }
 }

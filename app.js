@@ -2259,6 +2259,23 @@ const CATEGORY_EMOJIS = {
 
     let themeMenuDismissBound = false;
 
+    function bindThemeMenuDismiss() {
+      if (themeMenuDismissBound) return;
+      themeMenuDismissBound = true;
+      document.addEventListener('click', event => {
+        const target = event.target;
+        // Ignore clicks on nodes that were just detached/replaced (e.g. Lucide SVG swaps)
+        if (!target || (target instanceof Node && !target.isConnected)) return;
+        const path = typeof event.composedPath === 'function' ? event.composedPath() : [];
+        const insideAnchor = (target.closest && target.closest('.theme-menu-anchor')) ||
+          path.some(el => el && el.classList && el.classList.contains('theme-menu-anchor'));
+        if (!insideAnchor) closeThemeMenus();
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape') closeThemeMenus();
+      });
+    }
+
     function closeThemeMenus() {
       ['sidebar', 'mobile'].forEach(scope => {
         const menu = document.getElementById(`theme-menu-${scope}`);
@@ -2269,15 +2286,7 @@ const CATEGORY_EMOJIS = {
     }
 
     function toggleThemeMenu(scope) {
-      if (!themeMenuDismissBound) {
-        themeMenuDismissBound = true;
-        document.addEventListener('click', event => {
-          if (!event.target?.closest?.('.theme-menu-anchor')) closeThemeMenus();
-        });
-        document.addEventListener('keydown', event => {
-          if (event.key === 'Escape') closeThemeMenus();
-        });
-      }
+      bindThemeMenuDismiss();
       const targetMenu = document.getElementById(`theme-menu-${scope}`);
       const targetBtn = document.getElementById(`${scope}-theme-btn`);
       if (!targetMenu || !targetBtn) return;
@@ -2286,8 +2295,14 @@ const CATEGORY_EMOJIS = {
       if (shouldOpen) {
         targetMenu.classList.remove('hidden');
         targetBtn.setAttribute('aria-expanded', 'true');
-        if (typeof lucide !== 'undefined') lucide.createIcons();
       }
+    }
+
+    // Bind once upfront so the first tap can never immediately self-dismiss
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bindThemeMenuDismiss, { once: true });
+    } else {
+      bindThemeMenuDismiss();
     }
 
     function toggleTheme() {
